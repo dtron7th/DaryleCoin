@@ -666,11 +666,222 @@ round everything to the nearst 10th px.
                 </script>
             </div>
 
+            <div class="Apps_Cards_Section">
+                <div class="Apps_Cards_Section_Build" aria-label="Apps_Cards_Section_Build">
+                    <div class="Apps_Card" aria-label="Kin Flow">
+                        <img class="Apps_Card_Logo" src="Images/Apps/kin-flow.svg" alt="Kin Flow" draggable="false">
+                        <p class="Apps_Card_Name">Kin Flow</p>
+                        <p class="Apps_Card_Description">Connecting the world while bypassing meta's annoying feautres</p>
+                        <div class="Apps_Card_Actions">
+                            <button class="Apps_Card_Button Apps_Card_Learn_Button">Learn More</button>
+                            <button class="Apps_Card_Button Apps_Card_Visit_Button">Visit</button>
+                        </div>
+                    </div>
+                    <div class="Apps_Card" aria-label="Edge CAD">
+                        <img class="Apps_Card_Logo" src="Images/Apps/edge-cad.svg" alt="Edge CAD" draggable="false">
+                        <p class="Apps_Card_Name">Edge CAD</p>
+                        <p class="Apps_Card_Description">CAD built for engineering. Create advance partical systems, and allow your drawings to use real physics.</p>
+                        <p class="Apps_Card_Construction">(Under Construction)</p>
+                        <div class="Apps_Card_Actions">
+                            <button class="Apps_Card_Button Apps_Card_Learn_Button">Learn More</button>
+                            <button class="Apps_Card_Button Apps_Card_Visit_Button Apps_Card_Not_Ready" disabled>Not Ready</button>
+                        </div>
+                    </div>
+                    <div class="Apps_Card" aria-label="Nova EDA">
+                        <img class="Apps_Card_Logo" src="Images/Apps/nova-eda.svg" alt="Nova EDA" draggable="false">
+                        <p class="Apps_Card_Name">Nova EDA</p>
+                        <p class="Apps_Card_Description">First ever Claude development EDA - Advance Semi Conuctor design suite.</p>
+                        <p class="Apps_Card_Construction">(Under Construction)</p>
+                        <div class="Apps_Card_Actions">
+                            <button class="Apps_Card_Button Apps_Card_Learn_Button">Learn More</button>
+                            <button class="Apps_Card_Button Apps_Card_Visit_Button Apps_Card_Not_Ready" disabled>Not Ready</button>
+                        </div>
+                    </div>
+                    <div class="Apps_Card" aria-label="Barn IDE">
+                        <img class="Apps_Card_Logo" src="Images/Apps/barn-ide.svg" alt="Barn IDE" draggable="false">
+                        <p class="Apps_Card_Name">Barn IDE</p>
+                        <p class="Apps_Card_Description">A new platform for indie AI software developers.</p>
+                        <p class="Apps_Card_Construction">(Under Construction)</p>
+                        <div class="Apps_Card_Actions">
+                            <button class="Apps_Card_Button Apps_Card_Learn_Button">Learn More</button>
+                            <button class="Apps_Card_Button Apps_Card_Visit_Button Apps_Card_Not_Ready" disabled>Not Ready</button>
+                        </div>
+                    </div>
+                    <div class="Apps_Card" aria-label="Open Earth">
+                        <img class="Apps_Card_Logo" src="Images/Apps/open-earth.svg" alt="Open Earth" draggable="false">
+                        <p class="Apps_Card_Name">Open Earth</p>
+                        <p class="Apps_Card_Description">The world is open for all of us. Designed for Engineers and Planing</p>
+                        <p class="Apps_Card_Construction">(Under Construction)</p>
+                        <div class="Apps_Card_Actions">
+                            <button class="Apps_Card_Button Apps_Card_Learn_Button">Learn More</button>
+                            <button class="Apps_Card_Button Apps_Card_Visit_Button Apps_Card_Not_Ready" disabled>Not Ready</button>
+                        </div>
+                    </div>
+                </div>
+                <style aria-label="Apps_Cards_Section_Style">
+                    .Apps_Cards_Section {
+                        position: absolute;
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                        background: none;
+                        border: none;
+                        z-index: 3;
+                    }
+                    .Apps_Cards_Section > .Apps_Cards_Section_Build {
+                        display: flex;
+                        gap: 10px;
+                        background: none;
+                        border: none;
+                    }
+                    .Apps_Card {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: flex-start;
+                        gap: 8px;
+                        width: 160px;
+                        height: 180px;
+                        padding: 24px 10px 10px 10px;
+                        border: var(--Main_Button);
+                        border-radius: 10px;
+                        background: var(--Main_UI_Background);
+                        backdrop-filter: var(--Glass_Backdrop_Filter);
+                        cursor: var(--Main_Cursor);
+                        opacity: 0;
+                        will-change: opacity;
+                        transition: opacity 0.5s ease-in-out;
+                    }
+                    .Apps_Card.Section_Intro_Shown {
+                        opacity: 1;
+                    }
+                    .Apps_Card_Logo {
+                        width: 32px;
+                        height: 32px;
+                        pointer-events: none;
+                        user-select: none;
+                    }
+                    .Apps_Card_Name {
+                        margin: 0;
+                        color: var(--Main_Text_Color);
+                        font-size: 12px;
+                        font-family: var(--Font_Family);
+                        font-weight: normal;
+                        text-align: center;
+                        pointer-events: none;
+                    }
+                    .Apps_Card_Construction {
+                        margin: 0;
+                        color: var(--Main_Text_Color);
+                        font-size: 10px;
+                        font-family: var(--Font_Family);
+                        font-weight: normal;
+                        text-align: center;
+                        opacity: 0.7;
+                        pointer-events: none;
+                    }
+                    .Apps_Card_Actions {
+                        display: flex;
+                        gap: 6px;
+                        margin-top: auto;
+                        background: none;
+                        border: none;
+                    }
+                    .Apps_Card_Description {
+                        margin: 0;
+                        color: var(--Main_Text_Color);
+                        font-size: 8px;
+                        font-family: var(--Font_Family);
+                        font-weight: normal;
+                        text-align: center;
+                        line-height: 1.4;
+                        opacity: 0.8;
+                        pointer-events: none;
+                    }
+                    .Apps_Card_Button {
+                        padding: 3px 8px;
+                        white-space: nowrap;
+                        border: var(--Main_Button);
+                        border-radius: 20px;
+                        background: var(--Main_UI_Background);
+                        color: var(--Main_Text_Color);
+                        font-size: 8px;
+                        font-family: var(--Font_Family);
+                        font-weight: normal;
+                        cursor: var(--Main_Cursor);
+                    }
+                    .Apps_Card_Button.Apps_Card_Not_Ready {
+                        opacity: 0.5;
+                        cursor: default;
+                    }
+                    @media (max-width: 768px) {
+                        .Apps_Cards_Section > .Apps_Cards_Section_Build {
+                            width: 100vw;
+                            overflow-x: auto;
+                            scroll-snap-type: x mandatory;
+                            -webkit-overflow-scrolling: touch;
+                            scrollbar-width: none;
+                            padding: 0 calc(50vw - 80px);
+                            box-sizing: border-box;
+                        }
+                        .Apps_Cards_Section > .Apps_Cards_Section_Build::-webkit-scrollbar {
+                            display: none;
+                        }
+                        .Apps_Card {
+                            scroll-snap-align: center;
+                            flex-shrink: 0;
+                        }
+                    }
+                </style>
+                <script aria-label="Apps_Cards_Section_Script">
+                    (function () {
+                        document.querySelector('.Apps_Card[aria-label="Kin Flow"] .Apps_Card_Visit_Button').addEventListener('click', function (event) {
+                            event.stopPropagation();
+                            document.querySelector('.Kin_Flow').classList.add('Kin_Flow_Open');
+                        });
+                        document.addEventListener('Games_Section_Intro_Done', function () {
+                            var cards = document.querySelectorAll('.Apps_Card');
+                            var stagger = 100;
+                            cards.forEach(function (card, i) {
+                                setTimeout(function () { card.classList.add('Section_Intro_Shown'); }, i * stagger);
+                            });
+                            setTimeout(function () {
+                                document.dispatchEvent(new Event('Apps_Cards_Intro_Done'));
+                            }, 500 + (cards.length - 1) * stagger);
+                        });
+                        // mobile carousel: shrink off-center cards, focused card stays full size
+                        var build = document.querySelector('.Apps_Cards_Section_Build');
+                        var cardsList = Array.prototype.slice.call(document.querySelectorAll('.Apps_Card'));
+                        var updateScales = function () {
+                            if (window.innerWidth > 768) {
+                                cardsList.forEach(function (c) { c.style.transform = ''; });
+                                return;
+                            }
+                            var center = window.innerWidth / 2;
+                            cardsList.forEach(function (c) {
+                                var r = c.getBoundingClientRect();
+                                var d = Math.abs(r.left + r.width / 2 - center);
+                                var scale = 1 - Math.min(d / 170, 1) * 0.15;
+                                c.style.transform = 'scale(' + scale + ')';
+                            });
+                        };
+                        var scaleRaf = null;
+                        var scheduleScales = function () {
+                            if (scaleRaf) { return; }
+                            scaleRaf = requestAnimationFrame(function () { scaleRaf = null; updateScales(); });
+                        };
+                        build.addEventListener('scroll', scheduleScales, { passive: true });
+                        window.addEventListener('resize', scheduleScales);
+                        updateScales();
+                    })();
+                </script>
+            </div>
+
             <div class="Games_Section">
                 <div class="Games_Section_Build" aria-label="Games_Section_Build">
                     <p class="Games_Section_Title">Games</p>
                     <div class="Games_Section_Grid">
-                        <button class="Games_Section_Game" aria-label="X-Golf" title="X-Golf"><img class="Games_Section_Game_Image" src="Images/Games/X_Golf/x-golf-tile.jpg" alt="X-Golf" draggable="false"><span class="Games_Section_Game_Name">X-Golf</span></button>
+                        <button class="Games_Section_Game" aria-label="X-Golf" title="X-Golf"><img class="Games_Section_Game_Image" src="Images/Games/X_Golf/x-golf-icon.png" alt="X-Golf" draggable="false"></button>
                         <button class="Games_Section_Game" aria-label="Game 2"></button>
                         <button class="Games_Section_Game" aria-label="Game 3"></button>
                     </div>
@@ -681,6 +892,7 @@ round everything to the nearst 10th px.
                         position: absolute;
                         bottom: 100px;
                         left: 50%;
+                        width: 290px;
                         transform: translateX(-50%);
                         background: none;
                         border: none;
@@ -707,8 +919,8 @@ round everything to the nearst 10th px.
                         border: none;
                     }
                     .Games_Section_Game {
-                        width: 90px;
-                        height: 80px;
+                        width: 50px;
+                        height: 50px;
                         border: var(--Main_Button);
                         border-radius: 10px;
                         background: var(--Main_UI_Background);
@@ -768,6 +980,76 @@ round everything to the nearst 10th px.
                         });
                     })();
                 </script>
+
+                <div class="Kickstarter_Promo" aria-label="Kickstarter_Promo">
+                    <button class="Kickstarter_Promo_Close" aria-label="Close Kickstarter promo">
+                        <svg viewBox="0 0 24 24" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+                    </button>
+                    <p class="Kickstarter_Promo_Text">Help me raise $10,000 on Kickstarter</p>
+                </div>
+
+                <style aria-label="Kickstarter_Promo_Style">
+                    .Kickstarter_Promo {
+                        position: absolute;
+                        top: calc(100% + 10px);
+                        left: -30px;
+                        width: 160px;
+                        padding: 10px;
+                        box-sizing: border-box;
+                        border: var(--Main_Button);
+                        border-radius: 10px;
+                        background: var(--Main_UI_Background);
+                        backdrop-filter: var(--Glass_Backdrop_Filter);
+                        box-shadow: var(--Box_Shadow);
+                        opacity: 0;
+                        pointer-events: none;
+                        will-change: opacity;
+                        transition: opacity 0.5s ease-in-out;
+                        z-index: 4;
+                    }
+                    .Kickstarter_Promo.Section_Intro_Shown {
+                        opacity: 1;
+                        pointer-events: auto;
+                    }
+                    .Kickstarter_Promo_Text {
+                        margin: 0;
+                        padding-right: 14px;
+                        color: var(--Main_Text_Color);
+                        font-size: 10px;
+                        font-family: var(--Font_Family);
+                        font-weight: normal;
+                    }
+                    .Kickstarter_Promo_Close {
+                        position: absolute;
+                        top: 4px;
+                        right: 4px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        width: 14px;
+                        height: 14px;
+                        padding: 0;
+                        border: var(--Main_Button);
+                        border-radius: 50%;
+                        background: var(--Main_UI_Background);
+                        color: var(--Main_Text_Color);
+                        cursor: var(--Main_Cursor);
+                    }
+                </style>
+                <script aria-label="Kickstarter_Promo_Script">
+                    (function () {
+                        var promo = document.querySelector('.Kickstarter_Promo');
+                        // appears after the final UI sequence: the down button fades in last, then this card
+                        document.addEventListener('Page_Down_Intro_Done', function () {
+                            promo.classList.add('Section_Intro_Shown');
+                        });
+                        document.querySelector('.Kickstarter_Promo_Close').addEventListener('click', function (event) {
+                            event.stopPropagation();
+                            promo.classList.remove('Section_Intro_Shown');
+                            setTimeout(function () { promo.style.display = 'none'; }, 500);
+                        });
+                    })();
+                </script>
             </div>
 
             <div class="Page_Down">
@@ -816,8 +1098,11 @@ round everything to the nearst 10th px.
                     document.querySelector('.Page_Down_Button').addEventListener('click', function () {
                         document.body.classList.add('Second_Page_Open');
                     });
-                    document.addEventListener('Games_Section_Intro_Done', function () {
+                    document.addEventListener('Apps_Cards_Intro_Done', function () {
                         document.querySelector('.Page_Down_Button').classList.add('Section_Intro_Shown');
+                        setTimeout(function () {
+                            document.dispatchEvent(new Event('Page_Down_Intro_Done'));
+                        }, 500);
                     });
                 </script>
             </div>
@@ -856,36 +1141,16 @@ round everything to the nearst 10th px.
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 15 12 9 18 15"/></svg>
             </button>
             <div class="Shares_Section" aria-label="Shares_Section">
-                <p class="Shares_Title">Shares</p>
-                <p class="Shares_Sub_Title">Own a portion of the corporation.</p>
+                <p class="Shares_Title">Kickstarter</p>
+                <p class="Shares_Sub_Title">Give birth to a technology revolution</p>
                 <button class="Road_Map_Button" aria-label="Road Map">Road Map</button>
-                <button class="Donation_Button" aria-label="Donation">Donation</button>
             </div>
             <div class="Shares_Deed" aria-label="Shares_Deed">
                 <div class="Shares_Deed_Header">
-                    <p class="Shares_Deed_Name">Sozin - X Shares</p>
+                    <p class="Shares_Deed_Name">Sozin - X Kickstarter</p>
                 </div>
-                <p class="Shares_Deed_Price">$20.00 a share</p>
-                <button class="Shares_Deed_Buy_Button" aria-label="Buy shares">Buy shares</button>
-            </div>
-            <div class="Shares_Sliders" aria-label="Shares_Sliders">
-                <div class="Shares_Slider_Quarters">
-                    <p>1st Q</p>
-                    <p>2nd Q</p>
-                    <p>3rd Q</p>
-                    <p>4th Q</p>
-                </div>
-                <div class="Shares_Slider_Row">
-                    <input class="Shares_Value_Slider" type="range" min="0" max="1000000" step="10000" value="1000000" aria-label="Shares value">
-                    <p class="Shares_Slider_Label Shares_Value_Label">$1.0M</p>
-                </div>
-                <div class="Shares_Slider_Row">
-                    <div class="Shares_Donation_Slider" role="progressbar" aria-label="Donations" aria-valuemin="0" aria-valuemax="10000" aria-valuenow="0">
-                        <div class="Shares_Donation_Fill"></div>
-                        <div class="Shares_Donation_Thumb"></div>
-                    </div>
-                    <p class="Shares_Slider_Label Shares_Donation_Label">$0/$10,000</p>
-                </div>
+                <p class="Shares_Deed_Price">$0 of $10,000 raised</p>
+                <button class="Shares_Deed_Buy_Button" aria-label="Back this project">Back this project</button>
             </div>
         </div>
         <style aria-label="Second_Page_Style">
@@ -912,7 +1177,7 @@ round everything to the nearst 10th px.
             .Shares_Sub_Title.Section_Intro_Shown {
                 opacity: 1;
             }
-            .Road_Map_Button, .Donation_Button {
+            .Road_Map_Button {
                 padding: 4px 12px;
                 border: var(--Main_Button);
                 border-radius: 20px;
@@ -929,11 +1194,7 @@ round everything to the nearst 10th px.
             .Road_Map_Button {
                 margin-top: 10px;
             }
-            .Donation_Button {
-                margin-top: 10px;
-                margin-left: 10px;
-            }
-            .Road_Map_Button.Section_Intro_Shown, .Donation_Button.Section_Intro_Shown {
+            .Road_Map_Button.Section_Intro_Shown {
                 opacity: 1;
                 pointer-events: auto;
             }
@@ -945,8 +1206,8 @@ round everything to the nearst 10th px.
                 display: flex;
                 flex-direction: column;
                 gap: 4px;
-                width: 160px;
-                height: 200px;
+                width: 300px;
+                height: 380px;
                 padding: 10px;
                 border: var(--Main_Div);
                 border-radius: var(--Div_Border-radius);
@@ -976,9 +1237,8 @@ round everything to the nearst 10th px.
                 justify-content: center;
                 gap: 4px;
                 height: 30px;
-                border: var(--Main_Div);
-                border-radius: var(--Div_Border-radius);
-                background: var(--Main_UI_Background);
+                border: none;
+                background: none;
             }
             .Shares_Deed .Shares_Deed_Name {
                 font-size: 12px;
@@ -1004,116 +1264,6 @@ round everything to the nearst 10th px.
             }
             .Shares_Deed_Buy_Button:active {
                 transform: scale(0.95);
-            }
-            .Shares_Sliders {
-                position: absolute;
-                left: 10px;
-                right: 10px;
-                bottom: 20px;
-                display: flex;
-                flex-direction: column;
-                gap: 6px;
-                border: none;
-                background: none;
-                opacity: 0;
-                pointer-events: none;
-                will-change: opacity;
-                transition: opacity 0.5s ease-in-out;
-            }
-            .Shares_Sliders.Section_Intro_Shown {
-                opacity: 1;
-                pointer-events: auto;
-            }
-            .Shares_Sliders p {
-                margin: 0;
-                color: var(--Main_Text_Color);
-                font-size: 10px;
-                white-space: nowrap;
-                cursor: default;
-            }
-            .Shares_Slider_Quarters {
-                display: flex;
-                justify-content: space-around;
-                width: calc(100% - 90px);
-                border: none;
-                background: none;
-            }
-            .Shares_Slider_Row {
-                display: flex;
-                align-items: center;
-                gap: 10px;
-                height: 20px;
-                border: none;
-                background: none;
-            }
-            .Shares_Sliders .Shares_Slider_Label {
-                flex-shrink: 0;
-                width: 80px;
-            }
-            .Shares_Value_Slider {
-                flex: 1;
-                min-width: 0;
-                height: 6px;
-                margin: 0;
-                -webkit-appearance: none;
-                appearance: none;
-                border: var(--Main_Div);
-                border-radius: 10px;
-                background: linear-gradient(to right, #ffffff99 calc(6px + (100% - 12px) * var(--Slider_Ratio, 1)), var(--Main_UI_Background) calc(6px + (100% - 12px) * var(--Slider_Ratio, 1)));
-                outline: none;
-                cursor: var(--Main_Cursor);
-            }
-            .Shares_Value_Slider::-webkit-slider-thumb {
-                -webkit-appearance: none;
-                appearance: none;
-                width: 12px;
-                height: 12px;
-                border: var(--Main_Button);
-                border-radius: 50%;
-                background: var(--Main_Text_Color);
-                box-shadow: var(--Box_Shadow);
-                cursor: var(--Main_Cursor);
-            }
-            .Shares_Value_Slider::-moz-range-thumb {
-                width: 12px;
-                height: 12px;
-                border: var(--Main_Button);
-                border-radius: 50%;
-                background: var(--Main_Text_Color);
-                box-shadow: var(--Box_Shadow);
-                cursor: var(--Main_Cursor);
-            }
-            .Shares_Donation_Slider {
-                position: relative;
-                flex: 1;
-                min-width: 0;
-                height: 6px;
-                border: var(--Main_Div);
-                border-radius: 10px;
-                background: var(--Main_UI_Background);
-            }
-            .Shares_Donation_Fill {
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: calc(6px + (100% - 12px) * var(--Slider_Ratio, 0));
-                height: 100%;
-                border: none;
-                border-radius: 10px;
-                background: #ffffff99;
-            }
-            .Shares_Donation_Thumb {
-                position: absolute;
-                top: 50%;
-                left: calc((100% - 12px) * var(--Slider_Ratio, 0));
-                transform: translateY(-50%);
-                box-sizing: border-box;
-                width: 12px;
-                height: 12px;
-                border: var(--Main_Button);
-                border-radius: 50%;
-                background: var(--Main_Text_Color);
-                box-shadow: var(--Box_Shadow);
             }
             .Second_Page {
                 position: absolute;
@@ -1169,45 +1319,12 @@ round everything to the nearst 10th px.
                     document.querySelector('.Shares_Sub_Title').classList.add('Section_Intro_Shown');
                     setTimeout(function () {
                         document.querySelector('.Road_Map_Button').classList.add('Section_Intro_Shown');
-                        document.querySelector('.Donation_Button').classList.add('Section_Intro_Shown');
                         setTimeout(function () {
                             document.querySelector('.Shares_Deed').classList.add('Section_Intro_Shown');
-                            setTimeout(function () {
-                                document.querySelector('.Shares_Sliders').classList.add('Section_Intro_Shown');
-                            }, 500);
                         }, 500);
                     }, 500);
                 });
             }, { once: true });
-
-            (function () {
-                var valueSlider = document.querySelector('.Shares_Value_Slider');
-                var valueLabel = document.querySelector('.Shares_Value_Label');
-                var formatMoney = function (n) {
-                    if (n >= 1000000) { return '$' + (n / 1000000).toFixed(1) + 'M'; }
-                    if (n >= 1000) { return '$' + Math.round(n / 1000) + 'K'; }
-                    return '$' + n;
-                };
-                var updateValue = function () {
-                    var n = Number(valueSlider.value);
-                    valueSlider.style.setProperty('--Slider_Ratio', n / Number(valueSlider.max));
-                    valueLabel.textContent = formatMoney(n);
-                };
-                valueSlider.addEventListener('input', updateValue);
-                updateValue();
-
-                var donationGoal = 10000;
-                var donationSlider = document.querySelector('.Shares_Donation_Slider');
-                var donationLabel = document.querySelector('.Shares_Donation_Label');
-                // call Sozin_Set_Donations(amount) with the total donated to move the donation slider
-                window.Sozin_Set_Donations = function (amount) {
-                    var n = Math.max(0, Math.min(Number(amount) || 0, donationGoal));
-                    donationSlider.style.setProperty('--Slider_Ratio', n / donationGoal);
-                    donationSlider.setAttribute('aria-valuenow', n);
-                    donationLabel.textContent = '$' + n.toLocaleString('en-US') + '/$' + donationGoal.toLocaleString('en-US');
-                };
-                window.Sozin_Set_Donations(0);
-            })();
         </script>
     </div>
 
@@ -1364,65 +1481,6 @@ round everything to the nearst 10th px.
             })();
         </script>
     </div>
-    <div class="Div_Window Donation_Window" aria-label="Donation_Window">
-        <div class="Donation_Window_Build" aria-label="Donation_Window_Build">
-
-        </div>
-        <style aria-label="Donation_Window_Style">
-            .Donation_Window {
-                position: fixed;
-                top: 50%;
-                left: 50%;
-                width: calc(100% - 60px);
-                height: 280px;
-                backdrop-filter: var(--Glass_Backdrop_Filter);
-                transform: translate(-50%, -50%);
-                opacity: 0;
-                pointer-events: none;
-                transition: opacity 1s cubic-bezier(0, 1, 0, 1);
-                z-index: 20;
-                display: none;
-            }
-            .Donation_Window.Donation_Window_Open {
-                transition-delay: 0.2s;
-                display: block;
-                transform: translate(-50%, -50%);
-                opacity: 1;
-                pointer-events: auto;
-            }
-            @starting-style {
-                .Donation_Window.Donation_Window_Open {
-                    transform: translate(-50%, -50%);
-                    opacity: 0;
-                }
-            }
-            .Donation_Window > .Donation_Window_Build {
-                width: 100%;
-                height: 100%;
-                background: none;
-                border: none;
-            }
-        </style>
-        <script aria-label="Donation_Window_Script">
-            (function () {
-                var win = document.querySelector('.Donation_Window');
-                var close = function () { win.classList.remove('Donation_Window_Open'); };
-                document.querySelector('.Donation_Button').addEventListener('click', function (event) {
-                    event.stopPropagation();
-                    win.classList.add('Donation_Window_Open');
-                });
-                document.addEventListener('click', function (event) {
-                    if (!win.classList.contains('Donation_Window_Open')) { return; }
-                    if (win.contains(event.target)) { return; }
-                    close();
-                });
-                document.addEventListener('keydown', function (e) {
-                    if (e.key === 'Escape') { close(); }
-                });
-            })();
-        </script>
-    </div>
-
     <div class="Div_Window Create_Account_Window" aria-label="Create_Account_Window">
         <div class="Create_Account_Window_Build" aria-label="Create_Account_Window_Build">
             <p class="Create_Account_Window_Title">Create Account</p>
@@ -2115,6 +2173,11 @@ round everything to the nearst 10th px.
             .Kin_Flow_Search input::placeholder {
                 color: var(--Main_Text_Color);
                 opacity: 0.6;
+            }
+            @media (max-width: 768px) {
+                .Kin_Flow_Search {
+                    max-width: calc(100% - 210px);
+                }
             }
         </style>
         <script aria-label="Kin_Flow_Script">
