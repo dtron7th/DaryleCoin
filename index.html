@@ -2244,6 +2244,11 @@ round everything to the nearst 10th px.
         <div class="Scan_Success_Window_Build" aria-label="Scan_Success_Window_Build">
             <svg class="Scan_Success_Check" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="7.5 12.5 10.5 15.5 16.5 9"/></svg>
             <p class="Scan_Success_Text">Scan Successful</p>
+            <div class="Scan_Success_Fields" aria-label="Scan_Success_Fields">
+                <div class="Scan_Success_Field"><p class="Scan_Success_Label">Full Name</p><p class="Scan_Success_Value" data-field="name">-</p></div>
+                <div class="Scan_Success_Field"><p class="Scan_Success_Label">DOB</p><p class="Scan_Success_Value" data-field="dob">-</p></div>
+                <div class="Scan_Success_Field"><p class="Scan_Success_Label">DN</p><p class="Scan_Success_Value" data-field="dn">-</p></div>
+            </div>
             <button class="Scan_Success_Close_Button" aria-label="Close scan success">
                 <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
             </button>
@@ -2253,8 +2258,9 @@ round everything to the nearst 10th px.
                 position: fixed;
                 top: 50%;
                 left: 50%;
-                width: 260px;
-                height: 120px;
+                width: calc(100% - 40px);
+                height: 280px;
+                box-sizing: border-box;
                 border: var(--Main_Div);
                 border-radius: 10px;
                 background: var(--Main_UI_Background);
@@ -2286,9 +2292,8 @@ round everything to the nearst 10th px.
             }
             .Scan_Success_Check {
                 position: absolute;
-                top: 26px;
-                left: 50%;
-                transform: translateX(-50%);
+                top: 20px;
+                left: 20px;
             }
             .Scan_Success_Check polyline {
                 stroke-dasharray: 14;
@@ -2307,16 +2312,71 @@ round everything to the nearst 10th px.
                 background: none;
                 border: none;
             }
+            /* DOS style: plain text lines, no backgrounds, everything left */
             .Scan_Success_Text {
                 position: absolute;
-                top: 74px;
-                left: 50%;
-                transform: translate(-50%, -50%);
+                top: 26px;
+                left: 58px;
                 margin: 0;
                 color: var(--Main_Text_Color);
                 font-size: 12px;
                 font-family: var(--Font_Family);
                 font-weight: normal;
+                text-align: left;
+            }
+            .Scan_Success_Fields {
+                position: absolute;
+                top: 76px;
+                left: 20px;
+                right: 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                border: none;
+                background: none;
+            }
+            .Scan_Success_Field {
+                display: flex;
+                align-items: baseline;
+                justify-content: flex-start;
+                gap: 0;
+                padding: 0;
+                border: none;
+                background: none;
+                opacity: 0;
+                transform: translateX(-12px);
+            }
+            .Scan_Success_Window_Open .Scan_Success_Field {
+                animation: Scan_Success_Field_In 1s cubic-bezier(0, 1, 0, 1) forwards;
+            }
+            .Scan_Success_Window_Open .Scan_Success_Field:nth-child(1) { animation-delay: 0.35s; }
+            .Scan_Success_Window_Open .Scan_Success_Field:nth-child(2) { animation-delay: 0.45s; }
+            .Scan_Success_Window_Open .Scan_Success_Field:nth-child(3) { animation-delay: 0.55s; }
+            @keyframes Scan_Success_Field_In {
+                to { opacity: 1; transform: translateX(0); }
+            }
+            .Scan_Success_Label,
+            .Scan_Success_Value {
+                margin: 0;
+                color: var(--Main_Text_Color);
+                font-family: var(--Font_Family);
+                font-size: 12px;
+                font-weight: normal;
+                text-align: left;
+                background: none;
+            }
+            /* fixed label column so the values line up */
+            .Scan_Success_Label {
+                flex: 0 0 90px;
+                opacity: 0.6;
+                white-space: nowrap;
+            }
+            .Scan_Success_Label::after {
+                content: ':';
+            }
+            .Scan_Success_Value {
+                flex: 1 1 auto;
+                overflow-wrap: anywhere;
             }
             .Scan_Success_Close_Button {
                 position: absolute;
@@ -2340,6 +2400,66 @@ round everything to the nearst 10th px.
             (function () {
                 var win = document.querySelector('.Scan_Success_Window');
                 var close = function () { win.classList.remove('Scan_Success_Window_Open'); };
+
+                // pull the fields out of the ID's barcode (AAMVA standard: 3-letter codes like DAQ, DCS, DAC, DAD, DBB)
+                var readFields = function (raw) {
+                    var f = {};
+                    var keys = /^(DAQ|DCS|DAC|DAD|DCT|DAA|DAB|DBB)$/;
+                    raw.split(/[\n\r\x1e]+/).forEach(function (line) {
+                        var m = line.match(/^(D[A-Z]{2})(.*)$/);
+                        // the first field of a block sits right after "DL" / "ID" (sometimes on the header line)
+                        if (!m || !keys.test(m[1])) { m = line.match(/(?:DL|ID)(D[A-Z]{2})(.*)$/); }
+                        if (m && keys.test(m[1]) && f[m[1]] === undefined) { f[m[1]] = m[2].trim(); }
+                    });
+                    return f;
+                };
+                var clean = function (v) {
+                    if (!v) { return ''; }
+                    v = v.replace(/\s+/g, ' ').trim();
+                    return /^(NONE|UNAVL|UNAVAIL|UNAVAILABLE|N\/A|NMN|NA)$/i.test(v) ? '' : v;
+                };
+                // ID names are printed in capitals; show them as "John Michael Sample"
+                var title = function (v) {
+                    return v.toLowerCase().replace(/(^|[\s\-'])([a-z])/g, function (a, p, c) { return p + c.toUpperCase(); });
+                };
+                var fullName = function (f) {
+                    var first = clean(f.DAC), middle = clean(f.DAD), last = clean(f.DCS || f.DAB);
+                    // older cards: DCT holds first and middle together
+                    if (!first && f.DCT) {
+                        var parts = clean(f.DCT).split(/[ ,]+/);
+                        first = parts.shift() || '';
+                        middle = middle || parts.join(' ');
+                    }
+                    // oldest cards: DAA holds "LAST,FIRST,MIDDLE"
+                    if (!first && !last && f.DAA) {
+                        var p = clean(f.DAA).split(/\s*,\s*/);
+                        last = p[0] || ''; first = p[1] || ''; middle = p.slice(2).join(' ');
+                    }
+                    return title([first, middle, last].filter(Boolean).join(' '));
+                };
+                // US cards write the date MMDDCCYY, Canadian cards CCYYMMDD
+                var birthDate = function (v) {
+                    v = (v || '').replace(/\D/g, '');
+                    if (v.length !== 8) { return ''; }
+                    var mm, dd, yy;
+                    if (/^(19|20)\d\d(0[1-9]|1[0-2])/.test(v) && !/^(0[1-9]|1[0-2])/.test(v)) {
+                        yy = v.slice(0, 4); mm = v.slice(4, 6); dd = v.slice(6, 8);
+                    } else {
+                        mm = v.slice(0, 2); dd = v.slice(2, 4); yy = v.slice(4, 8);
+                    }
+                    return mm + '/' + dd + '/' + yy;
+                };
+                var setField = function (name, value) {
+                    win.querySelector('.Scan_Success_Value[data-field="' + name + '"]').textContent = value || '-';
+                };
+                document.addEventListener('PDF417_Scanned', function (e) {
+                    var f = readFields(e.detail.rawValue || '');
+                    var data = { name: fullName(f), dob: birthDate(f.DBB), dn: clean(f.DAQ) };
+                    window.Sozin_ID_Fields = data;
+                    setField('name', data.name);
+                    setField('dob', data.dob);
+                    setField('dn', data.dn);
+                });
                 win.querySelector('.Scan_Success_Close_Button').addEventListener('click', close);
                 document.addEventListener('click', function (event) {
                     if (!win.classList.contains('Scan_Success_Window_Open')) { return; }
