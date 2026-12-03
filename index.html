@@ -355,6 +355,7 @@ round everything to the nearst 10th px.
         </script>
     </div>
 
+    <script src="zxing.min.js"></script>
 </head>
 <body>
     <div class="Sozin_Main_Page">
@@ -1654,12 +1655,343 @@ round everything to the nearst 10th px.
                 document.addEventListener('click', function (event) {
                     if (!win.classList.contains('Create_Account_Window_Open')) { return; }
                     if (win.contains(event.target)) { return; }
+                    var scannerWin = document.querySelector('.PDF417_Scanner_Window');
+                    if (scannerWin && scannerWin.classList.contains('PDF417_Scanner_Window_Open')) { return; }
                     close();
                 });
                 document.addEventListener('keydown', function (e) {
                     if (e.key === 'Escape') { close(); }
                 });
             });
+        </script>
+    </div>
+    <div class="Div_Window PDF417_Scanner_Window" aria-label="PDF417_Scanner_Window">
+        <div class="PDF417_Scanner_Window_Build" aria-label="PDF417_Scanner_Window_Build">
+            <video class="PDF417_Scanner_Video" autoplay playsinline muted></video>
+            <div class="PDF417_Scanner_Crosshair" aria-hidden="true">
+                <div class="PDF417_Scanner_Corner PDF417_Scanner_Corner_TL"></div>
+                <div class="PDF417_Scanner_Corner PDF417_Scanner_Corner_TR"></div>
+                <div class="PDF417_Scanner_Corner PDF417_Scanner_Corner_BL"></div>
+                <div class="PDF417_Scanner_Corner PDF417_Scanner_Corner_BR"></div>
+                <div class="PDF417_Scanner_Cross_V"></div>
+                <div class="PDF417_Scanner_Cross_H"></div>
+            </div>
+            <p class="PDF417_Scanner_Status">Point the camera at the barcode on the back of your ID</p>
+            <button class="PDF417_Scanner_Close_Button" aria-label="Close scanner">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+            </button>
+        </div>
+        <style aria-label="PDF417_Scanner_Window_Style">
+            .PDF417_Scanner_Window {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                width: 512px;
+                height: 512px;
+                border: var(--Main_Div);
+                border-radius: 10px;
+                background: var(--Main_UI_Background);
+                backdrop-filter: var(--Glass_Backdrop_Filter);
+                -webkit-backdrop-filter: var(--Glass_Backdrop_Filter);
+                box-shadow: var(--Box_Shadow);
+                transform: translate(-50%, -50%);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 1s cubic-bezier(0, 1, 0, 1);
+                z-index: 30;
+                display: none;
+                overflow: hidden;
+            }
+            .PDF417_Scanner_Window.PDF417_Scanner_Window_Open {
+                transition-delay: 0.2s;
+                display: block;
+                opacity: 1;
+                pointer-events: auto;
+            }
+            @starting-style {
+                .PDF417_Scanner_Window.PDF417_Scanner_Window_Open {
+                    opacity: 0;
+                }
+            }
+            .PDF417_Scanner_Window > .PDF417_Scanner_Window_Build {
+                position: relative;
+                width: 100%;
+                height: 100%;
+                background: none;
+                border: none;
+            }
+            .PDF417_Scanner_Video {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            .PDF417_Scanner_Crosshair {
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                border: none;
+                background: none;
+                pointer-events: none;
+            }
+            .PDF417_Scanner_Corner {
+                position: absolute;
+                width: 40px;
+                height: 40px;
+                border: none;
+                background: none;
+            }
+            .PDF417_Scanner_Corner_TL {
+                top: 20px;
+                left: 20px;
+                border-top: 3px solid var(--Scanner_Color, #ffffffcc);
+                border-left: 3px solid var(--Scanner_Color, #ffffffcc);
+            }
+            .PDF417_Scanner_Corner_TR {
+                top: 20px;
+                right: 20px;
+                border-top: 3px solid var(--Scanner_Color, #ffffffcc);
+                border-right: 3px solid var(--Scanner_Color, #ffffffcc);
+            }
+            .PDF417_Scanner_Corner_BL {
+                bottom: 20px;
+                left: 20px;
+                border-bottom: 3px solid var(--Scanner_Color, #ffffffcc);
+                border-left: 3px solid var(--Scanner_Color, #ffffffcc);
+            }
+            .PDF417_Scanner_Corner_BR {
+                bottom: 20px;
+                right: 20px;
+                border-bottom: 3px solid var(--Scanner_Color, #ffffffcc);
+                border-right: 3px solid var(--Scanner_Color, #ffffffcc);
+            }
+            .PDF417_Scanner_Cross_V {
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: 50%;
+                width: 1px;
+                transform: translateX(-50%);
+                border: none;
+                background: #ffffff33;
+            }
+            .PDF417_Scanner_Cross_H {
+                position: absolute;
+                left: 0;
+                right: 0;
+                top: 50%;
+                height: 1px;
+                transform: translateY(-50%);
+                border: none;
+                background: #ffffff33;
+            }
+            .PDF417_Scanner_Window.PDF417_Scanner_Success {
+                --Scanner_Color: #4ade80;
+            }
+            .PDF417_Scanner_Status {
+                position: absolute;
+                bottom: 10px;
+                left: 50%;
+                transform: translateX(-50%);
+                margin: 0;
+                padding: 4px 10px;
+                max-width: calc(100% - 40px);
+                box-sizing: border-box;
+                border-radius: 20px;
+                background: #00000066;
+                color: var(--Main_Text_Color);
+                font-size: 10px;
+                font-family: var(--Font_Family);
+                font-weight: normal;
+                text-align: center;
+            }
+            .PDF417_Scanner_Close_Button {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 24px;
+                height: 24px;
+                padding: 0;
+                border: var(--Main_Button);
+                border-radius: 50%;
+                background: var(--Main_UI_Background);
+                backdrop-filter: var(--Glass_Backdrop_Filter);
+                color: var(--Main_Text_Color);
+                cursor: var(--Main_Cursor);
+            }
+        </style>
+        <script aria-label="PDF417_Scanner_Window_Script">
+            (function () {
+                var win = document.querySelector('.PDF417_Scanner_Window');
+                var video = win.querySelector('.PDF417_Scanner_Video');
+                var status = win.querySelector('.PDF417_Scanner_Status');
+                var scanning = false;
+                var reader = null;
+
+                var stopCamera = function () {
+                    scanning = false;
+                    if (reader) {
+                        try { reader.reset(); } catch (e) {}
+                        reader = null;
+                    }
+                    video.srcObject = null;
+                };
+                var close = function () {
+                    win.classList.remove('PDF417_Scanner_Window_Open');
+                    stopCamera();
+                };
+
+                var onDetected = function (code) {
+                    scanning = false;
+                    win.classList.add('PDF417_Scanner_Success');
+                    status.textContent = 'PDF417 scanned';
+                    window.Sozin_PDF417_Data = code.rawValue;
+                    document.dispatchEvent(new CustomEvent('PDF417_Scanned', { detail: { rawValue: code.rawValue } }));
+                    setTimeout(function () {
+                        close();
+                        document.querySelector('.Scan_Success_Window').classList.add('Scan_Success_Window_Open');
+                    }, 800);
+                };
+                var startScanner = function () {
+                    win.classList.remove('PDF417_Scanner_Success');
+                    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                        status.textContent = 'Camera not available - open this page over localhost or https';
+                        return;
+                    }
+                    if (typeof ZXing === 'undefined' || typeof ZXing.BrowserPDF417Reader !== 'function') {
+                        status.textContent = 'Scanner library failed to load';
+                        return;
+                    }
+                    status.textContent = 'Starting camera...';
+                    reader = new ZXing.BrowserPDF417Reader();
+                    scanning = true;
+                    var onResult = function (result) {
+                        if (!scanning || !result) { return; }
+                        onDetected({ rawValue: result.getText() });
+                    };
+                    var started;
+                    if (typeof reader.decodeFromConstraints === 'function') {
+                        started = reader.decodeFromConstraints({ video: { facingMode: 'environment' }, audio: false }, video, onResult);
+                    } else {
+                        started = reader.decodeFromVideoDevice(undefined, video, onResult);
+                    }
+                    Promise.resolve(started).then(function () {
+                        if (scanning) { status.textContent = 'Point the camera at the barcode on the back of your ID'; }
+                    }).catch(function () {
+                        scanning = false;
+                        status.textContent = 'Camera not available - open this page over localhost or https';
+                    });
+                };
+
+                document.querySelector('.Create_Account_Scan_Button').addEventListener('click', function (event) {
+                    event.stopPropagation();
+                    win.classList.add('PDF417_Scanner_Window_Open');
+                    startScanner();
+                });
+                win.querySelector('.PDF417_Scanner_Close_Button').addEventListener('click', close);
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape' && win.classList.contains('PDF417_Scanner_Window_Open')) { close(); }
+                });
+            })();
+        </script>
+    </div>
+    <div class="Div_Window Scan_Success_Window" aria-label="Scan_Success_Window">
+        <div class="Scan_Success_Window_Build" aria-label="Scan_Success_Window_Build">
+            <p class="Scan_Success_Text">Scan Successful</p>
+            <button class="Scan_Success_Close_Button" aria-label="Close scan success">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+            </button>
+        </div>
+        <style aria-label="Scan_Success_Window_Style">
+            .Scan_Success_Window {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                width: 260px;
+                height: 120px;
+                border: var(--Main_Div);
+                border-radius: 10px;
+                background: var(--Main_UI_Background);
+                backdrop-filter: var(--Glass_Backdrop_Filter);
+                -webkit-backdrop-filter: var(--Glass_Backdrop_Filter);
+                box-shadow: var(--Box_Shadow);
+                transform: translate(-50%, -50%);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 1s cubic-bezier(0, 1, 0, 1);
+                z-index: 30;
+                display: none;
+            }
+            .Scan_Success_Window.Scan_Success_Window_Open {
+                transition-delay: 0.2s;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                opacity: 1;
+                pointer-events: auto;
+            }
+            @starting-style {
+                .Scan_Success_Window.Scan_Success_Window_Open {
+                    opacity: 0;
+                }
+            }
+            .Scan_Success_Window > .Scan_Success_Window_Build {
+                position: relative;
+                width: 100%;
+                height: 100%;
+                background: none;
+                border: none;
+            }
+            .Scan_Success_Text {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                margin: 0;
+                color: var(--Main_Text_Color);
+                font-size: 12px;
+                font-family: var(--Font_Family);
+                font-weight: normal;
+            }
+            .Scan_Success_Close_Button {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 24px;
+                height: 24px;
+                padding: 0;
+                border: var(--Main_Button);
+                border-radius: 50%;
+                background: var(--Main_UI_Background);
+                backdrop-filter: var(--Glass_Backdrop_Filter);
+                color: var(--Main_Text_Color);
+                cursor: var(--Main_Cursor);
+            }
+        </style>
+        <script aria-label="Scan_Success_Window_Script">
+            (function () {
+                var win = document.querySelector('.Scan_Success_Window');
+                var close = function () { win.classList.remove('Scan_Success_Window_Open'); };
+                win.querySelector('.Scan_Success_Close_Button').addEventListener('click', close);
+                document.addEventListener('click', function (event) {
+                    if (!win.classList.contains('Scan_Success_Window_Open')) { return; }
+                    if (win.contains(event.target)) { return; }
+                    close();
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape') { close(); }
+                });
+            })();
         </script>
     </div>
     <!-- Web Info sits outside both pages so it opens over whichever page is showing -->
@@ -2000,6 +2332,9 @@ round everything to the nearst 10th px.
                 <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
             </button>
             <div class="Kin_Flow_Sidebar" aria-label="Kin_Flow_Sidebar">
+                <button class="Kin_Flow_Nav_Button" aria-label="Profile">
+                    <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </button>
                 <button class="Kin_Flow_Nav_Button" aria-label="World">
                     <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                 </button>
@@ -2021,6 +2356,7 @@ round everything to the nearst 10th px.
                 <input type="text" placeholder="Search" aria-label="Search Kin Flow">
             </div>
             <div class="Kin_Flow_Content" aria-label="Kin_Flow_Content">
+                <div class="Kin_Flow_Tab Kin_Flow_Tab_Profile" aria-label="Profile"></div>
                 <div class="Kin_Flow_Tab Kin_Flow_Tab_World Kin_Flow_Tab_Active" aria-label="World"></div>
                 <div class="Kin_Flow_Tab Kin_Flow_Tab_Message" aria-label="Message"></div>
                 <div class="Kin_Flow_Tab Kin_Flow_Tab_Feed" aria-label="Feed"></div>
@@ -2195,14 +2531,15 @@ round everything to the nearst 10th px.
 
                 // tab switching: click a nav button to show its tab
                 var navButtons = document.querySelectorAll('.Kin_Flow_Nav_Button');
-                navButtons.forEach(function (button, i) {
-                    if (i === 0) { button.classList.add('Kin_Flow_Nav_Active'); }
+                navButtons.forEach(function (button) {
+                    var name = button.getAttribute('aria-label');
+                    var tab = document.querySelector('.Kin_Flow_Tab_' + name);
+                    if (tab.classList.contains('Kin_Flow_Tab_Active')) { button.classList.add('Kin_Flow_Nav_Active'); }
                     button.addEventListener('click', function () {
                         navButtons.forEach(function (b) { b.classList.remove('Kin_Flow_Nav_Active'); });
                         document.querySelectorAll('.Kin_Flow_Tab').forEach(function (t) { t.classList.remove('Kin_Flow_Tab_Active'); });
                         button.classList.add('Kin_Flow_Nav_Active');
-                        var name = button.getAttribute('aria-label');
-                        document.querySelector('.Kin_Flow_Tab_' + name).classList.add('Kin_Flow_Tab_Active');
+                        tab.classList.add('Kin_Flow_Tab_Active');
                     });
                 });
             })();
