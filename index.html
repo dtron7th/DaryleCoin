@@ -982,15 +982,15 @@ round everything to the nearst 10th px.
                     })();
                 </script>
 
-                <div class="Kickstarter_Promo" aria-label="Kickstarter_Promo">
-                    <button class="Kickstarter_Promo_Close" aria-label="Close Kickstarter promo">
+                <div class="GoFundMe_Promo" aria-label="GoFundMe_Promo">
+                    <button class="GoFundMe_Promo_Close" aria-label="Close GoFundMe promo">
                         <svg viewBox="0 0 24 24" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
                     </button>
-                    <p class="Kickstarter_Promo_Text">Help me raise $10,000 on Kickstarter</p>
+                    <p class="GoFundMe_Promo_Text">Help me raise $10,000 on GoFundMe</p>
                 </div>
 
-                <style aria-label="Kickstarter_Promo_Style">
-                    .Kickstarter_Promo {
+                <style aria-label="GoFundMe_Promo_Style">
+                    .GoFundMe_Promo {
                         position: absolute;
                         top: calc(100% + 10px);
                         left: -30px;
@@ -1008,11 +1008,11 @@ round everything to the nearst 10th px.
                         transition: opacity 0.5s ease-in-out;
                         z-index: 4;
                     }
-                    .Kickstarter_Promo.Section_Intro_Shown {
+                    .GoFundMe_Promo.Section_Intro_Shown {
                         opacity: 1;
                         pointer-events: auto;
                     }
-                    .Kickstarter_Promo_Text {
+                    .GoFundMe_Promo_Text {
                         margin: 0;
                         padding-right: 14px;
                         color: var(--Main_Text_Color);
@@ -1020,7 +1020,7 @@ round everything to the nearst 10th px.
                         font-family: var(--Font_Family);
                         font-weight: normal;
                     }
-                    .Kickstarter_Promo_Close {
+                    .GoFundMe_Promo_Close {
                         position: absolute;
                         top: 4px;
                         right: 4px;
@@ -1037,14 +1037,14 @@ round everything to the nearst 10th px.
                         cursor: var(--Main_Cursor);
                     }
                 </style>
-                <script aria-label="Kickstarter_Promo_Script">
+                <script aria-label="GoFundMe_Promo_Script">
                     (function () {
-                        var promo = document.querySelector('.Kickstarter_Promo');
+                        var promo = document.querySelector('.GoFundMe_Promo');
                         // appears after the final UI sequence: the down button fades in last, then this card
                         document.addEventListener('Page_Down_Intro_Done', function () {
                             promo.classList.add('Section_Intro_Shown');
                         });
-                        document.querySelector('.Kickstarter_Promo_Close').addEventListener('click', function (event) {
+                        document.querySelector('.GoFundMe_Promo_Close').addEventListener('click', function (event) {
                             event.stopPropagation();
                             promo.classList.remove('Section_Intro_Shown');
                             setTimeout(function () { promo.style.display = 'none'; }, 500);
@@ -1142,16 +1142,16 @@ round everything to the nearst 10th px.
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 15 12 9 18 15"/></svg>
             </button>
             <div class="Shares_Section" aria-label="Shares_Section">
-                <p class="Shares_Title">Kickstarter</p>
+                <p class="Shares_Title">GoFundMe</p>
                 <p class="Shares_Sub_Title">Give birth to a technology revolution</p>
                 <button class="Road_Map_Button" aria-label="Road Map">Road Map</button>
             </div>
             <div class="Shares_Deed" aria-label="Shares_Deed">
                 <div class="Shares_Deed_Header">
-                    <p class="Shares_Deed_Name">Sozin - X Kickstarter</p>
+                    <p class="Shares_Deed_Name">Sozin - X GoFundMe</p>
                 </div>
                 <p class="Shares_Deed_Price">$0 of $10,000 raised</p>
-                <button class="Shares_Deed_Buy_Button" aria-label="Back this project">Back this project</button>
+                <button class="Shares_Deed_Buy_Button" aria-label="Donate">Donate</button>
             </div>
         </div>
         <style aria-label="Second_Page_Style">
