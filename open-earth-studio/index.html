@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Earth Studio</title>
+
+    <!-- CesiumJS, pinned to one version. To upgrade, change 1.148.1 in all three places. -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Widgets/widgets.css">
+    <script>window.CESIUM_BASE_URL = 'https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/';</script>
+    <!-- Lets every module write: import * as Cesium from 'cesium' (the same line works in Vite or webpack) -->
+    <script type="importmap">
+        { "imports": { "cesium": "https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/index.js" } }
+    </script>
+
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+    <div id="earth"></div>
+
+    <form id="search" class="glass" autocomplete="off">
+        <input type="text" placeholder="Search a place, or type: lat, lon" aria-label="Search or fly to">
+        <button type="submit">Go</button>
+        <ul id="search-results" class="glass" hidden></ul>
+    </form>
+
+    <aside id="layers" class="glass" aria-label="Layers"></aside>
+    <aside id="inspector" class="glass" aria-label="Inspector" hidden></aside>
+    <div id="hud" class="glass" aria-label="Camera position"></div>
+    <div id="toasts" aria-live="polite"></div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

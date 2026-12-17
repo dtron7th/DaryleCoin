@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete your Green Golf account</title>
+    <meta name="description" content="Delete your Green Golf account and its data, in the game or on this page.">
+
+    <style aria-label="Sozin-X_Style_Manager">
+    :root {
+        --Sozin_Main_Page_Background: #000;
+        --Glass: #79797933;
+        --Line: #ffffff2e;
+        --Text: #ffffff;
+        --Text_Dim: #c4c8cc;
+        --Accent: #ff4444;
+        --Good: #7fe0a0;
+        --Radius: 5px;
+    }
+    @font-face {
+        font-family: 'SozinReadFont';
+        font-weight: 400;
+        font-display: swap;
+        src: url('/Fonts/geist-font-v1.9.2/geist-font/Geist/webfonts/Geist-Regular.woff2') format('woff2');
+    }
+    @font-face {
+        font-family: 'SozinReadFont';
+        font-weight: 600;
+        font-display: swap;
+        src: url('/Fonts/geist-font-v1.9.2/geist-font/Geist/webfonts/Geist-SemiBold.woff2') format('woff2');
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { background: var(--Sozin_Main_Page_Background); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { color: var(--Text); font: 400 16px/1.6 'SozinReadFont', system-ui, sans-serif; overflow-wrap: break-word; }
+    a { color: var(--Text); text-underline-offset: 3px; }
+    a:hover { color: var(--Accent); }
+    :focus-visible { outline: 2px solid var(--Text); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+
+    .Golf_Doc_Header {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        min-height: 220px;
+        padding: 70px 20px 20px;
+        background: linear-gradient(to bottom, #00000066, #000000), url('Images/Games/Green_Golf/green-golf-render.jpg') center 60% / cover no-repeat;
+    }
+    .Golf_Doc_Header_Build { width: 100%; max-width: 640px; margin: 0 auto; }
+    .Golf_Doc_Build { width: 100%; max-width: 680px; margin: 0 auto; }
+    .Golf_Doc_Name { white-space: nowrap; }
+    .Golf_Doc_Back {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        padding: 0 14px;
+        border: 1px solid var(--Line);
+        border-radius: var(--Radius);
+        background: #00000080;
+        font-size: 14px;
+        text-decoration: none;
+    }
+    h1 { font-size: 32px; line-height: 1.2; font-weight: 600; text-wrap: balance; }
+    .Golf_Doc_Sub { margin-top: 6px; color: var(--Text_Dim); font-size: 14px; }
+    .Golf_Doc_Build { padding: 20px 20px 70px; }
+    h2 { margin: 40px 0 10px; font-size: 20px; line-height: 1.3; font-weight: 600; scroll-margin-top: 20px; }
+    h3 { margin: 20px 0 4px; font-size: 16px; font-weight: 600; }
+    p + p, ul + p, ol + p { margin-top: 10px; }
+    #confirm { margin-top: 20px; }
+    ul, ol { margin: 10px 0 0; padding-left: 22px; }
+    li { margin-top: 6px; }
+    li::marker { color: var(--Text_Dim); }
+    strong { font-weight: 600; }
+
+    .Golf_Doc_Panel { margin-top: 20px; padding: 20px; border: 1px solid var(--Line); border-radius: var(--Radius); background: var(--Glass); }
+    .Golf_Doc_Panel > h2:first-child { margin-top: 0; }
+    label { display: block; margin-top: 16px; font-size: 14px; color: var(--Text_Dim); }
+    input, textarea {
+        display: block;
+        width: 100%;
+        min-height: 46px;
+        margin-top: 6px;
+        padding: 10px 12px;
+        border: 1px solid var(--Line);
+        border-radius: var(--Radius);
+        background: #00000080;
+        color: var(--Text);
+        font: inherit;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    button {
+        min-height: 46px;
+        margin: 20px 10px 0 0;
+        padding: 0 20px;
+        border: 1px solid var(--Line);
+        border-radius: var(--Radius);
+        background: var(--Glass);
+        color: var(--Text);
+        font: 600 16px 'SozinReadFont', system-ui, sans-serif;
+        cursor: pointer;
+    }
+    button:hover { border-color: var(--Text); }
+    button:disabled { opacity: 0.5; cursor: default; }
+    button.Golf_Doc_Danger { border-color: #c62828; background: #c62828; }
+    .Golf_Doc_Status { margin-top: 16px; font-weight: 600; }
+    .Golf_Doc_Status[data-kind="bad"] { color: #ff9c94; }
+    .Golf_Doc_Status[data-kind="good"] { color: var(--Good); }
+    </style>
+</head>
+<body>
+    <header class="Golf_Doc_Header">
+        <a class="Golf_Doc_Back" href="green-golf.html">Back to Green Golf</a>
+        <div class="Golf_Doc_Header_Build">
+            <h1>Delete your <span class="Golf_Doc_Name">Green Golf</span> account</h1>
+            <p class="Golf_Doc_Sub">Green Golf, by Sozin - X</p>
+        </div>
+    </header>
+    <main class="Golf_Doc_Build">
+
+        <p>You can delete your account in the game or on this page. Either way it's permanent, and nobody can bring it back.</p>
+
+        <section class="Golf_Doc_Panel" aria-labelledby="now">
+            <h2 id="now">Delete it here</h2>
+            <p>Sign in to show the account is yours. Your password goes only to Google Firebase, the game's sign-in service.</p>
+            <form id="delete-form" novalidate>
+                <label>Email (or user name, if your account has no email)
+                    <input name="login" type="text" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="120" required>
+                </label>
+                <label>Password
+                    <input name="password" type="password" autocomplete="current-password" required>
+                </label>
+                <button type="submit">Continue</button>
+            </form>
+            <div id="confirm" hidden>
+                <p>Delete <strong id="confirm-name"></strong> and everything listed below? This can't be undone.</p>
+                <button type="button" class="Golf_Doc_Danger" id="confirm-yes">Delete forever</button>
+                <button type="button" id="confirm-no">Keep my account</button>
+            </div>
+            <p class="Golf_Doc_Status" id="delete-status" role="status"></p>
+        </section>
+
+        <h2>Delete it in the game</h2>
+        <ol>
+            <li>Open Green Golf and sign in.</li>
+            <li>Open <strong>Profile</strong>, then <strong>Profile Options</strong>.</li>
+            <li>Tap <strong>Delete Account</strong>, enter your password, then tap <strong>Delete Forever</strong>.</li>
+        </ol>
+
+        <section class="Golf_Doc_Panel" aria-labelledby="ask">
+            <h2 id="ask">Can't sign in? Ask us to delete it</h2>
+            <p>Use the email address on your account, so we can check that it's yours.</p>
+            <p id="email-line" hidden>Or email <a id="email-link"></a>.</p>
+            <form id="ask-form" novalidate>
+                <label>User name
+                    <input name="userName" type="text" autocapitalize="none" spellcheck="false" maxlength="60">
+                </label>
+                <label>Your email address
+                    <input name="contact" type="email" autocomplete="email" maxlength="120" required>
+                </label>
+                <label>Anything we should know (optional)
+                    <textarea name="message" maxlength="1000"></textarea>
+                </label>
+                <button type="submit">Send request</button>
+                <p class="Golf_Doc_Status" id="ask-status" role="status"></p>
+            </form>
+        </section>
+
+        <h2 id="erased">What gets erased</h2>
+        <ul>
+            <li>Your sign-in, user name, email address and password.</li>
+            <li>Your profile, bio, picture, stats and online status.</li>
+            <li>Your friends, friend requests and blocked players.</li>
+            <li>Messages you sent, for both people in the chat.</li>
+            <li>Matches you created and match results saved by your account.</li>
+            <li>Courses you saved to your account, and courses you published.</li>
+        </ul>
+        <p>Deleting in the game also erases your tokens, diamonds, club upgrades and saved courses from that device. If you delete here, uninstall the game to remove those.</p>
+
+        <h2 id="kept">What is kept</h2>
+        <ul>
+            <li>Reports about players, including ones you sent, so we can deal with abuse.</li>
+            <li>Match results saved by other players, which can still show your user name.</li>
+            <li>Messages other players sent you, which stay in their own chats.</li>
+            <li>Advertising data held by Google, under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</li>
+        </ul>
+        <p>Read the full <a href="green-golf-privacy.html">Green Golf Privacy Policy</a>.</p>
+    </main>
+
+    <script aria-label="Golf_Delete_Account_Script">
+    // Where the forms are sent: the game's own database. These are the same public settings the game ships with.
+    const DATABASE = 'https://global-golf-olympics-default-rtdb.firebaseio.com';
+    // Want to show an email too? Put it between the quotes and it appears on this page.
+    const CONTACT_EMAIL = '';
+
+    const $ = id => document.getElementById(id);
+    function say(id, text, kind) { $(id).textContent = text; $(id).dataset.kind = kind || ''; }
+    if (CONTACT_EMAIL) {
+        $('email-link').href = 'mailto:' + CONTACT_EMAIL;
+        $('email-link').textContent = CONTACT_EMAIL;
+        $('email-line').hidden = false;
+    }
+
+    // Leaves a note that only the developer can read.
+    async function sendRequest(kind, contact, userName, message) {
+        const body = { kind, contact, sentMs: { '.sv': 'timestamp' } };
+        if (userName) body.userName = userName;
+        if (message) body.message = message;
+        const id = crypto.randomUUID();
+        const reply = await fetch(DATABASE + '/privacyRequests/' + id + '.json', { method: 'PUT', body: JSON.stringify(body) });
+        if (!reply.ok) throw new Error('refused');
+    }
+    function requestForm(formId, statusId, kind) {
+        $(formId).addEventListener('submit', async e => {
+            e.preventDefault();
+            const form = e.target, button = form.querySelector('button'), f = form.elements;
+            const contact = f.contact.value.trim();
+            if (contact.length < 5) { say(statusId, 'Enter an email address we can reply to.', 'bad'); f.contact.focus(); return; }
+            button.disabled = true;
+            say(statusId, 'Sending...');
+            try {
+                await sendRequest(kind, contact, f.userName ? f.userName.value.trim() : '', f.message ? f.message.value.trim() : '');
+                form.reset();
+                say(statusId, kind === 'delete' ? 'Request sent. We\'ll reply to ' + contact + '.' : 'Message sent. We\'ll reply to ' + contact + '.', 'good');
+            } catch (_) {
+                say(statusId, 'That didn\'t send. Check your connection and try again.', 'bad');
+            }
+            button.disabled = false;
+        });
+    }
+
+    requestForm('ask-form', 'ask-status', 'delete');
+
+    // ---- deleting the account (the same steps as GolfFirebase.DeleteAccount in the game)
+    const API_KEY = 'AIzaSyBxd6y_1T5ZqWS-U8L96C2sI4lILvcIThk';
+    const LOGIN_DOMAIN = '@players.globalgolfolympics.example';
+    let account = null;
+
+    class Problem extends Error {}
+    const OFFLINE = 'Couldn\'t reach the server. Check your connection and try again.';
+    const NOT_ALL = 'Some of your data couldn\'t be erased, so your account is still open. Try again, or send us a request below.';
+
+    async function sha1(text) {
+        const hash = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(text));
+        return [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    async function web(url, options) {
+        try { return await fetch(url, options); } catch (_) { throw new Problem(OFFLINE); }
+    }
+    const dbUrl = path => DATABASE + path.split('/').map(encodeURIComponent).join('/') + '.json?auth=' + encodeURIComponent(account.token);
+    async function read(path) {
+        const reply = await web(dbUrl(path));
+        if (!reply.ok) throw new Problem(NOT_ALL);
+        return await reply.json() || {};
+    }
+    async function erase(path) {
+        const reply = await web(dbUrl(path), { method: 'DELETE' });
+        if (!reply.ok) throw new Problem(NOT_ALL);
+    }
+    async function auth(action, body) {
+        return web('https://identitytoolkit.googleapis.com/v1/accounts:' + action + '?key=' + API_KEY,
+            { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    }
+
+    async function signIn(login, password) {
+        login = login.trim();
+        const name = login.toLowerCase();
+        // Accounts from before emails, which never added one, sign in with an address made from the user name.
+        const email = login.includes('@') ? login : (/^[a-z0-9_]+$/.test(name) ? name : 'u_' + await sha1(name)) + LOGIN_DOMAIN;
+        const reply = await auth('signInWithPassword', { email, password, returnSecureToken: true });
+        const data = await reply.json();
+        if (!reply.ok) {
+            const why = (data.error && data.error.message) || '';
+            if (why.startsWith('TOO_MANY')) throw new Problem('Too many tries. Wait a few minutes, then try again.');
+            if (why.startsWith('USER_DISABLED')) throw new Problem('This account is turned off. Send us a request below.');
+            throw new Problem('That email or password is wrong.');
+        }
+        account = { token: data.idToken, uid: data.localId };
+        const record = await read('/accounts/' + account.uid);
+        account.name = record.username || login;
+        account.key = await sha1(account.name.trim().toLowerCase());
+        return account;
+    }
+
+    async function eraseEverything() {
+        const me = account.uid;
+        const [friends, requests, sent, inbox] = await Promise.all(
+            ['friends', 'friendRequests', 'sentRequests', 'inbox'].map(list => read('/' + list + '/' + me)));
+        for (const other of Object.keys(friends)) await erase('/friends/' + other + '/' + me);
+        for (const other of Object.keys(requests)) await erase('/sentRequests/' + other + '/' + me);
+        for (const other of Object.keys(sent)) await erase('/friendRequests/' + other + '/' + me);
+        for (const other of Object.keys(inbox)) {
+            const chat = '/chats/' + (me < other ? me + '_' + other : other + '_' + me) + '/messages';
+            const messages = await read(chat);
+            for (const id of Object.keys(messages)) if (messages[id] && messages[id].from === me) await erase(chat + '/' + id);
+            await erase('/inbox/' + other + '/' + me);
+        }
+        const published = await read('/publishedCourses/index');
+        for (const id of Object.keys(published)) if (id.startsWith(me + '_'))
+            for (const part of ['index', 'files', 'pictures']) await erase('/publishedCourses/' + part + '/' + id);
+        for (const list of ['matches', 'matchResults']) {
+            const all = await read('/' + list);
+            for (const id of Object.keys(all)) if (all[id] && all[id].ownerUid === me) await erase('/' + list + '/' + id);
+        }
+        for (const list of ['courseLibrary', 'profiles', 'online', 'accountIndex', 'avatars', 'friends', 'friendRequests',
+            'sentRequests', 'inbox', 'blocks', 'accounts']) await erase('/' + list + '/' + me);
+        // The user name goes just before the sign-in. If the sign-in can't be removed, the name goes back,
+        // so a problem never leaves an account that nobody can open.
+        const owner = await web(DATABASE + '/loginNames/' + account.key + '/uid.json');
+        const mine = owner.ok && await owner.json() === me;
+        if (mine) await erase('/loginNames/' + account.key);
+        const gone = await auth('delete', { idToken: account.token });
+        if (!gone.ok) {
+            if (mine) await web(dbUrl('/loginNames/' + account.key), { method: 'PUT', body: JSON.stringify({ uid: me }) });
+            throw new Problem(NOT_ALL);
+        }
+    }
+
+    $('delete-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const f = e.target.elements, button = e.target.querySelector('button');
+        if (!f.login.value.trim() || !f.password.value) { say('delete-status', 'Enter your email and password.', 'bad'); return; }
+        button.disabled = true;
+        say('delete-status', 'Checking...');
+        try {
+            await signIn(f.login.value, f.password.value);
+            f.password.value = '';
+            $('confirm-name').textContent = account.name;
+            $('delete-form').hidden = true;
+            $('confirm').hidden = false;
+            say('delete-status', '');
+            $('confirm-no').focus();
+        } catch (problem) {
+            say('delete-status', problem instanceof Problem ? problem.message : OFFLINE, 'bad');
+        }
+        button.disabled = false;
+    });
+    $('confirm-no').addEventListener('click', () => {
+        account = null;
+        $('delete-form').reset();
+        $('delete-form').hidden = false;
+        $('confirm').hidden = true;
+        say('delete-status', 'Nothing was deleted.');
+    });
+    $('confirm-yes').addEventListener('click', async () => {
+        $('confirm-yes').disabled = $('confirm-no').disabled = true;
+        say('delete-status', 'Deleting. Keep this page open...');
+        try {
+            await eraseEverything();
+            $('confirm').hidden = true;
+            say('delete-status', 'Your account is deleted.', 'good');
+            account = null;
+        } catch (problem) {
+            say('delete-status', problem instanceof Problem ? problem.message : NOT_ALL, 'bad');
+        }
+        $('confirm-yes').disabled = $('confirm-no').disabled = false;
+    });
+    </script>
+</body>
+</html>

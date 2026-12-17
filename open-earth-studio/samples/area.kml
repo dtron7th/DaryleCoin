@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Sample area</name>
+    <Style id="park"><LineStyle><color>ff50c878</color><width>3</width></LineStyle><PolyStyle><color>6650c878</color></PolyStyle></Style>
+    <Placemark>
+      <name>Rittenhouse Square (approximate)</name>
+      <description><![CDATA[<b>Sample polygon</b> drawn on the ground]]></description>
+      <styleUrl>#park</styleUrl>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>
+        -75.1732,39.9487,0 -75.1708,39.9484,0 -75.1704,39.9502,0 -75.1728,39.9505,0 -75.1732,39.9487,0
+      </coordinates></LinearRing></outerBoundaryIs></Polygon>
+    </Placemark>
+  </Document>
+</kml>

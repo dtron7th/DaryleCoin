@@ -1,0 +1,47 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Philadelphia City Hall",
+        "completed": 1901
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.1635,
+          39.9526
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Independence Hall",
+        "completed": 1753
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.15,
+          39.9489
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Philadelphia Museum of Art",
+        "completed": 1928
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.181,
+          39.9656
+        ]
+      }
+    }
+  ]
+}
