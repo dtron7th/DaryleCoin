@@ -259,53 +259,39 @@
         cityButtons(); mode();
     });
 
-    // ================= updates =================
-    // GitHub builds each push and sends it to Google Play; this window asks Google Play for a newer
-    // version and installs it in the app (Google Play only allows apps from Play to update through Play).
-    var Cap = window.Capacitor, native = !!(Cap && Cap.isNativePlatform && Cap.isNativePlatform());
-    var Updater = native && Cap.registerPlugin ? Cap.registerPlugin('AppUpdate') : null;
-    var win = $('.Update'), text = $('.Update_Text'), bar = $('.Update_Bar'), now = $('.Update_Now'), later = $('.Update_Later');
-    var note = function (t) { $('[data-note="update"]').textContent = t; };
-    var info = null;
-    var askUpdate = function (i) {
-        info = i;
-        $('.Update_Title').textContent = 'Update available';
-        text.textContent = 'Open Earth ' + (i.availableVersionName || 'build ' + i.availableVersionCode) + ' is ready. You have ' + i.currentVersionName + '.';
-        bar.hidden = true; now.disabled = false; later.disabled = false; now.textContent = 'Update now';
-        win.hidden = false;
+    // ================= Android back button (used by updater.js) =================
+    window.__openEarthBack = function () {
+        if (!listBox.hidden) { closeList(); input.blur(); return true; }
+        if (!agent.hidden) { toggleAgent(false); return true; }
+        if (!side.hidden) { side.hidden = true; store.set('side', false); $$('.Activity_Button[data-panel]').forEach(function (b) { b.classList.remove('On'); }); $('[data-toggle="side"]').classList.remove('On'); return true; }
+        if (!$('.Open_Earth_Tab_World').classList.contains('Open_Earth_Tab_Active')) { showPage('World'); return true; }
+        return false;
     };
-    var checkUpdate = function (byHand) {
-        if (!Updater) { if (byHand) { note('Updates are checked in the tablet app.'); } return; }
-        if (byHand) { note('Checking...'); }
-        Updater.getAppUpdateInfo().then(function (i) {
-            $('[data-version]').textContent = i.currentVersionName;
-            if (i.updateAvailability === 2) { note('A new version is ready.'); askUpdate(i); }
-            else { note('Open Earth is up to date (' + i.currentVersionName + ').'); }
-        }).catch(function () {
-            // not installed from Google Play (for example a test APK), so Google Play can't update it
-            if (byHand) { note('This copy was not installed from Google Play. Install Open Earth from Google Play to get updates.'); }
-        });
-    };
-    var flexible = function () {
-        bar.hidden = false; now.disabled = true; later.disabled = true; text.textContent = 'Downloading the update...';
-        Updater.addListener('onFlexibleUpdateStateChange', function (st) {
-            if (st.totalBytesToDownload) { $('span', bar).style.width = Math.round(100 * st.bytesDownloaded / st.totalBytesToDownload) + '%'; }
-            if (st.installStatus === 11) { text.textContent = 'Installing... Open Earth will restart.'; Updater.completeFlexibleUpdate(); }
-            if (st.installStatus === 5 || st.installStatus === 6) { text.textContent = 'The update did not finish. Try again later.'; later.disabled = false; }
-        });
-        Updater.startFlexibleUpdate().catch(function () { text.textContent = 'The update could not start. Try again later.'; later.disabled = false; });
-    };
-    now.addEventListener('click', function () {
-        if (!info) { return; }
-        if (info.immediateUpdateAllowed) {
-            win.hidden = true; // Google Play shows its own full screen install and restarts the app
-            Updater.performImmediateUpdate().then(function (r) { if (r && r.code !== 0) { askUpdate(info); } }).catch(function () { askUpdate(info); });
-        } else if (info.flexibleUpdateAllowed) { flexible(); }
-        else { Updater.openAppStore(); }
+
+    // ================= graphics and crash recovery =================
+    var graphicsMode = function () { try { return localStorage.getItem('Open_Earth_Graphics') || 'full'; } catch (e) { return 'full'; } };
+    $$('[data-graphics]').forEach(function (b) {
+        b.classList.toggle('On', b.dataset.graphics === graphicsMode());
+        b.addEventListener('click', function () { if (b.dataset.graphics !== graphicsMode() && E()) { E().graphics(b.dataset.graphics); } });
     });
-    later.addEventListener('click', function () { win.hidden = true; });
-    $('[data-do="check-update"]').addEventListener('click', function () { checkUpdate(true); });
-    setTimeout(function () { checkUpdate(false); }, 3000); // every start, like the Snippet Tool
+    // called by the Android app after the page had to be restarted (the graphics ran out of memory)
+    window.__openEarthCrashed = function () {
+        try { sessionStorage.setItem('Open_Earth_Restarted', '1'); } catch (e) { /* storage is off */ }
+        if (graphicsMode() !== 'lite') { try { localStorage.setItem('Open_Earth_Graphics', 'lite'); } catch (e) { /* storage is off */ } location.reload(); return; }
+        restartNote();
+    };
+    var restartNote = function () {
+        var flag = false;
+        try { flag = sessionStorage.getItem('Open_Earth_Restarted') === '1'; sessionStorage.removeItem('Open_Earth_Restarted'); } catch (e) { /* storage is off */ }
+        if (!flag) { return; }
+        var m = $('.Open_Earth_Message');
+        setTimeout(function () {
+            m.textContent = 'Open Earth restarted after running out of graphics memory. It now uses Lite graphics (Settings).';
+            m.classList.add('Open_Earth_Message_Shown');
+            setTimeout(function () { m.classList.remove('Open_Earth_Message_Shown'); }, 9000);
+        }, 4000);
+    };
+    restartNote();
 
     // ================= start =================
     showPage('World');

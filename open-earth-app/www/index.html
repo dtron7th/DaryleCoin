@@ -156,6 +156,12 @@
                 </div>
             </div>
             <p class="Note" data-note="key"></p>
+            <h3 class="Panel_Head">Graphics</h3>
+            <div class="Choice">
+                <button class="Choice_Button" data-graphics="full">Full</button>
+                <button class="Choice_Button" data-graphics="lite">Lite</button>
+            </div>
+            <p class="Note">Lite uses less memory: a slightly softer picture and fewer trees. Use it if Open Earth closes by itself. The app restarts to switch.</p>
             <h3 class="Panel_Head">App</h3>
             <button class="Wide_Button" data-do="check-update">Check for updates</button>
             <p class="Note" data-note="update"></p>
@@ -236,6 +242,7 @@
                 <span class="Update_Title">Update available</span>
             </div>
             <p class="Update_Text">A new version of Open Earth is ready.</p>
+            <div class="Update_Notes" hidden><b>What's new</b><div></div></div>
             <div class="Update_Bar" hidden><span></span></div>
             <div class="Update_Row">
                 <button class="Update_Later">Later</button>
@@ -255,6 +262,7 @@
 </div>
 
 <script src="app.js"></script>
+<script src="updater.js"></script>
 <script src="open-earth.js"></script>
 </body>
 </html>

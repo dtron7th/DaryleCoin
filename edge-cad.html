@@ -202,7 +202,8 @@ round everything to the nearst 10th px.
 
             <div class="Cad_Page_Download" aria-label="Cad_Page_Download">
                 <a class="Cad_Page_Play_Button" href="https://play.google.com/store/apps/details?id=com.sozinx.edgecad" target="_blank" rel="noopener" aria-label="Get Edge CAD on Google Play">
-                    <img src="Images/Apps/Edge_CAD/google-play-badge.png" alt="Get it on Google Play" draggable="false">
+                    <img class="Cad_Page_Play_Icon" src="Images/Apps/Open_Earth/google-play-icon.png" alt="" draggable="false">
+                    <span>Get it on Google Play</span>
                 </a>
                 <p class="Cad_Page_Download_Note">For Android tablets</p>
                 <p class="Cad_Page_Legal">Google Play and the Google Play logo are trademarks of Google LLC.</p>
@@ -334,18 +335,30 @@ round everything to the nearst 10th px.
                 opacity: 1;
             }
             .Cad_Page_Play_Button {
-                display: block;
-                height: 60px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                height: 40px;
+                padding: 0 20px;
+                border: var(--Main_Button);
+                border-radius: 20px;
+                background: var(--Main_UI_Background);
+                backdrop-filter: var(--Glass_Backdrop_Filter);
+                -webkit-backdrop-filter: var(--Glass_Backdrop_Filter);
+                box-shadow: var(--Box_Shadow);
+                color: var(--Main_Text_Color);
+                font-size: 12px;
+                text-decoration: none;
+                white-space: nowrap;
                 cursor: var(--Main_Cursor);
                 transition: transform 0.2s;
             }
             .Cad_Page_Play_Button:active {
                 transform: scale(0.95);
             }
-            .Cad_Page_Play_Button img {
-                display: block;
-                height: 100%;
-                width: auto;
+            .Cad_Page_Play_Icon {
+                width: 12px;
+                height: 13px;
             }
             .Cad_Page_Download_Note {
                 font-size: 8px;
