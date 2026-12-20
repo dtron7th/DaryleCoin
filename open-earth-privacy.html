@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Earth Privacy Policy</title>
+    <meta name="description" content="What the Open Earth game collects, why, who it is shared with, and how to delete it.">
+
+    <style aria-label="Sozin-X_Style_Manager">
+    :root {
+        --Sozin_Main_Page_Background: #000;
+        --Glass: #79797933;
+        --Line: #ffffff2e;
+        --Text: #ffffff;
+        --Text_Dim: #c4c8cc;
+        --Accent: #ff4444;
+        --Good: #7fe0a0;
+        --Radius: 5px;
+    }
+    @font-face {
+        font-family: 'SozinReadFont';
+        font-weight: 400;
+        font-display: swap;
+        src: url('/Fonts/geist-font-v1.9.2/geist-font/Geist/webfonts/Geist-Regular.woff2') format('woff2');
+    }
+    @font-face {
+        font-family: 'SozinReadFont';
+        font-weight: 600;
+        font-display: swap;
+        src: url('/Fonts/geist-font-v1.9.2/geist-font/Geist/webfonts/Geist-SemiBold.woff2') format('woff2');
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { background: var(--Sozin_Main_Page_Background); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { color: var(--Text); font: 400 16px/1.6 'SozinReadFont', system-ui, sans-serif; overflow-wrap: break-word; }
+    a { color: var(--Text); text-underline-offset: 3px; }
+    a:hover { color: var(--Accent); }
+    :focus-visible { outline: 2px solid var(--Text); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+
+    .Golf_Doc_Header {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        min-height: 220px;
+        padding: 70px 20px 20px;
+        background: linear-gradient(to bottom, #00000066, #000000), url('Images/Apps/Open_Earth/open-earth-render.jpg') center 60% / cover no-repeat;
+    }
+    .Golf_Doc_Header_Build { width: 100%; max-width: 640px; margin: 0 auto; }
+    .Golf_Doc_Build { width: 100%; max-width: 680px; margin: 0 auto; }
+    .Golf_Doc_Name { white-space: nowrap; }
+    .Golf_Doc_Back {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        padding: 0 14px;
+        border: 1px solid var(--Line);
+        border-radius: var(--Radius);
+        background: #00000080;
+        font-size: 14px;
+        text-decoration: none;
+    }
+    h1 { font-size: 32px; line-height: 1.2; font-weight: 600; text-wrap: balance; }
+    .Golf_Doc_Sub { margin-top: 6px; color: var(--Text_Dim); font-size: 14px; }
+    .Golf_Doc_Build { padding: 20px 20px 70px; }
+    h2 { margin: 40px 0 10px; font-size: 20px; line-height: 1.3; font-weight: 600; scroll-margin-top: 20px; }
+    h3 { margin: 20px 0 4px; font-size: 16px; font-weight: 600; }
+    p + p, ul + p, ol + p { margin-top: 10px; }
+    #confirm { margin-top: 20px; }
+    ul, ol { margin: 10px 0 0; padding-left: 22px; }
+    li { margin-top: 6px; }
+    li::marker { color: var(--Text_Dim); }
+    strong { font-weight: 600; }
+
+    .Golf_Doc_Panel { margin-top: 20px; padding: 20px; border: 1px solid var(--Line); border-radius: var(--Radius); background: var(--Glass); }
+    .Golf_Doc_Panel > h2:first-child { margin-top: 0; }
+    label { display: block; margin-top: 16px; font-size: 14px; color: var(--Text_Dim); }
+    input, textarea {
+        display: block;
+        width: 100%;
+        min-height: 46px;
+        margin-top: 6px;
+        padding: 10px 12px;
+        border: 1px solid var(--Line);
+        border-radius: var(--Radius);
+        background: #00000080;
+        color: var(--Text);
+        font: inherit;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    button {
+        min-height: 46px;
+        margin: 20px 10px 0 0;
+        padding: 0 20px;
+        border: 1px solid var(--Line);
+        border-radius: var(--Radius);
+        background: var(--Glass);
+        color: var(--Text);
+        font: 600 16px 'SozinReadFont', system-ui, sans-serif;
+        cursor: pointer;
+    }
+    button:hover { border-color: var(--Text); }
+    button:disabled { opacity: 0.5; cursor: default; }
+    button.Golf_Doc_Danger { border-color: #c62828; background: #c62828; }
+    .Golf_Doc_Status { margin-top: 16px; font-weight: 600; }
+    .Golf_Doc_Status[data-kind="bad"] { color: #ff9c94; }
+    .Golf_Doc_Status[data-kind="good"] { color: var(--Good); }
+    </style>
+</head>
+<body>
+    <header class="Golf_Doc_Header">
+        <a class="Golf_Doc_Back" href="open-earth.html">Back to Open Earth</a>
+        <div class="Golf_Doc_Header_Build">
+            <h1><span class="Golf_Doc_Name">Open Earth</span> Privacy Policy</h1>
+            <p class="Golf_Doc_Sub">Effective December 19, 2026</p>
+        </div>
+    </header>
+    <main class="Golf_Doc_Build">
+
+        <p>This policy covers the Open Earth app for Android tablets (com.sozinx.openearth), made by Sozin - X. "We" means Sozin - X. It explains what the app uses, what leaves your device, and who receives it.</p>
+        <p>Open Earth has no accounts, no ads and no analytics. We don't receive or keep any information about you from the app.</p>
+
+        <h2 id="collect">What the app collects</h2>
+        <p>Nothing is sent to us. The app keeps these on your tablet only:</p>
+        <ul>
+            <li>Views you save, your recent searches, and which panels and layers you had open.</li>
+            <li>A Cesium ion token or Google Maps key, if you paste one in Settings to turn on Google 3D.</li>
+        </ul>
+        <p>Uninstalling the app, or clearing its data in Android's settings, deletes them.</p>
+
+        <h2 id="location">Location</h2>
+        <p>Android asks before the app can use your location. It's used only when you tap <strong>My location</strong>, to fly the map to where you are and mark the spot. The app doesn't store your location, track it in the background, or send it to us.</p>
+
+        <h2 id="map">Map data from other services</h2>
+        <p>To draw the Earth, the app downloads map pictures and data for the place you're looking at. Like any website, these services see your device's IP address and which map area was requested:</p>
+        <ul>
+            <li><strong>Esri</strong>: satellite photos.</li>
+            <li><strong>Amazon Web Services</strong>: ground heights, and the Overture Maps building data.</li>
+            <li><strong>OpenFreeMap</strong>: place names, roads and borders.</li>
+            <li><strong>Source Cooperative</strong>: the Meta and World Resources Institute tree height map.</li>
+            <li><strong>jsDelivr</strong>: parts of the map software.</li>
+            <li><strong>Photon by Komoot</strong>: the words you type in search, to find the place.</li>
+            <li><strong>Google and Cesium</strong>: only if you add a token or key for Google 3D. Then the 3D city tiles and your searches go to them under that token or key.</li>
+        </ul>
+        <p>Each service's own privacy policy applies to what it receives.</p>
+
+        <h2 id="updates">Updates</h2>
+        <p>The app asks Google Play whether a newer version is available. That check is handled by Google Play.</p>
+
+        <h2 id="share">Who we share with</h2>
+        <p>We don't collect your information, so we don't share or sell it.</p>
+
+        <h2 id="children">Children</h2>
+        <p>Open Earth is a map app for everyone. It doesn't ask for personal information from anyone, including children.</p>
+
+        <h2 id="changes">Changes to this policy</h2>
+        <p>If the app starts collecting anything new, we'll update this page and the date at the top before that version is released.</p>
+
+        <section class="Golf_Doc_Panel" aria-labelledby="contact">
+            <h2 id="contact">Contact us about privacy</h2>
+            <p>Send a question or request here. Only the developer can read it.</p>
+            <p id="email-line" hidden>Or email <a id="email-link"></a>.</p>
+            <form id="question-form" novalidate>
+                <label>Your email address
+                    <input name="contact" type="email" autocomplete="email" maxlength="120" required>
+                </label>
+                <label>Your question or request
+                    <textarea name="message" maxlength="980"></textarea>
+                </label>
+                <button type="submit">Send</button>
+                <p class="Golf_Doc_Status" id="question-status" role="status"></p>
+            </form>
+        </section>
+    </main>
+
+    <script aria-label="Earth_Privacy_Script">
+    // Where the form is sent: the same private request inbox as Green Golf (messages start with "Open Earth:").
+    const DATABASE = 'https://global-golf-olympics-default-rtdb.firebaseio.com';
+    // Want to show an email too? Put it between the quotes and it appears on this page.
+    const CONTACT_EMAIL = '';
+
+    const $ = id => document.getElementById(id);
+    function say(id, text, kind) { $(id).textContent = text; $(id).dataset.kind = kind || ''; }
+    if (CONTACT_EMAIL) {
+        $('email-link').href = 'mailto:' + CONTACT_EMAIL;
+        $('email-link').textContent = CONTACT_EMAIL;
+        $('email-line').hidden = false;
+    }
+
+    // Leaves a note that only the developer can read.
+    async function sendRequest(kind, contact, userName, message) {
+        const body = { kind, contact, sentMs: { '.sv': 'timestamp' } };
+        message = 'Open Earth: ' + (message || '');
+        if (userName) body.userName = userName;
+        if (message) body.message = message;
+        const id = crypto.randomUUID();
+        const reply = await fetch(DATABASE + '/privacyRequests/' + id + '.json', { method: 'PUT', body: JSON.stringify(body) });
+        if (!reply.ok) throw new Error('refused');
+    }
+    function requestForm(formId, statusId, kind) {
+        $(formId).addEventListener('submit', async e => {
+            e.preventDefault();
+            const form = e.target, button = form.querySelector('button'), f = form.elements;
+            const contact = f.contact.value.trim();
+            if (contact.length < 5) { say(statusId, 'Enter an email address we can reply to.', 'bad'); f.contact.focus(); return; }
+            button.disabled = true;
+            say(statusId, 'Sending...');
+            try {
+                await sendRequest(kind, contact, f.userName ? f.userName.value.trim() : '', f.message ? f.message.value.trim() : '');
+                form.reset();
+                say(statusId, kind === 'delete' ? 'Request sent. We\'ll reply to ' + contact + '.' : 'Message sent. We\'ll reply to ' + contact + '.', 'good');
+            } catch (_) {
+                say(statusId, 'That didn\'t send. Check your connection and try again.', 'bad');
+            }
+            button.disabled = false;
+        });
+    }
+
+    requestForm('question-form', 'question-status', 'question');
+    </script>
+</body>
+</html>

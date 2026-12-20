@@ -1,0 +1,418 @@
+<!--
+For AI to follow...please read this for developmentpurposes !Important!: 
+
+round everything to the nearst 10th px.
+
+(html div rules)
+
+<div class="Example_Div">
+    <div class="Example_Div_Build" aria-label="Example_Div_Build">
+        // HTML elements will go here
+    </div>
+
+    <style aria-label="Example_Div_Style">
+        // Styles will go here
+    </style>
+
+    <script aria-label="Example_Div_Script">
+        // Script content go here
+    </script>
+</div>
+    
+(css rules) 
+
+ <style aria-label="AI_Agent_Manager">
+
+    :root {
+        --primary-color: #000;
+        --secondary-color: #fff;
+    }
+
+    </style>
+
+    button (Use pixel units for all measurements) {
+       border: 1px solid var(--Main_Button);
+       width: auto;
+       height: 20px;
+       color: var(--Main_Text_Color);
+       font-size: 8px;
+       border: var(--Main_Button);
+       background-color: var(--Main_UI_Background);
+       outline: none;
+       cursor: var(--Main_Cursor);
+    }
+
+    div (use pixel units for all measurements) {
+        width: auto;
+        height: auto;
+        border: var(--Main_Div);
+    }
+
+    input (use pixel units for all measurements) {
+        width: auto;
+        height: auto;
+        border: var(--Main_Input);
+    }
+
+    for Aanimations (Opening and closing popup windows/elements)
+    use cubic-bezier(0,1,0,1) to open and close popup windows/elements
+ 
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barn IDE</title>
+
+    <style aria-label="Sozin-X_Stlye_Manager">
+
+    :root {
+
+        /*Viewport*/
+        --Sozin_Main_Page_Background: #000;
+
+        /*Glass Materials*/
+        --Glass_Backdrop_Filter: blur(10px);
+
+        /*UI Styles*/
+        --Main_UI_Background: #79797944;
+        --Main_Text_Color: #ffffff;
+        --Font_Size-1: 8px;
+        --Font_Size-2: 16px;
+        --Font_Size-3: 32px;
+        --Font_Family: 'SozinMainFont', sans-serif;
+        --Div_Border-radius: 5px;
+        --Box_Shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        
+
+        /*No Border Elements*/
+        --Main_Div_No_Border: none #ffffff1f;
+        
+        /*Main Border*/
+        --Main_Button: 1px solid #ffffff1f;
+        --Main_Input: 1px solid #ffffff1f;
+        --Main_Div: 1px solid #ffffff1f;
+
+        /*Secondary Border*/
+        --Main_Button_Secondary: 1px solid #ff99001f;
+        --Main_Input_Secondary: 1px solid #ff99001f;
+        --Main_Div_Secondary: 1px solid #ff99001f;
+
+        /*Cursors*/
+        --Main_Cursor: pointer;
+        --Cursor_2: grab;
+        --Cursor_3: pointer;
+
+    }
+
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'SozinMainFont', sans-serif;
+    }
+
+    html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    ::-webkit-scrollbar {
+        display: none;
+    }
+
+    @font-face {
+        font-family: 'SozinMainFont';
+        src: url('/Fonts/geist-font-v1.9.2/geist-font/Geist/ttf/Geist-Thin.ttf') format('truetype');
+    }
+
+
+
+    /* Tag Styles */
+    ::selection {
+        background: transparent;
+    }
+    * {
+        -webkit-tap-highlight-color: transparent;
+    }
+    button {
+        color: var(--Main_Text_Color);
+        font-size: 8px;
+        border: var(--Main_Button);
+        background-color: var(--Main_UI_Background);
+        outline: none;
+        cursor: var(--Main_Cursor);
+    }
+
+    input {
+        color: var(--Main_Text_Color);
+        font-size: 8px;
+        border: var(--Main_Input);
+        background-color: var(--Main_UI_Background);
+        outline: none;
+        cursor: var(--Main_Cursor);
+    }
+
+    p {
+        color: var(--Main_Text_Color);
+        font-size: 8px;
+        outline: none;
+        cursor: var(--Main_Cursor);
+    }
+
+    .Div_Window_Header {
+        
+        background-color: var(--Main_UI_Background);
+        outline: none;
+        cursor: var(--Main_Cursor);
+        border-radius: var(--Div_Border-radius);
+    }
+
+    .Div_Window {
+        border: var(--Main_Div);
+        background-color: var(--Main_UI_Background);
+        outline: none;
+        cursor: var(--Main_Cursor);
+        border-radius: var(--Div_Border-radius);
+        box-shadow: var(--Box_Shadow);
+    }
+    </style>
+</head>
+<body>
+
+    <div class="Barn_Page">
+        <div class="Barn_Page_Build" aria-label="Barn_Page_Build">
+            <img class="Barn_Page_Render" src="Images/Apps/Barn_IDE/barn-ide-render.jpg" alt="Barn IDE: the code editor, live preview and agent panel on an Android tablet" draggable="false">
+            <div class="Barn_Page_Shade"></div>
+
+            <button class="Barn_Page_Back_Button" aria-label="Back to Sozin - X" title="Back to Sozin - X">
+                <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+
+            <div class="Barn_Page_Title_Build" aria-label="Barn_Page_Title_Build">
+                <img class="Barn_Page_Logo" src="Images/Apps/barn-ide.svg" alt="" draggable="false">
+                <p class="Barn_Page_Title">Barn IDE</p>
+                <p class="Barn_Page_Subtitle">Your code editor for Android tablets. Live preview, GitHub sync and an AI agent.</p>
+            </div>
+
+            <div class="Barn_Page_Download" aria-label="Barn_Page_Download">
+                <a class="Barn_Page_Download_Button" href="https://play.google.com/store/apps/details?id=com.sozinx.barnide" target="_blank" rel="noopener" aria-label="Get Barn IDE on Google Play">
+                    <img class="Barn_Page_Play_Icon" src="Images/Apps/Open_Earth/google-play-icon.png" alt="" draggable="false">
+                    <span>Get it on Google Play</span>
+                </a>
+                <p class="Barn_Page_Download_Note">For Android tablets</p>
+                <p class="Barn_Page_Legal"><a href="barn-ide-privacy.html">Privacy policy</a> &middot; Google Play and the Google Play logo are trademarks of Google LLC.</p>
+            </div>
+        </div>
+
+        <style aria-label="Barn_Page_Style">
+            body {
+                background: var(--Sozin_Main_Page_Background);
+            }
+            .Barn_Page {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100dvw;
+                height: 100dvh;
+                border: none;
+                background: none;
+                z-index: 1;
+            }
+            .Barn_Page > .Barn_Page_Build {
+                position: relative;
+                width: 100%;
+                height: 100%;
+                border: none;
+                background: none;
+            }
+            .Barn_Page_Render {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                pointer-events: none;
+                user-select: none;
+                opacity: 0;
+                transition: opacity 1s ease-in-out;
+            }
+            .Barn_Page_Render.Barn_Page_Render_Loaded {
+                opacity: 1;
+            }
+            .Barn_Page_Shade {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                border: none;
+                pointer-events: none;
+                background: linear-gradient(to bottom, #000000aa 0px, #00000000 220px, #00000000 50%, #000000cc 100%);
+            }
+            .Barn_Page_Back_Button {
+                position: absolute;
+                top: 10px;
+                left: 10px;
+                width: 20px;
+                height: 20px;
+                padding: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: var(--Main_Button);
+                border-radius: 50%;
+                background: var(--Main_UI_Background);
+                backdrop-filter: var(--Glass_Backdrop_Filter);
+                -webkit-backdrop-filter: var(--Glass_Backdrop_Filter);
+                color: var(--Main_Text_Color);
+                cursor: var(--Main_Cursor);
+                z-index: 3;
+                transition: transform 0.2s;
+            }
+            .Barn_Page_Back_Button:active {
+                transform: scale(0.9);
+            }
+            .Barn_Page_Title_Build {
+                position: absolute;
+                top: 50px;
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+                border: none;
+                background: none;
+                z-index: 3;
+            }
+            .Barn_Page_Logo {
+                width: 40px;
+                height: 40px;
+                opacity: 0;
+                transition: opacity 0.5s ease-in-out;
+            }
+            .Barn_Page_Logo.Section_Intro_Shown,
+            .Barn_Page_Subtitle.Section_Intro_Shown {
+                opacity: 1;
+            }
+            .Barn_Page_Title {
+                color: var(--Main_Text_Color);
+                font-size: 20px;
+                cursor: default;
+            }
+            .Barn_Page_Subtitle {
+                padding: 0 20px;
+                font-size: 10px;
+                text-align: center;
+                opacity: 0;
+                transition: opacity 0.5s ease-in-out;
+                cursor: default;
+            }
+            .Barn_Page_Download {
+                position: absolute;
+                bottom: 60px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 300px;
+                max-width: calc(100% - 20px);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+                border: none;
+                background: none;
+                z-index: 3;
+                opacity: 0;
+                transition: opacity 0.5s ease-in-out;
+            }
+            .Barn_Page_Download.Section_Intro_Shown {
+                opacity: 1;
+            }
+            .Barn_Page_Download_Button {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                height: 40px;
+                padding: 0 20px;
+                border: var(--Main_Button);
+                border-radius: 20px;
+                background: var(--Main_UI_Background);
+                backdrop-filter: var(--Glass_Backdrop_Filter);
+                -webkit-backdrop-filter: var(--Glass_Backdrop_Filter);
+                box-shadow: var(--Box_Shadow);
+                color: var(--Main_Text_Color);
+                font-size: 12px;
+                text-decoration: none;
+                white-space: nowrap;
+                cursor: var(--Main_Cursor);
+                transition: transform 0.2s;
+            }
+            .Barn_Page_Download_Button:active {
+                transform: scale(0.95);
+            }
+            .Barn_Page_Play_Icon {
+                width: 12px;
+                height: 13px;
+            }
+            .Barn_Page_Download_Note {
+                font-size: 8px;
+                opacity: 0.7;
+                cursor: default;
+            }
+            .Barn_Page_Legal a {
+                color: var(--Main_Text_Color);
+            }
+            .Barn_Page_Legal {
+                font-size: 8px;
+                text-align: center;
+                opacity: 0.5;
+                cursor: default;
+            }
+        </style>
+        <script aria-label="Barn_Page_Script">
+            (function () {
+                var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+
+                // same title intro as the main page: 1s delay, then letters fade in
+                var intro = function (selector, typeMs) {
+                    var title = document.querySelector(selector), text = title.textContent;
+                    title.textContent = '';
+                    var letters = Array.prototype.map.call(text, function (ch) {
+                        var s = document.createElement('span');
+                        s.textContent = ch; s.style.opacity = '0'; s.style.transition = 'opacity 0.3s ease-in-out';
+                        title.appendChild(s);
+                        return s;
+                    });
+                    return wait(1000).then(function () {
+                        var step = typeMs / letters.length;
+                        return letters.reduce(function (p, s) { return p.then(function () { s.style.opacity = '1'; return wait(step); }); }, Promise.resolve());
+                    });
+                };
+
+                var render = document.querySelector('.Barn_Page_Render');
+                var showRender = function () { render.classList.add('Barn_Page_Render_Loaded'); };
+                if (render.complete) { showRender(); } else { render.addEventListener('load', showRender); }
+
+                document.querySelector('.Barn_Page_Logo').classList.add('Section_Intro_Shown');
+                intro('.Barn_Page_Title', 500).then(function () {
+                    document.querySelector('.Barn_Page_Subtitle').classList.add('Section_Intro_Shown');
+                    return wait(600);
+                }).then(function () {
+                    document.querySelector('.Barn_Page_Download').classList.add('Section_Intro_Shown');
+                });
+
+                document.querySelector('.Barn_Page_Back_Button').addEventListener('click', function () {
+                    window.location.href = 'index.html';
+                });
+            })();
+        </script>
+    </div>
+
+</body>
+</html>

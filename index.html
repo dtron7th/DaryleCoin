@@ -685,7 +685,7 @@ round everything to the nearst 10th px.
                         <p class="Apps_Card_Construction">(Under Construction)</p>
                         <div class="Apps_Card_Actions">
                             <button class="Apps_Card_Button Apps_Card_Learn_Button">Learn More</button>
-                            <button class="Apps_Card_Button Apps_Card_Visit_Button Apps_Card_Not_Ready" disabled>Not Ready</button>
+                            <button class="Apps_Card_Button Apps_Card_Visit_Button" title="Edge CAD for Android tablets">Download APK</button>
                         </div>
                     </div>
                     <div class="Apps_Card" aria-label="Nova EDA">
@@ -705,7 +705,7 @@ round everything to the nearst 10th px.
                         <p class="Apps_Card_Construction">(Under Construction)</p>
                         <div class="Apps_Card_Actions">
                             <button class="Apps_Card_Button Apps_Card_Learn_Button">Learn More</button>
-                            <button class="Apps_Card_Button Apps_Card_Visit_Button Apps_Card_Not_Ready" disabled>Not Ready</button>
+                            <button class="Apps_Card_Button Apps_Card_Visit_Button" title="Barn IDE for Android tablets">Download APK</button>
                         </div>
                     </div>
                     <div class="Apps_Card" aria-label="Open Earth">
@@ -715,7 +715,7 @@ round everything to the nearst 10th px.
                         <p class="Apps_Card_Construction">(Under Construction)</p>
                         <div class="Apps_Card_Actions">
                             <button class="Apps_Card_Button Apps_Card_Learn_Button">Learn More</button>
-                            <button class="Apps_Card_Button Apps_Card_Visit_Button">Visit</button>
+                            <button class="Apps_Card_Button Apps_Card_Visit_Button" title="Open Earth for Android tablets">Download APK</button>
                         </div>
                     </div>
                 </div>
@@ -840,10 +840,27 @@ round everything to the nearst 10th px.
                             event.stopPropagation();
                             document.querySelector('.Kin_Flow').classList.add('Kin_Flow_Open');
                         });
-                        document.querySelector('.Apps_Card[aria-label="Open Earth"] .Apps_Card_Visit_Button').addEventListener('click', function (event) {
+                        // Open Earth is now an Android tablet app: both Open Earth buttons open its download page
+                        var downloadOpenEarth = function (event) {
                             event.stopPropagation();
-                            document.querySelector('.Open_Earth').classList.add('Open_Earth_Open');
-                        });
+                            window.location.href = 'open-earth.html';
+                        };
+                        document.querySelector('.Apps_Card[aria-label="Open Earth"] .Apps_Card_Visit_Button').addEventListener('click', downloadOpenEarth);
+                        document.querySelector('.Apps_Section_App[aria-label="Open Earth"]').addEventListener('click', downloadOpenEarth);
+                        // Edge CAD is an Android tablet app too: both Edge CAD buttons open its download page
+                        var downloadEdgeCad = function (event) {
+                            event.stopPropagation();
+                            window.location.href = 'edge-cad.html';
+                        };
+                        document.querySelector('.Apps_Card[aria-label="Edge CAD"] .Apps_Card_Visit_Button').addEventListener('click', downloadEdgeCad);
+                        document.querySelector('.Apps_Section_App[aria-label="Edge CAD"]').addEventListener('click', downloadEdgeCad);
+                        // Barn IDE is an Android tablet app too: both Barn IDE buttons open its download page
+                        var downloadBarnIde = function (event) {
+                            event.stopPropagation();
+                            window.location.href = 'barn-ide.html';
+                        };
+                        document.querySelector('.Apps_Card[aria-label="Barn IDE"] .Apps_Card_Visit_Button').addEventListener('click', downloadBarnIde);
+                        document.querySelector('.Apps_Section_App[aria-label="Barn IDE"]').addEventListener('click', downloadBarnIde);
                         document.addEventListener('Games_Section_Intro_Done', function () {
                             var cards = document.querySelectorAll('.Apps_Card');
                             var stagger = 100;
@@ -2768,7 +2785,88 @@ round everything to the nearst 10th px.
                 <input type="text" placeholder="Search" aria-label="Search Kin Flow">
             </div>
             <div class="Kin_Flow_Content" aria-label="Kin_Flow_Content">
-                <div class="Kin_Flow_Tab Kin_Flow_Tab_Profile" aria-label="Profile"></div>
+                <div class="Kin_Flow_Tab Kin_Flow_Tab_Profile" aria-label="Profile">
+                    <div class="Kin_Flow_Profile_Side" aria-label="Kin_Flow_Profile_Side">
+                        <div class="Kin_Flow_Profile_Header" aria-label="Kin_Flow_Profile_Header">
+                            <div class="Kin_Flow_Profile_Image_Box">
+                                <svg class="Kin_Flow_Profile_Image_Default" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                <img class="Kin_Flow_Profile_Image" alt="Profile image" draggable="false" hidden>
+                                <button class="Kin_Flow_Profile_Image_Edit_Button" aria-label="Edit profile image" title="Edit profile image">
+                                    <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                                </button>
+                                <input class="Kin_Flow_Profile_Image_Input" type="file" accept="image/*" hidden>
+                            </div>
+                            <p class="Kin_Flow_Profile_Title">Profile</p>
+                        </div>
+                        <div class="Kin_Flow_Profile_Card Kin_Flow_Profile_Bio" aria-label="Kin_Flow_Profile_Bio">
+                            <div class="Kin_Flow_Profile_Card_Header">
+                                <p class="Kin_Flow_Profile_Card_Title">Bio</p>
+                                <button class="Kin_Flow_Profile_Text_Button Kin_Flow_Profile_Bio_Edit_Button" aria-label="Edit bio">Edit</button>
+                            </div>
+                            <p class="Kin_Flow_Profile_Bio_Text"></p>
+                            <textarea class="Kin_Flow_Profile_Bio_Input" maxlength="500" placeholder="Tell people about yourself" aria-label="Bio" hidden></textarea>
+                            <div class="Kin_Flow_Profile_Bio_Actions" hidden>
+                                <button class="Kin_Flow_Profile_Text_Button Kin_Flow_Profile_Bio_Cancel_Button">Cancel</button>
+                                <button class="Kin_Flow_Profile_Text_Button Kin_Flow_Profile_Bio_Save_Button">Save</button>
+                            </div>
+                        </div>
+                        <div class="Kin_Flow_Profile_Card Kin_Flow_Profile_Info" aria-label="Kin_Flow_Profile_Info">
+                            <div class="Kin_Flow_Profile_Card_Header">
+                                <p class="Kin_Flow_Profile_Card_Title">Profile Information</p>
+                            </div>
+                            <div class="Kin_Flow_Profile_Info_Row">
+                                <p>Date joined</p>
+                                <p class="Kin_Flow_Profile_Info_Joined"></p>
+                            </div>
+                            <div class="Kin_Flow_Profile_Info_Row">
+                                <p>Friends</p>
+                                <p class="Kin_Flow_Profile_Info_Friends">0</p>
+                            </div>
+                            <div class="Kin_Flow_Profile_Info_Row">
+                                <p>In a relationship?</p>
+                                <button class="Kin_Flow_Profile_Text_Button Kin_Flow_Profile_Info_Relationship_Button" aria-label="In a relationship" title="Click to change">No</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="Kin_Flow_Profile_Card Kin_Flow_Profile_Posts" aria-label="Kin_Flow_Profile_Posts">
+                        <div class="Kin_Flow_Profile_Posts_Tabs" role="tablist">
+                            <button class="Kin_Flow_Profile_Posts_Tab Kin_Flow_Profile_Posts_Tab_Active" data-tab="Posts" role="tab">Posts</button>
+                            <button class="Kin_Flow_Profile_Posts_Tab" data-tab="Videos" role="tab">Videos</button>
+                            <button class="Kin_Flow_Profile_Posts_Tab" data-tab="Travel" role="tab">Travel</button>
+                            <button class="Kin_Flow_Profile_Posts_Tab" data-tab="Job Posts" role="tab">Job Posts</button>
+                            <button class="Kin_Flow_Profile_Posts_Tab" data-tab="Invites" role="tab">Invites</button>
+                        </div>
+                        <div class="Kin_Flow_Profile_Composer" aria-label="Kin_Flow_Profile_Composer">
+                            <textarea class="Kin_Flow_Profile_Composer_Input" maxlength="2000" placeholder="What's on your mind?" aria-label="Write a post"></textarea>
+                            <div class="Kin_Flow_Profile_Composer_Preview" hidden>
+                                <p class="Kin_Flow_Profile_Composer_Preview_Name"></p>
+                                <button class="Kin_Flow_Profile_Text_Button Kin_Flow_Profile_Composer_Remove_Button">Remove</button>
+                            </div>
+                            <div class="Kin_Flow_Profile_Composer_Actions">
+                                <button class="Kin_Flow_Profile_Text_Button Kin_Flow_Profile_Composer_Attach_Button">Photo / Video</button>
+                                <button class="Kin_Flow_Profile_Text_Button Kin_Flow_Profile_Composer_Post_Button">Post</button>
+                                <input class="Kin_Flow_Profile_Composer_File" type="file" accept="image/*,video/*" hidden>
+                            </div>
+                        </div>
+                        <div class="Kin_Flow_Profile_Posts_List" aria-label="Kin_Flow_Profile_Posts_List"></div>
+                    </div>
+                    <div class="Kin_Flow_Profile_Card Kin_Flow_Profile_Pictures" aria-label="Kin_Flow_Profile_Pictures">
+                        <div class="Kin_Flow_Profile_Card_Header">
+                            <p class="Kin_Flow_Profile_Card_Title">Uploaded Pictures</p>
+                            <button class="Kin_Flow_Profile_Text_Button Kin_Flow_Profile_Pictures_Upload_Button">Upload</button>
+                            <input class="Kin_Flow_Profile_Pictures_File" type="file" accept="image/*" multiple hidden>
+                        </div>
+                        <p class="Kin_Flow_Profile_Empty Kin_Flow_Profile_Pictures_Empty">No pictures yet</p>
+                        <div class="Kin_Flow_Profile_Pictures_Grid" aria-label="Kin_Flow_Profile_Pictures_Grid"></div>
+                    </div>
+                    <div class="Kin_Flow_Profile_Viewer" aria-label="Kin_Flow_Profile_Viewer">
+                        <img class="Kin_Flow_Profile_Viewer_Image" alt="Uploaded picture" draggable="false">
+                        <div class="Kin_Flow_Profile_Viewer_Actions">
+                            <button class="Kin_Flow_Profile_Text_Button Kin_Flow_Profile_Viewer_Delete_Button">Delete</button>
+                            <button class="Kin_Flow_Profile_Text_Button Kin_Flow_Profile_Viewer_Close_Button">Close</button>
+                        </div>
+                    </div>
+                </div>
                 <div class="Kin_Flow_Tab Kin_Flow_Tab_World Kin_Flow_Tab_Active" aria-label="World"></div>
                 <div class="Kin_Flow_Tab Kin_Flow_Tab_Message" aria-label="Message"></div>
                 <div class="Kin_Flow_Tab Kin_Flow_Tab_Feed" aria-label="Feed"></div>
@@ -2924,7 +3022,426 @@ round everything to the nearst 10th px.
             }
             @media (max-width: 768px) {
                 .Kin_Flow_Search {
-                    max-width: calc(100% - 210px);
+                    max-width: calc(100% - 230px);
+                }
+            }
+            /* ---- Profile tab ---- */
+            .Kin_Flow_Tab.Kin_Flow_Tab_Profile {
+                position: relative;
+                flex-direction: row;
+                gap: 10px;
+                padding: 10px;
+                overflow: hidden;
+            }
+            .Kin_Flow_Tab_Profile p {
+                cursor: default;
+            }
+            .Kin_Flow_Profile_Side {
+                flex: none;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                width: 240px;
+                min-height: 0;
+            }
+            .Kin_Flow_Profile_Header {
+                flex: none;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            .Kin_Flow_Profile_Image_Box {
+                position: relative;
+                flex: none;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 50px;
+                height: 50px;
+                border: var(--Main_Div);
+                border-radius: 50%;
+                background: var(--Main_UI_Background);
+                color: var(--Main_Text_Color);
+            }
+            .Kin_Flow_Profile_Image {
+                width: 100%;
+                height: 100%;
+                border-radius: 50%;
+                object-fit: cover;
+            }
+            .Kin_Flow_Profile_Image[hidden],
+            .Kin_Flow_Tab_Profile [hidden] {
+                display: none;
+            }
+            .Kin_Flow_Profile_Image_Edit_Button {
+                position: absolute;
+                right: -5px;
+                bottom: -5px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 20px;
+                height: 20px;
+                padding: 0;
+                border: var(--Main_Button);
+                border-radius: 50%;
+                background: #000000aa;
+                color: var(--Main_Text_Color);
+                cursor: var(--Main_Cursor);
+            }
+            .Kin_Flow_Profile_Title {
+                font-size: var(--Font_Size-2);
+            }
+            .Kin_Flow_Profile_Card {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                min-width: 0;
+                min-height: 0;
+                padding: 10px;
+                border: var(--Main_Div);
+                border-radius: var(--Div_Border-radius);
+                background: var(--Main_UI_Background);
+                box-shadow: var(--Box_Shadow);
+            }
+            .Kin_Flow_Profile_Card_Header {
+                flex: none;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                min-height: 20px;
+            }
+            .Kin_Flow_Profile_Card_Title {
+                font-size: 12px;
+            }
+            .Kin_Flow_Profile_Text_Button {
+                flex: none;
+                height: 20px;
+                padding: 0 10px;
+                border: var(--Main_Button);
+                border-radius: 20px;
+                background: var(--Main_UI_Background);
+                color: var(--Main_Text_Color);
+                font-size: 10px;
+                cursor: var(--Main_Cursor);
+            }
+            .Kin_Flow_Profile_Text_Button:active {
+                background: #ffffff66;
+            }
+            .Kin_Flow_Profile_Text_Button:disabled {
+                opacity: 0.4;
+                cursor: default;
+            }
+            .Kin_Flow_Profile_Bio {
+                flex: 3;
+            }
+            .Kin_Flow_Profile_Bio_Text {
+                flex: 1;
+                min-height: 0;
+                overflow-y: auto;
+                scrollbar-width: none;
+                font-size: 10px;
+                line-height: 1.5;
+                white-space: pre-wrap;
+                overflow-wrap: anywhere;
+            }
+            .Kin_Flow_Profile_Bio_Text.Kin_Flow_Profile_Bio_Text_Empty {
+                opacity: 0.6;
+            }
+            .Kin_Flow_Tab_Profile textarea {
+                width: 100%;
+                padding: 10px;
+                border: var(--Main_Input);
+                border-radius: var(--Div_Border-radius);
+                background: #00000033;
+                color: var(--Main_Text_Color);
+                font-size: 10px;
+                line-height: 1.5;
+                outline: none;
+                resize: none;
+                scrollbar-width: none;
+            }
+            .Kin_Flow_Tab_Profile textarea::placeholder,
+            .Kin_Flow_Tab_Profile input::placeholder {
+                color: var(--Main_Text_Color);
+                opacity: 0.6;
+            }
+            .Kin_Flow_Tab_Profile textarea::selection,
+            .Kin_Flow_Tab_Profile input::selection {
+                background: #ffffff66;
+            }
+            .Kin_Flow_Profile_Bio_Input {
+                flex: 1;
+                min-height: 0;
+            }
+            .Kin_Flow_Profile_Bio_Actions {
+                flex: none;
+                display: flex;
+                justify-content: flex-end;
+                gap: 10px;
+            }
+            .Kin_Flow_Profile_Info {
+                flex: 2;
+            }
+            .Kin_Flow_Profile_Info_Row {
+                flex: none;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                min-height: 20px;
+            }
+            .Kin_Flow_Profile_Info_Row p {
+                font-size: 10px;
+            }
+            .Kin_Flow_Profile_Info_Row p:first-child {
+                opacity: 0.6;
+            }
+            .Kin_Flow_Profile_Posts {
+                flex: 1;
+            }
+            .Kin_Flow_Profile_Posts_Tabs {
+                flex: none;
+                display: flex;
+                gap: 10px;
+                overflow-x: auto;
+                scrollbar-width: none;
+            }
+            .Kin_Flow_Profile_Posts_Tab {
+                flex: none;
+                height: 20px;
+                padding: 0 10px;
+                border: var(--Main_Button);
+                border-radius: 20px;
+                background: var(--Main_UI_Background);
+                color: var(--Main_Text_Color);
+                font-size: 10px;
+                cursor: var(--Main_Cursor);
+            }
+            .Kin_Flow_Profile_Posts_Tab.Kin_Flow_Profile_Posts_Tab_Active {
+                background: #ffffff66;
+            }
+            .Kin_Flow_Profile_Composer {
+                flex: none;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+            .Kin_Flow_Profile_Composer_Input {
+                height: 60px;
+            }
+            .Kin_Flow_Profile_Composer_Preview,
+            .Kin_Flow_Profile_Composer_Actions {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+            }
+            .Kin_Flow_Profile_Composer_Preview_Name {
+                min-width: 0;
+                font-size: 10px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .Kin_Flow_Profile_Posts_List {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                min-height: 0;
+                overflow-y: auto;
+                scrollbar-width: none;
+                opacity: 1;
+                transition: opacity 0.3s cubic-bezier(0, 1, 0, 1);
+            }
+            .Kin_Flow_Profile_Posts_List.Kin_Flow_Profile_Posts_List_Switching {
+                opacity: 0;
+                transition: none;
+            }
+            .Kin_Flow_Profile_Empty {
+                font-size: 10px;
+                opacity: 0.6;
+            }
+            .Kin_Flow_Profile_Post {
+                flex: none;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                padding: 10px;
+                border: var(--Main_Div);
+                border-radius: var(--Div_Border-radius);
+                background: #00000033;
+            }
+            .Kin_Flow_Profile_Post_Header {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            .Kin_Flow_Profile_Post_Avatar {
+                flex: none;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 30px;
+                height: 30px;
+                border: var(--Main_Div);
+                border-radius: 50%;
+                background: var(--Main_UI_Background);
+                color: var(--Main_Text_Color);
+                overflow: hidden;
+            }
+            .Kin_Flow_Profile_Post_Avatar img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            .Kin_Flow_Profile_Post_Who {
+                flex: 1;
+                min-width: 0;
+            }
+            .Kin_Flow_Profile_Post_Name {
+                font-size: 10px;
+            }
+            .Kin_Flow_Profile_Post_Time {
+                font-size: 8px;
+                opacity: 0.6;
+            }
+            .Kin_Flow_Profile_Post_Text {
+                font-size: 10px;
+                line-height: 1.5;
+                white-space: pre-wrap;
+                overflow-wrap: anywhere;
+            }
+            .Kin_Flow_Profile_Post_Media {
+                width: 100%;
+                max-height: 300px;
+                border-radius: var(--Div_Border-radius);
+                background: #00000066;
+                object-fit: contain;
+            }
+            img.Kin_Flow_Profile_Post_Media {
+                cursor: var(--Main_Cursor);
+            }
+            .Kin_Flow_Profile_Post_Actions {
+                display: flex;
+                gap: 10px;
+                padding-top: 10px;
+                border-top: var(--Main_Div);
+            }
+            .Kin_Flow_Profile_Post_Like_Button.Kin_Flow_Profile_Post_Liked {
+                background: #ffffff66;
+            }
+            .Kin_Flow_Profile_Post_Comments {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+            .Kin_Flow_Profile_Post_Comment {
+                padding: 5px 10px;
+                border-radius: 10px;
+                background: var(--Main_UI_Background);
+                font-size: 10px;
+                line-height: 1.5;
+                overflow-wrap: anywhere;
+            }
+            .Kin_Flow_Profile_Post_Comment_Input {
+                width: 100%;
+                height: 20px;
+                padding: 0 10px;
+                border: var(--Main_Input);
+                border-radius: 20px;
+                background: #00000033;
+                color: var(--Main_Text_Color);
+                font-size: 10px;
+                cursor: text;
+            }
+            .Kin_Flow_Profile_Pictures {
+                flex: 1;
+            }
+            .Kin_Flow_Profile_Pictures_Grid {
+                flex: 1;
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+                grid-auto-rows: max-content;
+                gap: 10px;
+                min-height: 0;
+                overflow-y: auto;
+                scrollbar-width: none;
+            }
+            .Kin_Flow_Profile_Picture {
+                width: 100%;
+                aspect-ratio: 1;
+                border: var(--Main_Div);
+                border-radius: var(--Div_Border-radius);
+                object-fit: cover;
+                cursor: var(--Main_Cursor);
+            }
+            .Kin_Flow_Profile_Viewer {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                display: none;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                padding: 10px;
+                background: #000000cc;
+                opacity: 0;
+                transition: opacity 0.3s cubic-bezier(0, 1, 0, 1);
+                z-index: 2;
+            }
+            .Kin_Flow_Profile_Viewer.Kin_Flow_Profile_Viewer_Open {
+                display: flex;
+                opacity: 1;
+            }
+            @starting-style {
+                .Kin_Flow_Profile_Viewer.Kin_Flow_Profile_Viewer_Open {
+                    opacity: 0;
+                }
+            }
+            .Kin_Flow_Profile_Viewer_Image {
+                max-width: 100%;
+                min-height: 0;
+                flex: 0 1 auto;
+                border-radius: var(--Div_Border-radius);
+                object-fit: contain;
+            }
+            .Kin_Flow_Profile_Viewer_Actions {
+                flex: none;
+                display: flex;
+                gap: 10px;
+            }
+            @media (max-width: 768px) {
+                /* phone: the three columns stack and the whole page scrolls (no scroll bar shown) */
+                .Kin_Flow_Tab.Kin_Flow_Tab_Profile {
+                    flex-direction: column;
+                    overflow-y: auto;
+                    scrollbar-width: none;
+                }
+                .Kin_Flow_Profile_Side {
+                    width: 100%;
+                }
+                .Kin_Flow_Profile_Side,
+                .Kin_Flow_Profile_Card {
+                    flex: none;
+                }
+                .Kin_Flow_Profile_Bio_Input {
+                    flex: none;
+                    height: 100px;
+                }
+                .Kin_Flow_Profile_Posts_List,
+                .Kin_Flow_Profile_Pictures_Grid,
+                .Kin_Flow_Profile_Bio_Text {
+                    flex: none;
+                    overflow: visible;
+                }
+                .Kin_Flow_Profile_Viewer {
+                    position: fixed;
                 }
             }
         </style>
@@ -2955,551 +3472,418 @@ round everything to the nearst 10th px.
                     });
                 });
             })();
-        </script>
-    </div>
-    <div class="Open_Earth">
-        <div class="Open_Earth_Build" aria-label="Open_Earth_Build">
-            <button class="Open_Earth_Close_Button" aria-label="Close Open Earth">
-                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
-            </button>
-            <div class="Open_Earth_Sidebar" aria-label="Open_Earth_Sidebar">
-                <button class="Open_Earth_Nav_Button" aria-label="Profile">
-                    <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                </button>
-                <button class="Open_Earth_Nav_Button" aria-label="World">
-                    <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                </button>
-                <button class="Open_Earth_Nav_Button" aria-label="Message">
-                    <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                </button>
-                <button class="Open_Earth_Nav_Button" aria-label="Feed">
-                    <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
-                </button>
-                <button class="Open_Earth_Nav_Button" aria-label="News">
-                    <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-                </button>
-                <button class="Open_Earth_Nav_Button" aria-label="Market">
-                    <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-                </button>
-            </div>
-            <div class="Open_Earth_Search" aria-label="Open_Earth_Search">
-                <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <input type="text" placeholder="Search" aria-label="Search Open Earth">
-            </div>
-            <div class="Open_Earth_Content" aria-label="Open_Earth_Content">
-                <div class="Open_Earth_Tab Open_Earth_Tab_Profile" aria-label="Profile"></div>
-                <div class="Open_Earth_Tab Open_Earth_Tab_World Open_Earth_Tab_Active" aria-label="World">
-                    <div class="Open_Earth_Globe" aria-label="Open_Earth_Globe"></div>
-                    <div class="Open_Earth_Controls" aria-label="Open_Earth_Controls">
-                        <button class="Open_Earth_Control Open_Earth_Locate_Button" aria-label="My location" title="My location">
-                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><line x1="12" y1="1" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="1" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="23" y2="12"/></svg>
-                        </button>
-                        <button class="Open_Earth_Control Open_Earth_Tilt_Button" aria-label="Switch between 2D and 3D" title="Switch between 2D and 3D">3D</button>
-                        <button class="Open_Earth_Control Open_Earth_Compass_Button" aria-label="Point north" title="Point north">
-                            <svg class="Open_Earth_Compass_Needle" viewBox="0 0 24 24" width="18" height="18"><polygon points="12,2 16,12 8,12" fill="#ff5a4d"/><polygon points="12,22 16,12 8,12" fill="#ffffff"/></svg>
-                        </button>
-                        <button class="Open_Earth_Control Open_Earth_Zoom_In_Button" aria-label="Zoom in" title="Zoom in">
-                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                        </button>
-                        <button class="Open_Earth_Control Open_Earth_Zoom_Out_Button" aria-label="Zoom out" title="Zoom out">
-                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                        </button>
-                    </div>
-                    <div class="Open_Earth_Corner" aria-label="Open_Earth_Corner">
-                        <button class="Open_Earth_Corner_Button Open_Earth_Credits_Button" aria-label="Map credits" title="Map credits">i</button>
-                        <button class="Open_Earth_Corner_Button Open_Earth_Help_Button" aria-label="Mouse and keyboard controls" title="Mouse and keyboard controls">?</button>
-                        <button class="Open_Earth_Corner_Button Open_Earth_Key_Button" aria-label="Google 3D" title="Google photoreal 3D">3D</button>
-                        <button class="Open_Earth_View_Button" hidden>Show scan city</button>
-                        <div class="Open_Earth_Credits Open_Earth_Credits_Folded" aria-label="Open_Earth_Credits"></div>
-                    </div>
-                    <div class="Open_Earth_Key" aria-label="Open_Earth_Key" hidden>
-                        <p>Google photoreal 3D: the real scanned buildings and trees from Google Earth. Paste a Cesium ion token or a Google Maps key. It is kept in this browser only.</p>
-                        <p><a href="https://ion.cesium.com/tokens" target="_blank" rel="noopener">Get a free Cesium ion token</a> (non-commercial use)</p>
-                        <input type="password" placeholder="Token or key" aria-label="Token or key" autocomplete="off" spellcheck="false">
-                        <div class="Open_Earth_Key_Row">
-                            <button class="Open_Earth_Key_Use">Use Google 3D</button>
-                            <button class="Open_Earth_Key_Clear">Back to free data</button>
-                        </div>
-                    </div>
-                    <div class="Open_Earth_Help" aria-label="Open_Earth_Help" hidden>
-                        <span class="Open_Earth_Help_Key">Left drag</span><span>Move (let go while moving to glide)</span>
-                        <span class="Open_Earth_Help_Key">Wheel</span><span>Zoom to the cursor</span>
-                        <span class="Open_Earth_Help_Key">Shift + drag or wheel button drag</span><span>Turn and tilt</span>
-                        <span class="Open_Earth_Help_Key">Ctrl + drag</span><span>Look around</span>
-                        <span class="Open_Earth_Help_Key">Right drag</span><span>Down / up: zoom, left / right: turn</span>
-                        <span class="Open_Earth_Help_Key">Double-click left / right</span><span>Zoom in / out</span>
-                        <span class="Open_Earth_Help_Key">Shift + wheel</span><span>Tilt</span>
-                        <span class="Open_Earth_Help_Key">Arrows</span><span>Move</span>
-                        <span class="Open_Earth_Help_Key">Shift + arrows</span><span>Turn and tilt</span>
-                        <span class="Open_Earth_Help_Key">+ / - or Page Up / Down</span><span>Zoom</span>
-                        <span class="Open_Earth_Help_Key">Shift + Page Up / Down</span><span>Camera up / down</span>
-                        <span class="Open_Earth_Help_Key">N / U / R</span><span>North up / look straight down / both</span>
-                        <span class="Open_Earth_Help_Key">O</span><span>Switch 2D and 3D</span>
-                        <span class="Open_Earth_Help_Key">Space</span><span>Stop moving</span>
-                        <span class="Open_Earth_Help_Key">Alt + key</span><span>Move slowly</span>
-                        <span class="Open_Earth_Help_Key">/</span><span>Search</span>
-                        <span class="Open_Earth_Help_Key">Ctrl + I</span><span>My location</span>
-                        <span class="Open_Earth_Help_Key">Ctrl + X</span><span>Back to space</span>
-                        <span class="Open_Earth_Help_Key">?</span><span>Show or hide this list</span>
-                    </div>
-                    <p class="Open_Earth_Status" aria-label="Open_Earth_Status"></p>
-                    <p class="Open_Earth_Message" aria-label="Open_Earth_Message">Loading Earth...</p>
-                </div>
-                <div class="Open_Earth_Tab Open_Earth_Tab_Message" aria-label="Message"></div>
-                <div class="Open_Earth_Tab Open_Earth_Tab_Feed" aria-label="Feed"></div>
-                <div class="Open_Earth_Tab Open_Earth_Tab_News" aria-label="News"></div>
-                <div class="Open_Earth_Tab Open_Earth_Tab_Market" aria-label="Market"></div>
-            </div>
-        </div>
-        <style aria-label="Open_Earth_Style">
-            .Open_Earth {
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100dvw;
-                height: 100dvh;
-                border: var(--Main_Div);
-                border-radius: var(--Div_Border-radius);
-                background: var(--Main_UI_Background);
-                backdrop-filter: var(--Glass_Backdrop_Filter);
-                box-shadow: var(--Box_Shadow);
-                opacity: 0;
-                pointer-events: none;
-                transition: opacity 1s cubic-bezier(0, 1, 0, 1);
-                z-index: 20;
-                display: none;
-            }
-            .Open_Earth.Open_Earth_Open {
-                transition-delay: 0.2s;
-                display: block;
-                opacity: 1;
-                pointer-events: auto;
-            }
-            @starting-style {
-                .Open_Earth.Open_Earth_Open {
-                    opacity: 0;
-                }
-            }
-            .Open_Earth > .Open_Earth_Build {
-                width: 100%;
-                height: 100%;
-                background: none;
-                border: none;
-            }
-            .Open_Earth_Close_Button {
-                position: absolute;
-                top: 10px;
-                right: 10px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                width: 24px;
-                height: 24px;
-                padding: 0;
-                border: var(--Main_Button);
-                border-radius: 50%;
-                background: var(--Main_UI_Background);
-                backdrop-filter: var(--Glass_Backdrop_Filter);
-                color: var(--Main_Text_Color);
-                cursor: var(--Main_Cursor);
-            }
-            .Open_Earth_Sidebar {
-                position: absolute;
-                top: 10px;
-                left: 10px;
-                display: flex;
-                gap: 10px;
-                border: none;
-                background: none;
-            }
-            .Open_Earth_Nav_Button {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                width: 20px;
-                height: 20px;
-                padding: 0;
-                border: var(--Main_Button);
-                border-radius: 50%;
-                background: var(--Main_UI_Background);
-                backdrop-filter: var(--Glass_Backdrop_Filter);
-                color: var(--Main_Text_Color);
-                cursor: var(--Main_Cursor);
-            }
-            .Open_Earth_Nav_Button.Open_Earth_Nav_Active {
-                background: #ffffff66;
-            }
-            .Open_Earth_Content {
-                position: absolute;
-                top: 40px;
-                left: 10px;
-                right: 10px;
-                bottom: 10px;
-                border: none;
-                background: none;
-            }
-            .Open_Earth_Tab {
-                width: 100%;
-                height: 100%;
-                border: var(--Main_Div);
-                border-radius: var(--Div_Border-radius);
-                background: var(--Main_UI_Background);
-                backdrop-filter: var(--Glass_Backdrop_Filter);
-                box-shadow: var(--Box_Shadow);
-                opacity: 0;
-                display: none;
-                transition: opacity 0.3s cubic-bezier(0, 1, 0, 1);
-            }
-            .Open_Earth_Tab.Open_Earth_Tab_Active {
-                display: flex;
-                flex-direction: column;
-                opacity: 1;
-            }
-            @starting-style {
-                .Open_Earth_Tab.Open_Earth_Tab_Active {
-                    opacity: 0;
-                }
-            }
-            .Open_Earth_Search {
-                position: absolute;
-                top: 10px;
-                right: 40px;
-                display: flex;
-                align-items: center;
-                gap: 4px;
-                width: 200px;
-                height: 20px;
-                padding: 0 8px;
-                box-sizing: border-box;
-                border: var(--Main_Input);
-                border-radius: 999px;
-                background: var(--Main_UI_Background);
-                backdrop-filter: var(--Glass_Backdrop_Filter);
-                box-shadow: var(--Box_Shadow);
-            }
-            .Open_Earth_Search svg {
-                flex: none;
-                color: var(--Main_Text_Color);
-                opacity: 0.6;
-            }
-            .Open_Earth_Search input {
-                flex: 1;
-                min-width: 0;
-                height: 100%;
-                padding: 0;
-                border: none;
-                background: none;
-                color: var(--Main_Text_Color);
-                font-size: 10px;
-                outline: none;
-            }
-            .Open_Earth_Search input::placeholder {
-                color: var(--Main_Text_Color);
-                opacity: 0.6;
-            }
-            @media (max-width: 768px) {
-                .Open_Earth_Search {
-                    max-width: calc(100% - 210px);
-                }
-            }
-            /* ---- World tab: the 3D Earth ---- */
-            .Open_Earth_Tab.Open_Earth_Tab_World {
-                position: relative;
-                overflow: hidden;
-            }
-            .Open_Earth .Open_Earth_Globe {
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                border: none;
-                /* space behind the globe */
-                background-color: #000000;
-                background-image:
-                    radial-gradient(1px 1px at 20px 30px, #ffffffcc 50%, transparent 51%),
-                    radial-gradient(1px 1px at 110px 80px, #ffffff99 50%, transparent 51%),
-                    radial-gradient(2px 2px at 170px 150px, #ffffff66 50%, transparent 51%),
-                    radial-gradient(1px 1px at 60px 190px, #ffffffaa 50%, transparent 51%),
-                    radial-gradient(1px 1px at 250px 40px, #ffffff77 50%, transparent 51%);
-                background-size: 110px 130px, 170px 140px, 230px 210px, 150px 190px, 190px 160px;
-                touch-action: none;
-            }
-            .Open_Earth_Globe canvas {
-                outline: none;
-            }
-            .Open_Earth_Controls {
-                position: absolute;
-                right: 10px;
-                bottom: 30px;
-                display: flex;
-                flex-direction: column;
-                gap: 10px;
-                border: none;
-                background: none;
-                z-index: 2;
-            }
-            .Open_Earth_Control {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                width: 30px;
-                height: 30px;
-                padding: 0;
-                border: var(--Main_Button);
-                border-radius: 50%;
-                background: var(--Main_UI_Background);
-                backdrop-filter: var(--Glass_Backdrop_Filter);
-                -webkit-backdrop-filter: var(--Glass_Backdrop_Filter);
-                box-shadow: var(--Box_Shadow);
-                color: var(--Main_Text_Color);
-                font-size: 10px;
-                cursor: var(--Main_Cursor);
-                transition: transform 0.2s;
-            }
-            .Open_Earth_Control:active {
-                transform: scale(0.9);
-            }
-            .Open_Earth_Compass_Needle {
-                pointer-events: none;
-            }
-            .Open_Earth_Status {
-                position: absolute;
-                left: 50%;
-                bottom: 10px;
-                transform: translateX(-50%);
-                margin: 0;
-                padding: 0 10px;
-                max-width: calc(100% - 100px);
-                height: 20px;
-                line-height: 20px;
-                border-radius: 20px;
-                background: #00000066;
-                color: var(--Main_Text_Color);
-                font-size: 10px;
-                white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
-                cursor: default;
-                pointer-events: none;
-                z-index: 2;
-            }
-            .Open_Earth_Status:empty {
-                display: none;
-            }
-            .Open_Earth_Message {
-                position: absolute;
-                top: 10px;
-                left: 50%;
-                transform: translateX(-50%);
-                margin: 0;
-                padding: 0 10px;
-                max-width: calc(100% - 20px);
-                height: 20px;
-                line-height: 20px;
-                border-radius: 20px;
-                background: #00000066;
-                color: var(--Main_Text_Color);
-                font-size: 10px;
-                white-space: nowrap;
-                cursor: default;
-                pointer-events: none;
-                opacity: 0;
-                transition: opacity 0.3s cubic-bezier(0, 1, 0, 1);
-                z-index: 2;
-            }
-            .Open_Earth_Message.Open_Earth_Message_Shown {
-                opacity: 1;
-            }
-            .Open_Earth_Globe .cesium-widget,
-            .Open_Earth_Globe .cesium-widget canvas {
-                width: 100%;
-                height: 100%;
-                border: none;
-            }
-            .Open_Earth_Globe.Open_Earth_Grabbing {
-                cursor: grabbing;
-            }
-            /* credits and help, bottom left */
-            .Open_Earth_Corner {
-                position: absolute;
-                left: 10px;
-                bottom: 10px;
-                display: flex;
-                flex-wrap: wrap-reverse;
-                align-items: center;
-                gap: 10px;
-                max-width: calc(50% - 170px);
-                border: none;
-                background: none;
-                z-index: 3;
-            }
-            .Open_Earth_Corner_Button {
-                flex: none;
-                width: 20px;
-                height: 20px;
-                padding: 0;
-                border: var(--Main_Button);
-                border-radius: 50%;
-                background: #00000066;
-                color: var(--Main_Text_Color);
-                font-size: 10px;
-                cursor: var(--Main_Cursor);
-            }
-            .Open_Earth_View_Button {
-                flex: none;
-                height: 20px;
-                padding: 0 10px;
-                border: var(--Main_Button);
-                border-radius: 10px;
-                background: #00000066;
-                color: var(--Main_Text_Color);
-                font-size: 10px;
-                white-space: nowrap;
-                cursor: var(--Main_Cursor);
-            }
-            .Open_Earth_View_Button[hidden],
-            .Open_Earth_Corner_Button[hidden] {
-                display: none;
-            }
-            .Open_Earth_Credits {
-                padding: 0 10px;
-                border: none;
-                border-radius: 10px;
-                background: #00000066;
-                color: var(--Main_Text_Color);
-                font-size: 10px;
-                line-height: 20px;
-            }
-            .Open_Earth_Credits .cesium-widget-credits {
-                position: static;
-            }
-            .Open_Earth_Credits.Open_Earth_Credits_Folded {
-                display: none;
-            }
-            .Open_Earth_Credits div,
-            .Open_Earth_Credits span {
-                border: none;
-            }
-            .Open_Earth_Credits a {
-                color: var(--Main_Text_Color);
-            }
-            .Open_Earth_Help {
-                position: absolute;
-                left: 10px;
-                bottom: 40px;
-                display: grid;
-                grid-template-columns: auto auto;
-                gap: 0 20px;
-                max-height: calc(100% - 50px);
-                overflow: auto;
-                padding: 10px;
-                border: var(--Main_Div);
-                border-radius: var(--Div_Border-radius);
-                background: #000000aa;
-                backdrop-filter: var(--Glass_Backdrop_Filter);
-                color: var(--Main_Text_Color);
-                font-size: 10px;
-                line-height: 20px;
-                cursor: default;
-                z-index: 4;
-            }
-            .Open_Earth_Key {
-                position: absolute;
-                left: 10px;
-                bottom: 40px;
-                display: flex;
-                flex-direction: column;
-                gap: 10px;
-                width: 300px;
-                max-width: calc(100% - 20px);
-                padding: 10px;
-                border: var(--Main_Div);
-                border-radius: var(--Div_Border-radius);
-                background: #000000cc;
-                backdrop-filter: var(--Glass_Backdrop_Filter);
-                color: var(--Main_Text_Color);
-                font-size: 10px;
-                line-height: 20px;
-                cursor: default;
-                z-index: 5;
-            }
-            .Open_Earth_Key[hidden] {
-                display: none;
-            }
-            .Open_Earth_Key a {
-                color: var(--Main_Text_Color);
-            }
-            .Open_Earth_Key input {
-                width: 100%;
-                height: 20px;
-                padding: 0 10px;
-                border: var(--Main_Input);
-                border-radius: 10px;
-                background: var(--Main_UI_Background);
-                color: var(--Main_Text_Color);
-                font-size: 10px;
-                outline: none;
-            }
-            .Open_Earth_Key_Row {
-                display: flex;
-                gap: 10px;
-                border: none;
-                background: none;
-            }
-            .Open_Earth_Key_Row button {
-                flex: 1;
-                height: 20px;
-                border: var(--Main_Button);
-                border-radius: 10px;
-                background: var(--Main_UI_Background);
-                color: var(--Main_Text_Color);
-                font-size: 10px;
-                cursor: var(--Main_Cursor);
-            }
-            .Open_Earth_Help[hidden] {
-                display: none;
-            }
-            .Open_Earth_Help_Key {
-                opacity: 0.6;
-            }
-            @media (max-width: 768px) {
-                /* leave room for the six buttons on the left */
-                .Open_Earth_Search {
-                    max-width: calc(100% - 230px);
-                }
-            }
-        </style>
-        <script aria-label="Open_Earth_Script">
-            (function () {
-                var win = document.querySelector('.Open_Earth');
-                var close = function () { win.classList.remove('Open_Earth_Open'); };
-                document.querySelector('.Apps_Section_App[aria-label="Open Earth"]').addEventListener('click', function (event) {
-                    event.stopPropagation();
-                    win.classList.add('Open_Earth_Open');
-                });
-                document.querySelector('.Open_Earth_Close_Button').addEventListener('click', close);
-                document.addEventListener('keydown', function (e) {
-                    if (e.key === 'Escape') { close(); }
-                });
 
-                // tab switching: click a nav button to show its tab
-                var navButtons = document.querySelectorAll('.Open_Earth_Nav_Button');
-                navButtons.forEach(function (button) {
-                    var name = button.getAttribute('aria-label');
-                    var tab = document.querySelector('.Open_Earth_Tab_' + name);
-                    if (tab.classList.contains('Open_Earth_Tab_Active')) { button.classList.add('Open_Earth_Nav_Active'); }
-                    button.addEventListener('click', function () {
-                        navButtons.forEach(function (b) { b.classList.remove('Open_Earth_Nav_Active'); });
-                        document.querySelectorAll('.Open_Earth_Tab').forEach(function (t) { t.classList.remove('Open_Earth_Tab_Active'); });
-                        button.classList.add('Open_Earth_Nav_Active');
-                        tab.classList.add('Open_Earth_Tab_Active');
+            // ---- Profile tab ----
+            // Everything is saved in this browser: text in localStorage ("Kin_Flow_Profile"), pictures and videos in IndexedDB ("Kin_Flow").
+            (function () {
+                var root = document.querySelector('.Kin_Flow_Tab_Profile');
+                var $ = function (selector) { return root.querySelector(selector); };
+                var STORE_KEY = 'Kin_Flow_Profile';
+                var TABS = {
+                    'Posts': { hint: "What's on your mind?", empty: 'No posts yet' },
+                    'Videos': { hint: 'Say something about your video', empty: 'No videos yet' },
+                    'Travel': { hint: 'Where have you been?', empty: 'No travel posts yet' },
+                    'Job Posts': { hint: 'Describe the job', empty: 'No job posts yet' },
+                    'Invites': { hint: 'What are you inviting people to?', empty: 'No invites yet' }
+                };
+                var PERSON_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+
+                // ---- saved data ----
+                var state = { joined: Date.now(), bio: '', relationship: false, friends: 0, avatar: null, posts: [] };
+                try {
+                    var saved = JSON.parse(localStorage.getItem(STORE_KEY));
+                    if (saved && typeof saved === 'object') { Object.keys(state).forEach(function (k) { if (k in saved) { state[k] = saved[k]; } }); }
+                } catch (e) {}
+                if (!Array.isArray(state.posts)) { state.posts = []; }
+                var save = function () {
+                    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+                };
+                save();
+                var newId = function () { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); };
+
+                // pictures and videos: { id, blob, kind: 'image' | 'video', time, gallery: true when shown in Uploaded Pictures }
+                var memory = {}; // used only if the browser blocks IndexedDB
+                var database = new Promise(function (resolve) {
+                    try {
+                        var request = indexedDB.open('Kin_Flow', 1);
+                        request.onupgradeneeded = function () { request.result.createObjectStore('media', { keyPath: 'id' }); };
+                        request.onsuccess = function () { resolve(request.result); };
+                        request.onerror = function () { resolve(null); };
+                    } catch (e) { resolve(null); }
+                });
+                var mediaStore = function (mode, work) {
+                    return database.then(function (db) {
+                        if (!db) { return work(null); }
+                        return new Promise(function (resolve, reject) {
+                            var request = work(db.transaction('media', mode).objectStore('media'));
+                            request.onsuccess = function () { resolve(request.result); };
+                            request.onerror = function () { reject(request.error); };
+                        });
+                    });
+                };
+                var mediaPut = function (item) {
+                    return mediaStore('readwrite', function (store) { if (!store) { memory[item.id] = item; return item.id; } return store.put(item); });
+                };
+                var mediaGet = function (id) {
+                    return mediaStore('readonly', function (store) { return store ? store.get(id) : memory[id]; });
+                };
+                var mediaAll = function () {
+                    return mediaStore('readonly', function (store) { return store ? store.getAll() : Object.keys(memory).map(function (k) { return memory[k]; }); });
+                };
+                var mediaDelete = function (id) {
+                    return mediaStore('readwrite', function (store) { if (!store) { delete memory[id]; return; } return store.delete(id); });
+                };
+                var urls = {};
+                var mediaUrl = function (id) {
+                    if (urls[id]) { return Promise.resolve(urls[id]); }
+                    return mediaGet(id).then(function (item) {
+                        if (!item) { return null; }
+                        urls[id] = URL.createObjectURL(item.blob);
+                        return urls[id];
+                    });
+                };
+                var forgetUrl = function (id) {
+                    if (urls[id]) { URL.revokeObjectURL(urls[id]); delete urls[id]; }
+                };
+
+                // pictures are shrunk to at most 1600px before they are stored
+                var shrinkImage = function (file) {
+                    return new Promise(function (resolve) {
+                        var url = URL.createObjectURL(file);
+                        var image = new Image();
+                        image.onload = function () {
+                            var scale = Math.min(1, 1600 / Math.max(image.naturalWidth, image.naturalHeight));
+                            if (scale === 1 && file.size < 1500000) { URL.revokeObjectURL(url); resolve(file); return; }
+                            var canvas = document.createElement('canvas');
+                            canvas.width = Math.round(image.naturalWidth * scale);
+                            canvas.height = Math.round(image.naturalHeight * scale);
+                            canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+                            URL.revokeObjectURL(url);
+                            canvas.toBlob(function (blob) { resolve(blob || file); }, 'image/jpeg', 0.85);
+                        };
+                        image.onerror = function () { URL.revokeObjectURL(url); resolve(null); };
+                        image.src = url;
+                    });
+                };
+                // stores a picture; every stored picture shows up in Uploaded Pictures
+                var storePicture = function (file) {
+                    return shrinkImage(file).then(function (blob) {
+                        if (!blob) { return null; }
+                        var item = { id: newId(), blob: blob, kind: 'image', time: Date.now(), gallery: true };
+                        return mediaPut(item).then(function () { return item.id; });
+                    });
+                };
+
+                // ---- profile image ----
+                var avatarImage = $('.Kin_Flow_Profile_Image');
+                var avatarDefault = $('.Kin_Flow_Profile_Image_Default');
+                var avatarUrl = null;
+                var showAvatar = function () {
+                    var apply = function (url) {
+                        avatarUrl = url;
+                        avatarImage.hidden = !url;
+                        avatarDefault.style.display = url ? 'none' : '';
+                        if (url) { avatarImage.src = url; }
+                        root.querySelectorAll('.Kin_Flow_Profile_Post_Avatar').forEach(fillAvatar);
+                    };
+                    if (!state.avatar) { apply(null); return Promise.resolve(); }
+                    return mediaUrl(state.avatar).then(apply);
+                };
+                var fillAvatar = function (box) {
+                    box.innerHTML = PERSON_ICON;
+                    if (avatarUrl) {
+                        var image = document.createElement('img');
+                        image.src = avatarUrl;
+                        image.alt = '';
+                        image.draggable = false;
+                        box.replaceChildren(image);
+                    }
+                };
+                var avatarInput = $('.Kin_Flow_Profile_Image_Input');
+                $('.Kin_Flow_Profile_Image_Edit_Button').addEventListener('click', function () { avatarInput.click(); });
+                avatarInput.addEventListener('change', function () {
+                    var file = avatarInput.files[0];
+                    avatarInput.value = '';
+                    if (!file || file.type.indexOf('image/') !== 0) { return; }
+                    storePicture(file).then(function (id) {
+                        if (!id) { return; }
+                        state.avatar = id;
+                        save();
+                        showAvatar();
+                        showPictures();
                     });
                 });
+
+                // ---- bio ----
+                var bioText = $('.Kin_Flow_Profile_Bio_Text');
+                var bioInput = $('.Kin_Flow_Profile_Bio_Input');
+                var bioActions = $('.Kin_Flow_Profile_Bio_Actions');
+                var bioEdit = $('.Kin_Flow_Profile_Bio_Edit_Button');
+                var showBio = function () {
+                    bioText.textContent = state.bio || 'Tell people about yourself.';
+                    bioText.classList.toggle('Kin_Flow_Profile_Bio_Text_Empty', !state.bio);
+                };
+                var editBio = function (editing) {
+                    bioText.hidden = editing;
+                    bioEdit.hidden = editing;
+                    bioInput.hidden = !editing;
+                    bioActions.hidden = !editing;
+                    if (editing) { bioInput.value = state.bio; bioInput.focus(); }
+                };
+                bioEdit.addEventListener('click', function () { editBio(true); });
+                $('.Kin_Flow_Profile_Bio_Cancel_Button').addEventListener('click', function () { editBio(false); });
+                $('.Kin_Flow_Profile_Bio_Save_Button').addEventListener('click', function () {
+                    state.bio = bioInput.value.trim();
+                    save();
+                    showBio();
+                    editBio(false);
+                });
+
+                // ---- profile information ----
+                var relationshipButton = $('.Kin_Flow_Profile_Info_Relationship_Button');
+                var showInfo = function () {
+                    $('.Kin_Flow_Profile_Info_Joined').textContent = new Date(state.joined).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+                    $('.Kin_Flow_Profile_Info_Friends').textContent = String(state.friends || 0);
+                    relationshipButton.textContent = state.relationship ? 'Yes' : 'No';
+                };
+                relationshipButton.addEventListener('click', function () {
+                    state.relationship = !state.relationship;
+                    save();
+                    showInfo();
+                });
+
+                // ---- posts ----
+                var list = $('.Kin_Flow_Profile_Posts_List');
+                var composerInput = $('.Kin_Flow_Profile_Composer_Input');
+                var composerFile = $('.Kin_Flow_Profile_Composer_File');
+                var composerPreview = $('.Kin_Flow_Profile_Composer_Preview');
+                var postButton = $('.Kin_Flow_Profile_Composer_Post_Button');
+                var currentTab = 'Posts';
+                var attachment = null;
+
+                var timeAgo = function (time) {
+                    var minutes = Math.floor((Date.now() - time) / 60000);
+                    if (minutes < 1) { return 'Just now'; }
+                    if (minutes < 60) { return minutes + ' min ago'; }
+                    if (minutes < 1440) { var hours = Math.floor(minutes / 60); return hours + (hours === 1 ? ' hour ago' : ' hours ago'); }
+                    return new Date(time).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+                };
+                var make = function (tag, className, text) {
+                    var node = document.createElement(tag);
+                    if (className) { node.className = className; }
+                    if (text !== undefined) { node.textContent = text; }
+                    return node;
+                };
+                var buildPost = function (post) {
+                    var card = make('div', 'Kin_Flow_Profile_Post');
+                    var header = make('div', 'Kin_Flow_Profile_Post_Header');
+                    var avatar = make('div', 'Kin_Flow_Profile_Post_Avatar');
+                    fillAvatar(avatar);
+                    var who = make('div', 'Kin_Flow_Profile_Post_Who');
+                    who.appendChild(make('p', 'Kin_Flow_Profile_Post_Name', 'You'));
+                    who.appendChild(make('p', 'Kin_Flow_Profile_Post_Time', timeAgo(post.time)));
+                    var remove = make('button', 'Kin_Flow_Profile_Text_Button', 'Delete');
+                    remove.addEventListener('click', function () {
+                        state.posts = state.posts.filter(function (p) { return p.id !== post.id; });
+                        save();
+                        // a post's picture stays in Uploaded Pictures; a post's video is removed with the post
+                        if (post.media && post.mediaKind === 'video') { forgetUrl(post.media); mediaDelete(post.media); }
+                        showPosts();
+                    });
+                    header.appendChild(avatar);
+                    header.appendChild(who);
+                    header.appendChild(remove);
+                    card.appendChild(header);
+                    if (post.text) { card.appendChild(make('p', 'Kin_Flow_Profile_Post_Text', post.text)); }
+                    if (post.media) {
+                        var media = make(post.mediaKind === 'video' ? 'video' : 'img', 'Kin_Flow_Profile_Post_Media');
+                        if (post.mediaKind === 'video') { media.controls = true; media.preload = 'metadata'; }
+                        else { media.alt = ''; media.draggable = false; media.addEventListener('click', function () { openViewer(post.media); }); }
+                        card.appendChild(media);
+                        mediaUrl(post.media).then(function (url) { if (url) { media.src = url; } else { media.remove(); } });
+                    }
+                    var actions = make('div', 'Kin_Flow_Profile_Post_Actions');
+                    var like = make('button', 'Kin_Flow_Profile_Text_Button Kin_Flow_Profile_Post_Like_Button');
+                    var showLike = function () {
+                        like.textContent = post.liked ? 'Liked \u00b7 1' : 'Like';
+                        like.classList.toggle('Kin_Flow_Profile_Post_Liked', !!post.liked);
+                    };
+                    showLike();
+                    like.addEventListener('click', function () { post.liked = !post.liked; save(); showLike(); });
+                    var comment = make('button', 'Kin_Flow_Profile_Text_Button');
+                    var comments = make('div', 'Kin_Flow_Profile_Post_Comments');
+                    var commentInput = make('input', 'Kin_Flow_Profile_Post_Comment_Input');
+                    commentInput.type = 'text';
+                    commentInput.maxLength = 500;
+                    commentInput.placeholder = 'Write a comment and press Enter';
+                    commentInput.setAttribute('aria-label', 'Write a comment');
+                    var showComments = function () {
+                        var all = post.comments || [];
+                        comment.textContent = all.length ? 'Comment \u00b7 ' + all.length : 'Comment';
+                        comments.replaceChildren();
+                        all.forEach(function (c) { comments.appendChild(make('p', 'Kin_Flow_Profile_Post_Comment', c.text)); });
+                        comments.appendChild(commentInput);
+                        comments.hidden = !all.length && !comments.dataset.open;
+                    };
+                    comment.addEventListener('click', function () { comments.dataset.open = '1'; showComments(); commentInput.focus(); });
+                    commentInput.addEventListener('keydown', function (e) {
+                        if (e.key !== 'Enter') { return; }
+                        var text = commentInput.value.trim();
+                        if (!text) { return; }
+                        post.comments = (post.comments || []).concat([{ text: text, time: Date.now() }]);
+                        save();
+                        commentInput.value = '';
+                        showComments();
+                        commentInput.focus();
+                    });
+                    showComments();
+                    actions.appendChild(like);
+                    actions.appendChild(comment);
+                    card.appendChild(actions);
+                    card.appendChild(comments);
+                    return card;
+                };
+                var showPosts = function () {
+                    var posts = state.posts.filter(function (p) { return p.tab === currentTab; });
+                    list.replaceChildren();
+                    if (!posts.length) { list.appendChild(make('p', 'Kin_Flow_Profile_Empty', TABS[currentTab].empty)); }
+                    posts.forEach(function (post) { list.appendChild(buildPost(post)); });
+                };
+                var clearAttachment = function () {
+                    attachment = null;
+                    composerFile.value = '';
+                    composerPreview.hidden = true;
+                };
+                var tabButtons = root.querySelectorAll('.Kin_Flow_Profile_Posts_Tab');
+                tabButtons.forEach(function (button) {
+                    button.addEventListener('click', function () {
+                        if (button.dataset.tab === currentTab) { return; }
+                        tabButtons.forEach(function (b) { b.classList.remove('Kin_Flow_Profile_Posts_Tab_Active'); });
+                        button.classList.add('Kin_Flow_Profile_Posts_Tab_Active');
+                        currentTab = button.dataset.tab;
+                        composerInput.placeholder = TABS[currentTab].hint;
+                        // fade the new tab's posts in
+                        list.classList.add('Kin_Flow_Profile_Posts_List_Switching');
+                        showPosts();
+                        list.scrollTop = 0;
+                        void list.offsetWidth;
+                        list.classList.remove('Kin_Flow_Profile_Posts_List_Switching');
+                    });
+                });
+                $('.Kin_Flow_Profile_Composer_Attach_Button').addEventListener('click', function () { composerFile.click(); });
+                composerFile.addEventListener('change', function () {
+                    var file = composerFile.files[0];
+                    if (!file) { return; }
+                    var kind = file.type.indexOf('video/') === 0 ? 'video' : file.type.indexOf('image/') === 0 ? 'image' : null;
+                    if (!kind) { clearAttachment(); return; }
+                    attachment = { file: file, kind: kind };
+                    $('.Kin_Flow_Profile_Composer_Preview_Name').textContent = (kind === 'video' ? 'Video: ' : 'Photo: ') + file.name;
+                    composerPreview.hidden = false;
+                });
+                $('.Kin_Flow_Profile_Composer_Remove_Button').addEventListener('click', clearAttachment);
+                postButton.addEventListener('click', function () {
+                    var text = composerInput.value.trim();
+                    if (!text && !attachment) { composerInput.focus(); return; }
+                    var tab = currentTab;
+                    var attached = attachment;
+                    postButton.disabled = true;
+                    var stored = !attached ? Promise.resolve(null)
+                        : attached.kind === 'image' ? storePicture(attached.file)
+                        : (function () {
+                            var item = { id: newId(), blob: attached.file, kind: 'video', time: Date.now(), gallery: false };
+                            return mediaPut(item).then(function () { return item.id; });
+                        })();
+                    stored.catch(function () { return null; }).then(function (mediaId) {
+                        postButton.disabled = false;
+                        if (attached && !mediaId) {
+                            $('.Kin_Flow_Profile_Composer_Preview_Name').textContent = 'That file could not be saved (it may be too large for this browser)';
+                            return;
+                        }
+                        state.posts.unshift({ id: newId(), tab: tab, text: text, time: Date.now(), media: mediaId, mediaKind: attached ? attached.kind : null, liked: false, comments: [] });
+                        save();
+                        composerInput.value = '';
+                        clearAttachment();
+                        if (tab === currentTab) { showPosts(); list.scrollTop = 0; }
+                        if (attached && attached.kind === 'image') { showPictures(); }
+                    });
+                });
+
+                // ---- uploaded pictures ----
+                var grid = $('.Kin_Flow_Profile_Pictures_Grid');
+                var picturesEmpty = $('.Kin_Flow_Profile_Pictures_Empty');
+                var picturesFile = $('.Kin_Flow_Profile_Pictures_File');
+                var showPictures = function () {
+                    return mediaAll().then(function (items) {
+                        var pictures = items.filter(function (item) { return item.gallery; }).sort(function (a, b) { return b.time - a.time; });
+                        picturesEmpty.hidden = pictures.length > 0;
+                        grid.replaceChildren();
+                        pictures.forEach(function (item) {
+                            var image = make('img', 'Kin_Flow_Profile_Picture');
+                            image.alt = 'Uploaded picture';
+                            image.draggable = false;
+                            image.loading = 'lazy';
+                            if (!urls[item.id]) { urls[item.id] = URL.createObjectURL(item.blob); }
+                            image.src = urls[item.id];
+                            image.addEventListener('click', function () { openViewer(item.id); });
+                            grid.appendChild(image);
+                        });
+                    }).catch(function () {});
+                };
+                $('.Kin_Flow_Profile_Pictures_Upload_Button').addEventListener('click', function () { picturesFile.click(); });
+                picturesFile.addEventListener('change', function () {
+                    var files = Array.prototype.filter.call(picturesFile.files, function (f) { return f.type.indexOf('image/') === 0; });
+                    picturesFile.value = '';
+                    files.reduce(function (chain, file) {
+                        return chain.then(function () { return storePicture(file); }).catch(function () {});
+                    }, Promise.resolve()).then(showPictures);
+                });
+
+                // ---- picture viewer ----
+                var viewer = $('.Kin_Flow_Profile_Viewer');
+                var viewerImage = $('.Kin_Flow_Profile_Viewer_Image');
+                var viewing = null;
+                var openViewer = function (id) {
+                    mediaUrl(id).then(function (url) {
+                        if (!url) { return; }
+                        viewing = id;
+                        viewerImage.src = url;
+                        viewer.classList.add('Kin_Flow_Profile_Viewer_Open');
+                    });
+                };
+                var closeViewer = function () {
+                    viewing = null;
+                    viewer.classList.remove('Kin_Flow_Profile_Viewer_Open');
+                };
+                $('.Kin_Flow_Profile_Viewer_Close_Button').addEventListener('click', closeViewer);
+                viewer.addEventListener('click', function (e) { if (e.target === viewer) { closeViewer(); } });
+                // Esc closes the picture first; the capture phase runs before the handler that closes Kin Flow
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape' && viewing) { e.stopImmediatePropagation(); closeViewer(); }
+                }, true);
+                // deleting a picture also removes it from the profile image and from any post that shows it
+                $('.Kin_Flow_Profile_Viewer_Delete_Button').addEventListener('click', function () {
+                    var id = viewing;
+                    if (!id) { return; }
+                    closeViewer();
+                    mediaDelete(id).then(function () {
+                        forgetUrl(id);
+                        if (state.avatar === id) { state.avatar = null; }
+                        state.posts.forEach(function (post) { if (post.media === id) { post.media = null; post.mediaKind = null; } });
+                        state.posts = state.posts.filter(function (post) { return post.text || post.media; });
+                        save();
+                        showAvatar();
+                        showPosts();
+                        showPictures();
+                    });
+                });
+
+                showBio();
+                showInfo();
+                showPosts();
+                showAvatar();
+                showPictures();
             })();
         </script>
-        <!-- World tab: the 3D Earth. A photoreal 3D key for every visitor goes at the top of open-earth.js -->
-        <script aria-label="Open_Earth_World_Script" src="open-earth.js"></script>
     </div>
     
 </body>

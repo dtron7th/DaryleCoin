@@ -1,0 +1,94 @@
+# Builds the Edge CAD tablet app (edge-cad-app/) into an APK every time it changes on GitHub.
+# To turn it on, copy this file to .github/workflows/edge-cad-apk.yml in the DaryleCoin repo.
+# Each run makes two downloads under the run's "Artifacts" on the Actions tab:
+#   EdgeCAD-apk    EdgeCAD.apk, to install on a tablet straight away for testing
+#   EdgeCAD-play   EdgeCAD.aab, the file you upload in Google Play Console (needs the keystore secrets)
+# Repo secrets (Settings > Secrets and variables > Actions) so the build is signed for Google Play:
+#   EDGE_CAD_KEYSTORE           the keystore file, as base64 text
+#   EDGE_CAD_KEYSTORE_PASSWORD  its password
+# Make the keystore once (key alias must be "edgecad"), keep a backup, and never commit it:
+#   keytool -genkeypair -v -keystore edgecad.keystore -alias edgecad -keyalg RSA -keysize 2048 -validity 10000
+#   base64 -w0 edgecad.keystore      (paste the output into EDGE_CAD_KEYSTORE)
+name: Edge CAD APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'edge-cad-app/**'
+      - '.github/workflows/edge-cad-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: edge-cad-apk
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: edge-cad-app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: edge-cad-app/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Android SDK parts
+        run: sdkmanager "platforms;android-37" "platform-tools"
+
+      - name: Install
+        run: npm ci
+
+      - name: Copy the web app into the Android project
+        run: npm run sync
+
+      - name: Keystore
+        env:
+          KEYSTORE: ${{ secrets.EDGE_CAD_KEYSTORE }}
+        run: |
+          if [ -n "$KEYSTORE" ]; then
+            echo "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/edgecad.keystore"
+            echo "EDGE_CAD_KEYSTORE_FILE=$RUNNER_TEMP/edgecad.keystore" >> "$GITHUB_ENV"
+            echo "TASK=assembleRelease bundleRelease" >> "$GITHUB_ENV"
+          else
+            echo "No keystore secret: making a debug APK"
+            echo "TASK=assembleDebug" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build the APK
+        working-directory: edge-cad-app/android
+        env:
+          EDGE_CAD_KEYSTORE_PASSWORD: ${{ secrets.EDGE_CAD_KEYSTORE_PASSWORD }}
+          EDGE_CAD_BUILD: ${{ github.run_number }}
+        run: |
+          chmod +x gradlew
+          ./gradlew $TASK --no-daemon --stacktrace
+          find app/build/outputs/apk -name '*.apk' -exec cp {} ../EdgeCAD.apk \;
+          find app/build/outputs/bundle -name '*.aab' -exec cp {} ../EdgeCAD.aab \; 2>/dev/null || true
+          ls -la ../EdgeCAD.*
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EdgeCAD-apk
+          path: edge-cad-app/EdgeCAD.apk
+
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('edge-cad-app/EdgeCAD.aab') != ''
+        with:
+          name: EdgeCAD-play
+          path: edge-cad-app/EdgeCAD.aab
