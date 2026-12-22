@@ -586,7 +586,7 @@ round everything to the nearst 10th px.
                     <p class="Apps_Section_Title">Apps</p>
                     <div class="Apps_Section_Grid">
                         <button class="Apps_Section_App" aria-label="Kin Flow" title="Kin Flow"><img class="Apps_Section_App_Logo" src="Images/Apps/kin-flow.svg" alt="Kin Flow" draggable="false"></button>
-                        <button class="Apps_Section_App" aria-label="Edge CAD" title="Edge CAD"><img class="Apps_Section_App_Logo" src="Images/Apps/edge-cad.svg" alt="Edge CAD" draggable="false"></button>
+                        <button class="Apps_Section_App" aria-label="Xuan CAD" title="Xuan CAD"><img class="Apps_Section_App_Logo" src="Images/Apps/edge-cad.svg" alt="Xuan CAD" draggable="false"></button>
                         <button class="Apps_Section_App" aria-label="Nova EDA" title="Nova EDA"><img class="Apps_Section_App_Logo" src="Images/Apps/nova-eda.svg" alt="Nova EDA" draggable="false"></button>
                         <button class="Apps_Section_App" aria-label="Barn IDE" title="Barn IDE"><img class="Apps_Section_App_Logo" src="Images/Apps/barn-ide.svg" alt="Barn IDE" draggable="false"></button>
                         <button class="Apps_Section_App" aria-label="Open Earth" title="Open Earth"><img class="Apps_Section_App_Logo" src="Images/Apps/open-earth.svg" alt="Open Earth" draggable="false"></button>
@@ -678,14 +678,14 @@ round everything to the nearst 10th px.
                             <button class="Apps_Card_Button Apps_Card_Visit_Button">Visit</button>
                         </div>
                     </div>
-                    <div class="Apps_Card" aria-label="Edge CAD">
-                        <img class="Apps_Card_Logo" src="Images/Apps/edge-cad.svg" alt="Edge CAD" draggable="false">
-                        <p class="Apps_Card_Name">Edge CAD</p>
+                    <div class="Apps_Card" aria-label="Xuan CAD">
+                        <img class="Apps_Card_Logo" src="Images/Apps/edge-cad.svg" alt="Xuan CAD" draggable="false">
+                        <p class="Apps_Card_Name">Xuan CAD</p>
                         <p class="Apps_Card_Description">CAD built for engineering. Create advance partical systems, and allow your drawings to use real physics.</p>
                         <p class="Apps_Card_Construction">(Under Construction)</p>
                         <div class="Apps_Card_Actions">
                             <button class="Apps_Card_Button Apps_Card_Learn_Button">Learn More</button>
-                            <button class="Apps_Card_Button Apps_Card_Visit_Button" title="Edge CAD for Android tablets">Download APK</button>
+                            <button class="Apps_Card_Button Apps_Card_Visit_Button" title="Xuan CAD for Android tablets">Download APK</button>
                         </div>
                     </div>
                     <div class="Apps_Card" aria-label="Nova EDA">
@@ -847,13 +847,13 @@ round everything to the nearst 10th px.
                         };
                         document.querySelector('.Apps_Card[aria-label="Open Earth"] .Apps_Card_Visit_Button').addEventListener('click', downloadOpenEarth);
                         document.querySelector('.Apps_Section_App[aria-label="Open Earth"]').addEventListener('click', downloadOpenEarth);
-                        // Edge CAD is an Android tablet app too: both Edge CAD buttons open its download page
+                        // Xuan CAD is an Android tablet app too: both Xuan CAD buttons open its download page
                         var downloadEdgeCad = function (event) {
                             event.stopPropagation();
-                            window.location.href = 'edge-cad.html';
+                            window.location.href = 'xuan-cad.html';
                         };
-                        document.querySelector('.Apps_Card[aria-label="Edge CAD"] .Apps_Card_Visit_Button').addEventListener('click', downloadEdgeCad);
-                        document.querySelector('.Apps_Section_App[aria-label="Edge CAD"]').addEventListener('click', downloadEdgeCad);
+                        document.querySelector('.Apps_Card[aria-label="Xuan CAD"] .Apps_Card_Visit_Button').addEventListener('click', downloadEdgeCad);
+                        document.querySelector('.Apps_Section_App[aria-label="Xuan CAD"]').addEventListener('click', downloadEdgeCad);
                         // Barn IDE is an Android tablet app too: both Barn IDE buttons open its download page
                         var downloadBarnIde = function (event) {
                             event.stopPropagation();
@@ -2867,11 +2867,203 @@ round everything to the nearst 10th px.
                         </div>
                     </div>
                 </div>
-                <div class="Kin_Flow_Tab Kin_Flow_Tab_World Kin_Flow_Tab_Active" aria-label="World"></div>
-                <div class="Kin_Flow_Tab Kin_Flow_Tab_Message" aria-label="Message"></div>
+                <div class="Kin_Flow_Tab Kin_Flow_Tab_World Kin_Flow_Tab_Active" aria-label="World">
+                    <div class="Kin_Flow_World_Toolbar" aria-label="Kin_Flow_World_Toolbar">
+                        <button class="Kin_Flow_Icon_Button Kin_Flow_World_Create_Button" data-type="Post" aria-label="Create post" title="Create post">
+                            <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+                        </button>
+                        <button class="Kin_Flow_Icon_Button Kin_Flow_World_Create_Button" data-type="Traveling" aria-label="Create travel post" title="Create travel post">
+                            <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+                        </button>
+                        <button class="Kin_Flow_Icon_Button Kin_Flow_World_Create_Button" data-type="Event" aria-label="Create event post" title="Create event post">
+                            <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        </button>
+                        <button class="Kin_Flow_Icon_Button Kin_Flow_World_Create_Button" data-type="Job" aria-label="Create job post" title="Create job post">
+                            <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                        </button>
+                        <button class="Kin_Flow_Icon_Button Kin_Flow_World_Create_Button" data-type="Shipping" aria-label="Create shipping post" title="Create shipping post">
+                            <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                        </button>
+                        <button class="Kin_Flow_Icon_Button Kin_Flow_World_Create_Button" data-type="Pickup" aria-label="Create pickup post" title="Create pickup post">
+                            <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                        </button>
+                    </div>
+                    <div class="Kin_Flow_World_Columns" aria-label="Kin_Flow_World_Columns">
+                        <div class="Kin_Flow_Profile_Card Kin_Flow_World_Friends" aria-label="Kin_Flow_World_Friends">
+                            <div class="Kin_Flow_Profile_Card_Header">
+                                <p class="Kin_Flow_Profile_Card_Title">Friends</p>
+                                <p class="Kin_Flow_World_Count Kin_Flow_World_Friends_Count"></p>
+                            </div>
+                            <div class="Kin_Flow_World_List Kin_Flow_World_Friends_List"></div>
+                        </div>
+                        <div class="Kin_Flow_Profile_Card Kin_Flow_World_Column" aria-label="Kin_Flow_World_Posts">
+                            <div class="Kin_Flow_Profile_Card_Header">
+                                <div class="Kin_Flow_World_Title_Row">
+                                    <p class="Kin_Flow_Profile_Card_Title">World Posts</p>
+                                    <button class="Kin_Flow_Icon_Button Kin_Flow_World_Distance_Button" data-feed="world" aria-label="World Posts distance" title="World Posts distance">
+                                    <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                </button>
+                                    <p class="Kin_Flow_World_Count Kin_Flow_World_Distance_Label" data-feed="world"></p>
+                                </div>
+                            </div>
+                            <div class="Kin_Flow_World_List Kin_Flow_World_Posts_List"></div>
+                        </div>
+                        <div class="Kin_Flow_Profile_Card Kin_Flow_World_Column" aria-label="Kin_Flow_World_Friend_Posts">
+                            <div class="Kin_Flow_Profile_Card_Header">
+                                <div class="Kin_Flow_World_Title_Row">
+                                    <p class="Kin_Flow_Profile_Card_Title">Friend Posts</p>
+                                    <button class="Kin_Flow_Icon_Button Kin_Flow_World_Distance_Button" data-feed="friends" aria-label="Friend Posts distance" title="Friend Posts distance">
+                                    <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                </button>
+                                    <p class="Kin_Flow_World_Count Kin_Flow_World_Distance_Label" data-feed="friends"></p>
+                                </div>
+                            </div>
+                            <div class="Kin_Flow_World_List Kin_Flow_World_Friend_Posts_List"></div>
+                        </div>
+                        <div class="Kin_Flow_Profile_Card Kin_Flow_World_Column" aria-label="Kin_Flow_World_Topics">
+                            <div class="Kin_Flow_Profile_Posts_Tabs Kin_Flow_World_Topic_Tabs" role="tablist">
+                                <button class="Kin_Flow_Icon_Button Kin_Flow_World_Distance_Button" data-feed="topics" aria-label="Topic posts distance" title="Topic posts distance"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></button>
+                                <button class="Kin_Flow_Profile_Posts_Tab Kin_Flow_Profile_Posts_Tab_Active" data-topic="All" role="tab">All</button>
+                                <button class="Kin_Flow_Profile_Posts_Tab" data-topic="Traveling" role="tab">Traveling</button>
+                                <button class="Kin_Flow_Profile_Posts_Tab" data-topic="Event" role="tab">Event</button>
+                                <button class="Kin_Flow_Profile_Posts_Tab" data-topic="Job" role="tab">Job</button>
+                                <button class="Kin_Flow_Profile_Posts_Tab" data-topic="Shipping" role="tab">Shipping</button>
+                                <button class="Kin_Flow_Profile_Posts_Tab" data-topic="Pickup" role="tab">Pickup</button>
+                            </div>
+                            <div class="Kin_Flow_World_List Kin_Flow_World_Topic_List"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="Kin_Flow_Tab Kin_Flow_Tab_Message" aria-label="Message">
+                    <div class="Kin_Flow_Message_Columns" aria-label="Kin_Flow_Message_Columns">
+                        <div class="Kin_Flow_Profile_Card Kin_Flow_Message_Side" aria-label="Kin_Flow_Message_Friends">
+                            <div class="Kin_Flow_Profile_Card_Header">
+                                <p class="Kin_Flow_Profile_Card_Title">Friends</p>
+                                <p class="Kin_Flow_World_Count Kin_Flow_Message_Friends_Count"></p>
+                            </div>
+                            <div class="Kin_Flow_World_List Kin_Flow_World_Friends_List Kin_Flow_Message_Friends_List"></div>
+                        </div>
+                        <div class="Kin_Flow_Profile_Card Kin_Flow_Message_Chat Kin_Flow_Message_Chat_Empty" aria-label="Kin_Flow_Message_Chat">
+                            <div class="Kin_Flow_Message_Chat_Header">
+                                <div class="Kin_Flow_Profile_Post_Avatar Kin_Flow_Message_Chat_Avatar"></div>
+                                <div class="Kin_Flow_Profile_Post_Who">
+                                    <p class="Kin_Flow_Message_Chat_Name">Messages</p>
+                                    <p class="Kin_Flow_Profile_Post_Time Kin_Flow_Message_Chat_Sub"></p>
+                                </div>
+                            </div>
+                            <div class="Kin_Flow_Message_List"></div>
+                            <div class="Kin_Flow_Message_Composer">
+                                <input class="Kin_Flow_Message_Input" type="text" maxlength="1000" placeholder="Aa" aria-label="Write a message">
+                                <button class="Kin_Flow_Icon_Button Kin_Flow_Message_Like_Button" aria-label="Send a like" title="Send a like">
+                                    <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.3a2 2 0 0 0 2-1.7l1.4-9a2 2 0 0 0-2-2.3z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+                                </button>
+                                <button class="Kin_Flow_Icon_Button Kin_Flow_Message_Send_Button" aria-label="Send message" title="Send">
+                                    <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="Kin_Flow_Profile_Card Kin_Flow_Message_Side" aria-label="Kin_Flow_Message_Groups">
+                            <div class="Kin_Flow_Profile_Card_Header">
+                                <p class="Kin_Flow_Profile_Card_Title">Groups</p>
+                                <button class="Kin_Flow_Icon_Button Kin_Flow_Message_New_Group_Button" aria-label="Create group" title="Create group">
+                                    <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg>
+                                </button>
+                            </div>
+                            <div class="Kin_Flow_World_List Kin_Flow_World_Friends_List Kin_Flow_Message_Groups_List"></div>
+                        </div>
+                    </div>
+                </div>
                 <div class="Kin_Flow_Tab Kin_Flow_Tab_Feed" aria-label="Feed"></div>
                 <div class="Kin_Flow_Tab Kin_Flow_Tab_News" aria-label="News"></div>
                 <div class="Kin_Flow_Tab Kin_Flow_Tab_Market" aria-label="Market"></div>
+            </div>
+            <div class="Kin_Flow_World_Window Kin_Flow_Friend_Window" aria-label="Kin_Flow_Friend_Window">
+                <div class="Kin_Flow_Friend_Header">
+                    <div class="Kin_Flow_Profile_Post_Avatar Kin_Flow_Friend_Avatar"></div>
+                    <div class="Kin_Flow_Profile_Post_Who">
+                        <p class="Kin_Flow_Friend_Name"></p>
+                        <p class="Kin_Flow_Profile_Post_Time Kin_Flow_Friend_Since"></p>
+                    </div>
+                    <button class="Kin_Flow_Icon_Button Kin_Flow_World_Window_Close_Button" aria-label="Close friend" title="Close">
+                        <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+                    </button>
+                </div>
+                <div class="Kin_Flow_Friend_Actions">
+                    <button class="Kin_Flow_Icon_Button Kin_Flow_Friend_Action_Button" data-action="Message" aria-label="Message" title="Message">
+                        <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    </button>
+                    <button class="Kin_Flow_Icon_Button Kin_Flow_Friend_Action_Button" data-action="Pay" aria-label="Pay" title="Pay">
+                        <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </button>
+                    <button class="Kin_Flow_Icon_Button Kin_Flow_Friend_Action_Button" data-action="Invite" aria-label="Invite" title="Invite">
+                        <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                    </button>
+                    <button class="Kin_Flow_Icon_Button Kin_Flow_Friend_Action_Button" data-action="Send" aria-label="Send" title="Send">
+                        <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    </button>
+                </div>
+                <p class="Kin_Flow_World_Note Kin_Flow_Friend_Note"></p>
+                <div class="Kin_Flow_World_List Kin_Flow_Friend_Posts_List"></div>
+            </div>
+            <div class="Kin_Flow_World_Window Kin_Flow_Create_Window" aria-label="Kin_Flow_Create_Window">
+                <div class="Kin_Flow_Profile_Card_Header">
+                    <p class="Kin_Flow_Profile_Card_Title Kin_Flow_Create_Title">Create post</p>
+                    <button class="Kin_Flow_Icon_Button Kin_Flow_World_Window_Close_Button" aria-label="Close create post" title="Close">
+                        <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+                    </button>
+                </div>
+                <textarea class="Kin_Flow_Create_Input" maxlength="2000" aria-label="Write a post"></textarea>
+                <input class="Kin_Flow_Create_Detail" type="text" maxlength="120" aria-label="Details">
+                <div class="Kin_Flow_Profile_Composer_Preview Kin_Flow_Create_Preview" hidden>
+                    <p class="Kin_Flow_Profile_Composer_Preview_Name Kin_Flow_Create_Preview_Name"></p>
+                    <button class="Kin_Flow_Profile_Text_Button Kin_Flow_Create_Remove_Button">Remove</button>
+                </div>
+                <div class="Kin_Flow_Profile_Composer_Actions">
+                    <button class="Kin_Flow_Profile_Text_Button Kin_Flow_Create_Attach_Button">Photo / Video</button>
+                    <button class="Kin_Flow_Profile_Text_Button Kin_Flow_Create_Post_Button">Post</button>
+                    <input class="Kin_Flow_Create_File" type="file" accept="image/*,video/*" hidden>
+                </div>
+            </div>
+            <div class="Kin_Flow_World_Window Kin_Flow_Distance_Window" aria-label="Kin_Flow_Distance_Window">
+                <div class="Kin_Flow_Profile_Card_Header">
+                    <p class="Kin_Flow_Profile_Card_Title Kin_Flow_Distance_Title">Post distance</p>
+                    <button class="Kin_Flow_Icon_Button Kin_Flow_World_Window_Close_Button" aria-label="Close post distance" title="Close">
+                        <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+                    </button>
+                </div>
+                <p class="Kin_Flow_Distance_Heading">Your location</p>
+                <div class="Kin_Flow_Distance_Row">
+                    <input class="Kin_Flow_Distance_Place" type="text" maxlength="120" placeholder="City, State, Country" aria-label="Your city, state and country">
+                    <button class="Kin_Flow_Icon_Button Kin_Flow_Distance_Find_Button" aria-label="Find location" title="Find location">
+                        <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.6" y2="16.6"/></svg>
+                    </button>
+                    <button class="Kin_Flow_Icon_Button Kin_Flow_Distance_Locate_Button" aria-label="Use my current location" title="Use my current location">
+                        <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><line x1="12" y1="1" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="1" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="23" y2="12"/></svg>
+                    </button>
+                </div>
+                <p class="Kin_Flow_World_Note Kin_Flow_Distance_Where"></p>
+                <div class="Kin_Flow_Profile_Card_Header">
+                    <p class="Kin_Flow_Distance_Heading">Show posts within</p>
+                    <p class="Kin_Flow_Distance_Value"></p>
+                </div>
+                <input class="Kin_Flow_Distance_Range" type="range" min="0" max="8" step="1" value="8" aria-label="Distance">
+                <div class="Kin_Flow_Distance_Ticks"><span>10 mi</span><span>Anywhere</span></div>
+                <p class="Kin_Flow_World_Note Kin_Flow_Distance_Count"></p>
+            </div>
+            <div class="Kin_Flow_World_Window Kin_Flow_Group_Window" aria-label="Kin_Flow_Group_Window">
+                <div class="Kin_Flow_Profile_Card_Header">
+                    <p class="Kin_Flow_Profile_Card_Title">Create group</p>
+                    <button class="Kin_Flow_Icon_Button Kin_Flow_Group_Close_Button" aria-label="Close create group" title="Close">
+                        <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+                    </button>
+                </div>
+                <input class="Kin_Flow_Group_Name" type="text" maxlength="60" placeholder="Group name" aria-label="Group name">
+                <p class="Kin_Flow_Profile_Empty">Add friends</p>
+                <div class="Kin_Flow_World_List Kin_Flow_World_Friends_List Kin_Flow_Group_Picks"></div>
+                <p class="Kin_Flow_World_Note Kin_Flow_Group_Note"></p>
+                <div class="Kin_Flow_Profile_Composer_Actions">
+                    <button class="Kin_Flow_Profile_Text_Button Kin_Flow_Group_Create_Button">Create</button>
+                </div>
             </div>
         </div>
         <style aria-label="Kin_Flow_Style">
@@ -3444,6 +3636,631 @@ round everything to the nearst 10th px.
                     position: fixed;
                 }
             }
+            /* ---- World tab ---- */
+            .Kin_Flow_Tab.Kin_Flow_Tab_World {
+                gap: 10px;
+                padding: 10px;
+                overflow: hidden;
+            }
+            .Kin_Flow_Tab_World p,
+            .Kin_Flow_World_Window p {
+                cursor: default;
+            }
+            .Kin_Flow_Icon_Button {
+                flex: none;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 20px;
+                height: 20px;
+                padding: 0;
+                border: var(--Main_Button);
+                border-radius: 50%;
+                background: var(--Main_UI_Background);
+                backdrop-filter: var(--Glass_Backdrop_Filter);
+                color: var(--Main_Text_Color);
+                cursor: var(--Main_Cursor);
+            }
+            .Kin_Flow_Icon_Button:active,
+            .Kin_Flow_Icon_Button.Kin_Flow_Icon_Button_Active {
+                background: #ffffff66;
+            }
+            .Kin_Flow_World_Toolbar {
+                flex: none;
+                display: flex;
+                gap: 10px;
+            }
+            .Kin_Flow_World_Columns {
+                flex: 1;
+                display: flex;
+                gap: 10px;
+                min-height: 0;
+            }
+            .Kin_Flow_World_Friends {
+                flex: none;
+                width: 240px;
+            }
+            .Kin_Flow_World_Column {
+                flex: 1;
+            }
+            .Kin_Flow_World_Count {
+                font-size: 10px;
+                opacity: 0.6;
+            }
+            .Kin_Flow_World_List {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                min-height: 0;
+                overflow-y: auto;
+                scrollbar-width: none;
+            }
+            .Kin_Flow_World_Friend {
+                flex: none;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                width: 100%;
+                min-height: 40px;
+                padding: 5px 10px;
+                border: none;
+                border-radius: var(--Div_Border-radius);
+                background: none;
+                text-align: left;
+                font-size: 10px;
+            }
+            .Kin_Flow_World_Friend:hover {
+                background: #ffffff1a;
+            }
+            .Kin_Flow_World_Friend:active {
+                background: #ffffff33;
+            }
+            .Kin_Flow_World_Friends_List {
+                gap: 0;
+            }
+            .Kin_Flow_World_Friend span {
+                flex: 1;
+                min-width: 0;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            .Kin_Flow_World_Initials {
+                width: 100%;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 10px;
+                color: #ffffff;
+            }
+            .Kin_Flow_World_Tag {
+                align-self: flex-start;
+                padding: 0 10px;
+                height: 20px;
+                line-height: 20px;
+                border-radius: 20px;
+                background: var(--Main_UI_Background);
+                font-size: 10px;
+                max-width: 100%;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            .Kin_Flow_World_Sample {
+                margin-left: 5px;
+                padding: 0 5px;
+                border: var(--Main_Div);
+                border-radius: 10px;
+                font-size: 8px;
+                opacity: 0.6;
+            }
+            .Kin_Flow_World_Name_Button {
+                padding: 0;
+                border: none;
+                background: none;
+                font-size: 10px;
+                text-align: left;
+            }
+            .Kin_Flow_World_Name_Button:hover {
+                text-decoration: underline;
+            }
+            .Kin_Flow_World_Topic_Tabs {
+                flex-wrap: wrap;
+            }
+            .Kin_Flow_World_Note {
+                font-size: 10px;
+                opacity: 0.6;
+            }
+            .Kin_Flow_World_Note:empty {
+                display: none;
+            }
+            /* popups: friend window and create-post window */
+            .Kin_Flow_World_Window {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                display: none;
+                flex-direction: column;
+                gap: 10px;
+                width: 340px;
+                max-width: calc(100% - 20px);
+                padding: 10px;
+                border: var(--Main_Div);
+                border-radius: var(--Div_Border-radius);
+                background: #3c3c3ccc;
+                backdrop-filter: var(--Glass_Backdrop_Filter);
+                -webkit-backdrop-filter: var(--Glass_Backdrop_Filter);
+                box-shadow: var(--Box_Shadow);
+                opacity: 0;
+                transition: opacity 1s cubic-bezier(0, 1, 0, 1);
+                z-index: 3;
+            }
+            .Kin_Flow_World_Window.Kin_Flow_World_Window_Open {
+                display: flex;
+                opacity: 1;
+            }
+            @starting-style {
+                .Kin_Flow_World_Window.Kin_Flow_World_Window_Open {
+                    opacity: 0;
+                }
+            }
+            .Kin_Flow_Friend_Window {
+                height: 450px;
+                max-height: calc(100% - 60px);
+            }
+            .Kin_Flow_Friend_Header {
+                flex: none;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            .Kin_Flow_Friend_Avatar {
+                width: 50px;
+                height: 50px;
+            }
+            .Kin_Flow_Friend_Name {
+                font-size: 12px;
+            }
+            .Kin_Flow_Friend_Actions {
+                flex: none;
+                display: flex;
+                gap: 10px;
+            }
+            .Kin_Flow_World_Window textarea,
+            .Kin_Flow_World_Window input[type="text"] {
+                width: 100%;
+                padding: 10px;
+                border: var(--Main_Input);
+                border-radius: var(--Div_Border-radius);
+                background: #00000033;
+                color: var(--Main_Text_Color);
+                font-size: 10px;
+                line-height: 1.5;
+                outline: none;
+                resize: none;
+                scrollbar-width: none;
+                cursor: text;
+            }
+            .Kin_Flow_World_Window textarea {
+                height: 100px;
+            }
+            .Kin_Flow_World_Window input[type="text"] {
+                height: 30px;
+                padding: 0 10px;
+            }
+            .Kin_Flow_World_Window textarea::placeholder,
+            .Kin_Flow_World_Window input::placeholder,
+            .Kin_Flow_Tab_World input::placeholder {
+                color: var(--Main_Text_Color);
+                opacity: 0.6;
+            }
+            .Kin_Flow_World_Window [hidden] {
+                display: none;
+            }
+            /* post distance: pin buttons and the distance window */
+            .Kin_Flow_World_Title_Row {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                min-width: 0;
+            }
+            .Kin_Flow_World_Topic_Tabs .Kin_Flow_World_Distance_Button {
+                align-self: center;
+            }
+            .Kin_Flow_Distance_Heading {
+                font-size: 10px;
+            }
+            .Kin_Flow_Distance_Value {
+                font-size: 10px;
+                opacity: 0.8;
+            }
+            .Kin_Flow_Distance_Row {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            .Kin_Flow_World_Window .Kin_Flow_Distance_Row input[type="text"] {
+                flex: 1;
+                min-width: 0;
+            }
+            .Kin_Flow_Distance_Range {
+                -webkit-appearance: none;
+                appearance: none;
+                width: 100%;
+                height: 20px;
+                margin: 0;
+                padding: 0;
+                border: none;
+                border-radius: 0;
+                background: none;
+                box-shadow: none;
+                outline: none;
+                cursor: var(--Main_Cursor);
+            }
+            .Kin_Flow_Distance_Range::-webkit-slider-runnable-track {
+                height: 4px;
+                border-radius: 4px;
+                background: #ffffff4d;
+            }
+            .Kin_Flow_Distance_Range::-moz-range-track {
+                height: 4px;
+                border-radius: 4px;
+                background: #ffffff4d;
+            }
+            .Kin_Flow_Distance_Range::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                width: 20px;
+                height: 20px;
+                margin-top: -8px;
+                border: var(--Main_Button);
+                border-radius: 50%;
+                background: #d0d0d0;
+                box-shadow: var(--Box_Shadow);
+            }
+            .Kin_Flow_Distance_Range::-moz-range-thumb {
+                width: 20px;
+                height: 20px;
+                border: var(--Main_Button);
+                border-radius: 50%;
+                background: #d0d0d0;
+                box-shadow: var(--Box_Shadow);
+            }
+            .Kin_Flow_Distance_Ticks {
+                display: flex;
+                justify-content: space-between;
+                margin-top: -10px;
+                font-size: 10px;
+                opacity: 0.6;
+                cursor: default;
+            }
+            @media (max-width: 768px) {
+                /* phone: the columns stack and the whole tab scrolls (no scroll bar shown) */
+                .Kin_Flow_Tab.Kin_Flow_Tab_World {
+                    overflow-y: auto;
+                    scrollbar-width: none;
+                }
+                .Kin_Flow_World_Columns {
+                    flex: none;
+                    flex-direction: column;
+                }
+                .Kin_Flow_World_Friends,
+                .Kin_Flow_World_Column {
+                    flex: none;
+                    width: 100%;
+                }
+                .Kin_Flow_Tab_World .Kin_Flow_World_List {
+                    flex: none;
+                    max-height: 500px;
+                }
+            }
+            /* ---- Message tab ---- */
+            .Kin_Flow_Tab.Kin_Flow_Tab_Message {
+                padding: 10px;
+                overflow: hidden;
+            }
+            .Kin_Flow_Message_Columns {
+                flex: 1;
+                display: flex;
+                gap: 10px;
+                min-height: 0;
+            }
+            .Kin_Flow_Message_Side {
+                flex: none;
+                width: 240px;
+            }
+            .Kin_Flow_Message_Chat {
+                flex: 1;
+            }
+            .Kin_Flow_Message_Row_Text {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                min-width: 0;
+            }
+            .Kin_Flow_World_Friend .Kin_Flow_Message_Row_Name,
+            .Kin_Flow_World_Friend .Kin_Flow_Message_Row_Preview {
+                flex: none;
+            }
+            .Kin_Flow_Message_Row_Preview {
+                font-size: 8px;
+                opacity: 0.6;
+            }
+            .Kin_Flow_Message_Row_Unread .Kin_Flow_Message_Row_Name,
+            .Kin_Flow_Message_Row_Unread .Kin_Flow_Message_Row_Preview {
+                font-weight: bold;
+                opacity: 1;
+            }
+            .Kin_Flow_World_Friend .Kin_Flow_Message_Badge {
+                flex: none;
+                min-width: 20px;
+                height: 20px;
+                padding: 0 5px;
+                border-radius: 10px;
+                background: #ffffff4d;
+                font-size: 8px;
+                line-height: 20px;
+                text-align: center;
+            }
+            .Kin_Flow_World_Friend.Kin_Flow_Message_Row_Active {
+                background: #ffffff26;
+            }
+            .Kin_Flow_Message_Chat_Header {
+                flex: none;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                min-height: 40px;
+                padding-bottom: 10px;
+                border-bottom: var(--Main_Div);
+            }
+            .Kin_Flow_Message_Chat_Name {
+                font-size: 12px;
+            }
+            .Kin_Flow_Message_Chat_Empty .Kin_Flow_Message_Chat_Avatar {
+                display: none;
+            }
+            .Kin_Flow_Message_List {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+                min-height: 0;
+                overflow-y: auto;
+                scrollbar-width: none;
+            }
+            .Kin_Flow_Message_List::-webkit-scrollbar {
+                display: none;
+            }
+            .Kin_Flow_Message_List > :first-child {
+                margin-top: auto;
+            }
+            .Kin_Flow_Message_Hint {
+                align-self: center;
+                margin: auto 0;
+                font-size: 10px;
+                opacity: 0.6;
+            }
+            .Kin_Flow_Message_Time {
+                flex: none;
+                align-self: center;
+                padding: 5px 0;
+                font-size: 8px;
+                opacity: 0.6;
+            }
+            .Kin_Flow_Message_Sender {
+                flex: none;
+                margin-left: 30px;
+                font-size: 8px;
+                opacity: 0.6;
+            }
+            .Kin_Flow_Message_Line {
+                flex: none;
+                display: flex;
+                align-items: flex-end;
+                gap: 10px;
+            }
+            .Kin_Flow_Message_Line_Mine {
+                justify-content: flex-end;
+            }
+            .Kin_Flow_Profile_Post_Avatar.Kin_Flow_Message_Avatar {
+                width: 20px;
+                height: 20px;
+            }
+            .Kin_Flow_Message_Avatar .Kin_Flow_World_Initials {
+                font-size: 8px;
+            }
+            .Kin_Flow_Message_Avatar_Hidden {
+                visibility: hidden;
+            }
+            .Kin_Flow_Message_Bubble {
+                max-width: 70%;
+                padding: 5px 10px;
+                border: var(--Main_Div);
+                border-radius: 20px;
+                background: #00000033;
+                font-size: 10px;
+                line-height: 1.5;
+                white-space: pre-wrap;
+                overflow-wrap: anywhere;
+                cursor: default;
+            }
+            .Kin_Flow_Message_Line_Mine .Kin_Flow_Message_Bubble {
+                background: #ffffff40;
+            }
+            .Kin_Flow_Message_Composer {
+                flex: none;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            .Kin_Flow_Message_Input {
+                flex: 1;
+                min-width: 0;
+                height: 30px;
+                padding: 0 10px;
+                border: var(--Main_Input);
+                border-radius: 20px;
+                background: #00000033;
+                color: var(--Main_Text_Color);
+                font-size: 10px;
+                outline: none;
+                cursor: text;
+            }
+            .Kin_Flow_Message_Input::placeholder {
+                color: var(--Main_Text_Color);
+                opacity: 0.6;
+            }
+            .Kin_Flow_Message_Chat_Empty .Kin_Flow_Message_Composer {
+                opacity: 0.4;
+                pointer-events: none;
+            }
+            .Kin_Flow_Group_Picks.Kin_Flow_World_List {
+                flex: none;
+                max-height: 200px;
+            }
+            .Kin_Flow_Group_Pick {
+                color: var(--Main_Text_Color);
+                cursor: var(--Main_Cursor);
+            }
+            .Kin_Flow_Group_Pick input {
+                flex: none;
+                accent-color: #ffffff;
+                cursor: var(--Main_Cursor);
+            }
+            /* chat boxes docked at the bottom right of the World tab */
+            .Kin_Flow_Tab.Kin_Flow_Tab_World {
+                position: relative;
+            }
+            .Kin_Flow_Chat_Dock {
+                position: absolute;
+                right: 10px;
+                bottom: 10px;
+                display: flex;
+                flex-direction: row-reverse;
+                align-items: flex-end;
+                gap: 10px;
+                max-width: calc(100% - 20px);
+                pointer-events: none;
+                z-index: 2;
+            }
+            .Kin_Flow_Chat_Box {
+                flex: none;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                width: 280px;
+                height: 400px;
+                max-height: calc(100vh - 120px);
+                padding: 10px;
+                border: var(--Main_Div);
+                border-radius: var(--Div_Border-radius);
+                background: #333333f2;
+                backdrop-filter: var(--Glass_Backdrop_Filter);
+                -webkit-backdrop-filter: var(--Glass_Backdrop_Filter);
+                box-shadow: var(--Box_Shadow);
+                opacity: 1;
+                transition: opacity 1s cubic-bezier(0, 1, 0, 1);
+                pointer-events: auto;
+            }
+            @starting-style {
+                .Kin_Flow_Chat_Box {
+                    opacity: 0;
+                }
+            }
+            .Kin_Flow_Chat_Box.Kin_Flow_Chat_Box_Minimized {
+                height: auto;
+            }
+            .Kin_Flow_Chat_Box_Minimized .Kin_Flow_Chat_Box_List,
+            .Kin_Flow_Chat_Box_Minimized .Kin_Flow_Message_Composer {
+                display: none;
+            }
+            .Kin_Flow_Chat_Box_Header {
+                flex: none;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding-bottom: 10px;
+                border-bottom: var(--Main_Div);
+            }
+            .Kin_Flow_Chat_Box_Minimized .Kin_Flow_Chat_Box_Header {
+                padding-bottom: 0;
+                border-bottom: none;
+            }
+            .Kin_Flow_Chat_Box_Who {
+                flex: 1;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                min-width: 0;
+                padding: 0;
+                border: none;
+                background: none;
+                color: var(--Main_Text_Color);
+                font-size: 12px;
+                text-align: left;
+                cursor: var(--Main_Cursor);
+            }
+            .Kin_Flow_Chat_Box_Name {
+                overflow: hidden;
+                white-space: nowrap;
+                text-overflow: ellipsis;
+            }
+            .Kin_Flow_Chat_Box_Who:hover .Kin_Flow_Chat_Box_Name {
+                text-decoration: underline;
+            }
+            .Kin_Flow_Chat_Box_Badge {
+                flex: none;
+                min-width: 20px;
+                height: 20px;
+                padding: 0 5px;
+                border-radius: 10px;
+                background: #ffffff4d;
+                font-size: 8px;
+                line-height: 20px;
+                text-align: center;
+            }
+            .Kin_Flow_Chat_Box_Badge:empty {
+                display: none;
+            }
+            @media (max-width: 768px) {
+                /* phone: friends, chat and groups stack and the whole tab scrolls (no scroll bar shown) */
+                .Kin_Flow_Tab.Kin_Flow_Tab_Message {
+                    overflow-y: auto;
+                    scrollbar-width: none;
+                }
+                .Kin_Flow_Message_Columns {
+                    flex: none;
+                    flex-direction: column;
+                }
+                .Kin_Flow_Message_Side,
+                .Kin_Flow_Message_Chat {
+                    flex: none;
+                    width: 100%;
+                }
+                .Kin_Flow_Message_Side .Kin_Flow_World_List {
+                    flex: none;
+                    max-height: 300px;
+                }
+                .Kin_Flow_Message_Chat {
+                    height: 500px;
+                }
+                /* phone: one box, kept in view at the bottom while the tab scrolls */
+                .Kin_Flow_Chat_Dock {
+                    position: sticky;
+                    right: auto;
+                    bottom: 0;
+                    flex: none;
+                    max-width: none;
+                }
+                .Kin_Flow_Chat_Box {
+                    width: 100%;
+                    height: 400px;
+                    max-height: calc(100vh - 140px);
+                }
+            }
         </style>
         <script aria-label="Kin_Flow_Script">
             (function () {
@@ -3495,8 +4312,16 @@ round everything to the nearst 10th px.
                     if (saved && typeof saved === 'object') { Object.keys(state).forEach(function (k) { if (k in saved) { state[k] = saved[k]; } }); }
                 } catch (e) {}
                 if (!Array.isArray(state.posts)) { state.posts = []; }
-                var save = function () {
+                // tells the World tab (and back) that posts changed; detail says which tab made the change
+                var changed = function (source) {
+                    document.dispatchEvent(new CustomEvent('Kin_Flow_Posts_Changed', { detail: source }));
+                };
+                var store = function () {
                     try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+                };
+                var save = function () {
+                    store();
+                    changed('profile');
                 };
                 save();
                 var newId = function () { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); };
@@ -3585,6 +4410,7 @@ round everything to the nearst 10th px.
                         avatarDefault.style.display = url ? 'none' : '';
                         if (url) { avatarImage.src = url; }
                         root.querySelectorAll('.Kin_Flow_Profile_Post_Avatar').forEach(fillAvatar);
+                        changed('profile');
                     };
                     if (!state.avatar) { apply(null); return Promise.resolve(); }
                     return mediaUrl(state.avatar).then(apply);
@@ -3781,30 +4607,37 @@ round everything to the nearst 10th px.
                     composerPreview.hidden = false;
                 });
                 $('.Kin_Flow_Profile_Composer_Remove_Button').addEventListener('click', clearAttachment);
-                postButton.addEventListener('click', function () {
-                    var text = composerInput.value.trim();
-                    if (!text && !attachment) { composerInput.focus(); return; }
-                    var tab = currentTab;
-                    var attached = attachment;
-                    postButton.disabled = true;
+                // saves a new post (and its photo or video); resolves to the post, or null if the file could not be saved
+                var addPost = function (tab, text, attached, extra) {
                     var stored = !attached ? Promise.resolve(null)
                         : attached.kind === 'image' ? storePicture(attached.file)
                         : (function () {
                             var item = { id: newId(), blob: attached.file, kind: 'video', time: Date.now(), gallery: false };
                             return mediaPut(item).then(function () { return item.id; });
                         })();
-                    stored.catch(function () { return null; }).then(function (mediaId) {
+                    return stored.catch(function () { return null; }).then(function (mediaId) {
+                        if (attached && !mediaId) { return null; }
+                        var post = { id: newId(), tab: tab, text: text, time: Date.now(), media: mediaId, mediaKind: attached ? attached.kind : null, liked: false, comments: [] };
+                        if (extra) { Object.keys(extra).forEach(function (k) { post[k] = extra[k]; }); }
+                        state.posts.unshift(post);
+                        save();
+                        if (tab === currentTab) { showPosts(); list.scrollTop = 0; }
+                        if (attached && attached.kind === 'image') { showPictures(); }
+                        return post;
+                    });
+                };
+                postButton.addEventListener('click', function () {
+                    var text = composerInput.value.trim();
+                    if (!text && !attachment) { composerInput.focus(); return; }
+                    postButton.disabled = true;
+                    addPost(currentTab, text, attachment, null).then(function (post) {
                         postButton.disabled = false;
-                        if (attached && !mediaId) {
+                        if (!post) {
                             $('.Kin_Flow_Profile_Composer_Preview_Name').textContent = 'That file could not be saved (it may be too large for this browser)';
                             return;
                         }
-                        state.posts.unshift({ id: newId(), tab: tab, text: text, time: Date.now(), media: mediaId, mediaKind: attached ? attached.kind : null, liked: false, comments: [] });
-                        save();
                         composerInput.value = '';
                         clearAttachment();
-                        if (tab === currentTab) { showPosts(); list.scrollTop = 0; }
-                        if (attached && attached.kind === 'image') { showPictures(); }
                     });
                 });
 
@@ -3877,11 +4710,885 @@ round everything to the nearst 10th px.
                     });
                 });
 
+                // used by the World tab
+                window.Kin_Flow_Profile = {
+                    posts: function () { return state.posts; },
+                    save: function () { store(); changed('world'); },
+                    addPost: addPost,
+                    mediaUrl: mediaUrl,
+                    avatarUrl: function () { return avatarUrl; },
+                    setFriendCount: function (count) { state.friends = count; store(); showInfo(); }
+                };
+                document.addEventListener('Kin_Flow_Posts_Changed', function (e) {
+                    if (e.detail === 'world') { showPosts(); }
+                });
+
                 showBio();
                 showInfo();
                 showPosts();
                 showAvatar();
                 showPictures();
+            })();
+
+            // ---- World tab ----
+            // There is no shared server yet, so "everyone on the site" is: your own posts (saved by the Profile tab in this browser)
+            // plus the sample people below. Set SAMPLE_DATA to false to hide the samples once real accounts exist.
+            (function () {
+                var SAMPLE_DATA = true;
+                var api = window.Kin_Flow_Profile;
+                var tab = document.querySelector('.Kin_Flow_Tab_World');
+                var kinFlow = document.querySelector('.Kin_Flow');
+                var friendWindow = kinFlow.querySelector('.Kin_Flow_Friend_Window');
+                var createWindow = kinFlow.querySelector('.Kin_Flow_Create_Window');
+                var DAY = 86400000;
+                var distWindow = kinFlow.querySelector('.Kin_Flow_Distance_Window');
+                var now = Date.now();
+                var PERSON_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+                var TOPIC_OF_TAB = { 'Travel': 'Traveling', 'Job Posts': 'Job', 'Invites': 'Event' };
+                // where a post made here shows up in your Profile tab
+                var PROFILE_TAB = { 'Post': 'Posts', 'Traveling': 'Travel', 'Event': 'Invites', 'Job': 'Job Posts', 'Shipping': 'Posts', 'Pickup': 'Posts' };
+                var CREATE = {
+                    'Post': { title: 'Create post', hint: "What's on your mind?", detail: null },
+                    'Traveling': { title: 'Create travel post', hint: 'Tell people about your trip', detail: 'Where are you going?' },
+                    'Event': { title: 'Create event post', hint: 'What is the event?', detail: 'When and where?' },
+                    'Job': { title: 'Create job post', hint: 'Describe the job', detail: 'Pay and location' },
+                    'Shipping': { title: 'Create shipping post', hint: 'What needs to be shipped?', detail: 'From \u2192 To' },
+                    'Pickup': { title: 'Create pickup post', hint: 'What needs to be picked up?', detail: 'Pickup location' }
+                };
+
+                // ---- sample people and posts (only used while SAMPLE_DATA is true) ----
+                var SAMPLE_PEOPLE = [
+                    { id: 's1', name: 'Maya Johnson', color: '#c0563b', friend: true, since: now - 400 * DAY, place: 'Chicago, Illinois, United States', lat: 41.88, lon: -87.63 },
+                    { id: 's2', name: 'Carlos Rivera', color: '#3b7bc0', friend: true, since: now - 300 * DAY, place: 'Austin, Texas, United States', lat: 30.27, lon: -97.74 },
+                    { id: 's3', name: 'Aisha Bello', color: '#3ba06b', friend: true, since: now - 210 * DAY, place: 'Atlanta, Georgia, United States', lat: 33.75, lon: -84.39 },
+                    { id: 's4', name: 'Kenji Tanaka', color: '#8a5bc0', friend: true, since: now - 120 * DAY, place: 'Tokyo, Japan', lat: 35.68, lon: 139.69 },
+                    { id: 's5', name: 'Sofia Rossi', color: '#c09a3b', friend: true, since: now - 60 * DAY, place: 'Rome, Italy', lat: 41.9, lon: 12.5 },
+                    { id: 's6', name: 'Liam O\'Brien', color: '#3ba0a0', friend: false, place: 'Dublin, Ireland', lat: 53.35, lon: -6.26 },
+                    { id: 's7', name: 'Priya Patel', color: '#c03b7b', friend: false, place: 'Houston, Texas, United States', lat: 29.76, lon: -95.37 },
+                    { id: 's8', name: 'Lucas Martin', color: '#6b8a3b', friend: false, place: 'Lyon, France', lat: 45.76, lon: 4.84 }
+                ];
+                var SAMPLE_POSTS = [
+                    ['s1', 380, null, null, 'Just joined Kin Flow. Hello world!'],
+                    ['s1', 200, 'Traveling', 'Lisbon, Portugal', 'Two weeks in Lisbon. The food is unreal.'],
+                    ['s1', 30, 'Event', 'Saturday 7 PM, Riverside Park', 'Picnic and live music this weekend. Everyone is welcome.'],
+                    ['s1', 0.1, null, null, 'Finished my first marathon today!'],
+                    ['s2', 290, null, null, 'New job, new city. Wish me luck.'],
+                    ['s2', 90, 'Job', '$28/hr \u00b7 Austin, TX', 'Hiring a part-time electrician for a small shop.'],
+                    ['s2', 2, 'Shipping', 'Austin \u2192 Denver', 'Need a desk shipped to Denver this month. Will pay well.'],
+                    ['s3', 200, null, null, 'Sunsets here never get old.'],
+                    ['s3', 14, 'Pickup', 'Downtown library', 'Can someone pick up 3 boxes of books for the school drive?'],
+                    ['s3', 0.4, 'Traveling', 'Nairobi, Kenya', 'Heading home for the holidays.'],
+                    ['s4', 110, null, null, 'Built my first robot arm this week.'],
+                    ['s4', 5, 'Event', 'Dec 30 \u00b7 Tokyo Big Sight', 'Maker meetup at the end of the month. Bring your projects.'],
+                    ['s5', 50, null, null, 'Hello everyone, happy to be here.'],
+                    ['s5', 1, 'Job', 'Remote \u00b7 Contract', 'Looking for a designer for a small coffee brand.'],
+                    ['s6', 3, null, null, 'Morning hike before work. Best decision all week.'],
+                    ['s6', 0.2, 'Shipping', 'Dublin \u2192 London', 'Sending a bike to London. Anyone driving over?'],
+                    ['s7', 7, 'Traveling', 'Kyoto, Japan', 'Cherry blossom season plans are set.'],
+                    ['s7', 0.05, null, null, 'Started learning the piano at 30. Never too late.'],
+                    ['s8', 4, 'Pickup', 'Lyon train station', 'Need a package picked up tomorrow morning.'],
+                    ['s8', 0.6, 'Event', 'Friday \u00b7 Lyon', 'Board game night at my place.']
+                ];
+                var people = {};
+                var samplePosts = [];
+                if (SAMPLE_DATA) {
+                    SAMPLE_PEOPLE.forEach(function (person) { person.sample = true; people[person.id] = person; });
+                    samplePosts = SAMPLE_POSTS.map(function (row, i) {
+                        return { id: 'sample' + i, author: row[0], time: now - row[1] * DAY, topic: row[2], detail: row[3], text: row[4], liked: false, comments: [], sample: true };
+                    });
+                }
+                var friends = Object.keys(people).map(function (id) { return people[id]; }).filter(function (p) { return p.friend; });
+                if (api) { api.setFriendCount(friends.length); }
+
+                // ---- helpers ----
+                var make = function (tag, className, text) {
+                    var node = document.createElement(tag);
+                    if (className) { node.className = className; }
+                    if (text !== undefined) { node.textContent = text; }
+                    return node;
+                };
+                var timeAgo = function (time) {
+                    var minutes = Math.floor((Date.now() - time) / 60000);
+                    if (minutes < 1) { return 'Just now'; }
+                    if (minutes < 60) { return minutes + ' min ago'; }
+                    if (minutes < 1440) { var hours = Math.floor(minutes / 60); return hours + (hours === 1 ? ' hour ago' : ' hours ago'); }
+                    return new Date(time).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+                };
+                var fillAvatar = function (box, person) {
+                    box.replaceChildren();
+                    if (!person) {
+                        var url = api && api.avatarUrl();
+                        if (url) {
+                            var image = make('img');
+                            image.src = url;
+                            image.alt = '';
+                            image.draggable = false;
+                            box.appendChild(image);
+                        } else {
+                            box.innerHTML = PERSON_ICON;
+                        }
+                        return;
+                    }
+                    var initials = make('div', 'Kin_Flow_World_Initials', person.name.split(' ').map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase());
+                    initials.style.background = person.color;
+                    box.appendChild(initials);
+                };
+                var DIST_KEY = 'Kin_Flow_Distance';
+                var STEPS = [10, 25, 50, 100, 250, 500, 1000, 2500, null];
+                var dist = { location: null, radius: { world: null, friends: null, topics: null } };
+                try {
+                    var savedDist = JSON.parse(localStorage.getItem(DIST_KEY));
+                    if (savedDist && savedDist.location && isFinite(savedDist.location.lat) && isFinite(savedDist.location.lon)) { dist.location = savedDist.location; }
+                    if (savedDist && savedDist.radius) {
+                        Object.keys(dist.radius).forEach(function (feed) {
+                            if (STEPS.indexOf(savedDist.radius[feed]) >= 0) { dist.radius[feed] = savedDist.radius[feed]; }
+                        });
+                    }
+                } catch (e) {}
+                var milesBetween = function (a, b) {
+                    var rad = Math.PI / 180;
+                    var dLat = (b.lat - a.lat) * rad;
+                    var dLon = (b.lon - a.lon) * rad;
+                    var h = Math.pow(Math.sin(dLat / 2), 2) + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.pow(Math.sin(dLon / 2), 2);
+                    return 2 * 3958.8 * Math.asin(Math.min(1, Math.sqrt(h)));
+                };
+                var milesTo = function (post) {
+                    var person = post.author ? people[post.author] : null;
+                    if (!dist.location || !person || person.lat == null) { return null; }
+                    return milesBetween(dist.location, person);
+                };
+                var milesText = function (miles) {
+                    return miles < 1 ? 'under 1 mi away' : Math.round(miles).toLocaleString('en-US') + ' mi away';
+                };
+                var radiusText = function (radius) {
+                    return radius === null ? 'Anywhere' : radius.toLocaleString('en-US') + ' mi';
+                };
+                var inRange = function (feed) {
+                    var radius = dist.radius[feed];
+                    return function (post) {
+                        if (radius === null || !dist.location || !post.author) { return true; }
+                        var miles = milesTo(post);
+                        return miles !== null && miles <= radius;
+                    };
+                };
+                var topicOf = function (post) { return post.topic || TOPIC_OF_TAB[post.tab] || null; };
+                // every post on the site, newest first
+                var allPosts = function () {
+                    var mine = api ? api.posts() : [];
+                    return mine.concat(samplePosts).sort(function (a, b) { return b.time - a.time; });
+                };
+
+                // ---- post card (same look as the Profile tab's posts) ----
+                var buildPost = function (post) {
+                    var person = post.author ? people[post.author] : null;
+                    var card = make('div', 'Kin_Flow_Profile_Post');
+                    var header = make('div', 'Kin_Flow_Profile_Post_Header');
+                    var avatar = make('div', 'Kin_Flow_Profile_Post_Avatar');
+                    fillAvatar(avatar, person);
+                    var who = make('div', 'Kin_Flow_Profile_Post_Who');
+                    var name = make(person ? 'button' : 'p', person ? 'Kin_Flow_World_Name_Button Kin_Flow_Profile_Post_Name' : 'Kin_Flow_Profile_Post_Name', person ? person.name : 'You');
+                    if (person && person.friend) { name.addEventListener('click', function () { openFriend(person); }); }
+                    if (person && person.sample) { var badge = make('span', 'Kin_Flow_World_Sample', 'Sample'); }
+                    var nameRow = make('div');
+                    nameRow.appendChild(name);
+                    if (badge) { nameRow.appendChild(badge); }
+                    who.appendChild(nameRow);
+                    var miles = milesTo(post);
+                    who.appendChild(make('p', 'Kin_Flow_Profile_Post_Time', timeAgo(post.time) + (miles === null ? '' : ' \u00b7 ' + milesText(miles))));
+                    header.appendChild(avatar);
+                    header.appendChild(who);
+                    card.appendChild(header);
+                    var topic = topicOf(post);
+                    if (topic) { card.appendChild(make('p', 'Kin_Flow_World_Tag', topic + (post.detail ? ' \u00b7 ' + post.detail : ''))); }
+                    if (post.text) { card.appendChild(make('p', 'Kin_Flow_Profile_Post_Text', post.text)); }
+                    if (post.media && api) {
+                        var media = make(post.mediaKind === 'video' ? 'video' : 'img', 'Kin_Flow_Profile_Post_Media');
+                        if (post.mediaKind === 'video') { media.controls = true; media.preload = 'metadata'; } else { media.alt = ''; media.draggable = false; }
+                        card.appendChild(media);
+                        api.mediaUrl(post.media).then(function (url) { if (url) { media.src = url; } else { media.remove(); } });
+                    }
+                    // like and comment: your own posts are saved, sample posts only last until the page reloads
+                    var keep = function () { if (!post.sample && api) { api.save(); } };
+                    var actions = make('div', 'Kin_Flow_Profile_Post_Actions');
+                    var like = make('button', 'Kin_Flow_Profile_Text_Button Kin_Flow_Profile_Post_Like_Button');
+                    var showLike = function () {
+                        like.textContent = post.liked ? 'Liked \u00b7 1' : 'Like';
+                        like.classList.toggle('Kin_Flow_Profile_Post_Liked', !!post.liked);
+                    };
+                    showLike();
+                    like.addEventListener('click', function () { post.liked = !post.liked; keep(); showLike(); });
+                    var comment = make('button', 'Kin_Flow_Profile_Text_Button');
+                    var comments = make('div', 'Kin_Flow_Profile_Post_Comments');
+                    var commentInput = make('input', 'Kin_Flow_Profile_Post_Comment_Input');
+                    commentInput.type = 'text';
+                    commentInput.maxLength = 500;
+                    commentInput.placeholder = 'Write a comment and press Enter';
+                    commentInput.setAttribute('aria-label', 'Write a comment');
+                    var showComments = function () {
+                        var list = post.comments || [];
+                        comment.textContent = list.length ? 'Comment \u00b7 ' + list.length : 'Comment';
+                        comments.replaceChildren();
+                        list.forEach(function (c) { comments.appendChild(make('p', 'Kin_Flow_Profile_Post_Comment', c.text)); });
+                        comments.appendChild(commentInput);
+                        comments.hidden = !list.length && !comments.dataset.open;
+                    };
+                    comment.addEventListener('click', function () { comments.dataset.open = '1'; showComments(); commentInput.focus(); });
+                    commentInput.addEventListener('keydown', function (e) {
+                        if (e.key !== 'Enter') { return; }
+                        var text = commentInput.value.trim();
+                        if (!text) { return; }
+                        post.comments = (post.comments || []).concat([{ text: text, time: Date.now() }]);
+                        keep();
+                        commentInput.value = '';
+                        showComments();
+                        commentInput.focus();
+                    });
+                    showComments();
+                    actions.appendChild(like);
+                    actions.appendChild(comment);
+                    card.appendChild(actions);
+                    card.appendChild(comments);
+                    return card;
+                };
+                var fill = function (list, posts, empty) {
+                    var top = list.scrollTop;
+                    list.replaceChildren();
+                    if (!posts.length) { list.appendChild(make('p', 'Kin_Flow_Profile_Empty', empty)); }
+                    posts.forEach(function (post) { list.appendChild(buildPost(post)); });
+                    list.scrollTop = top;
+                };
+
+                // ---- the four columns ----
+                var currentTopic = 'All';
+                var showFriends = function () {
+                    var list = tab.querySelector('.Kin_Flow_World_Friends_List');
+                    tab.querySelector('.Kin_Flow_World_Friends_Count').textContent = String(friends.length);
+                    list.replaceChildren();
+                    if (!friends.length) { list.appendChild(make('p', 'Kin_Flow_Profile_Empty', 'No friends yet')); }
+                    friends.forEach(function (person) {
+                        var row = make('button', 'Kin_Flow_World_Friend');
+                        row.setAttribute('aria-label', person.name);
+                        var avatar = make('div', 'Kin_Flow_Profile_Post_Avatar');
+                        fillAvatar(avatar, person);
+                        row.appendChild(avatar);
+                        row.appendChild(make('span', '', person.name));
+                        // opens a Facebook-style chat box; the friend's posts are one click away in its header
+                        row.addEventListener('click', function () {
+                            if (window.Kin_Flow_Messages) { window.Kin_Flow_Messages.box(person.id); } else { openFriend(person); }
+                        });
+                        list.appendChild(row);
+                    });
+                };
+                var feedPosts = function (feed) {
+                    var posts = allPosts();
+                    if (feed === 'friends') { return posts.filter(function (p) { return p.author && people[p.author] && people[p.author].friend; }); }
+                    if (feed === 'topics') {
+                        return posts.filter(function (p) {
+                            var topic = topicOf(p);
+                            return topic && (currentTopic === 'All' || topic === currentTopic);
+                        });
+                    }
+                    return posts;
+                };
+                var emptyText = function (feed, text) {
+                    return dist.location && dist.radius[feed] !== null ? text + ' within ' + radiusText(dist.radius[feed]) : text + ' yet';
+                };
+                var showColumns = function () {
+                    fill(tab.querySelector('.Kin_Flow_World_Posts_List'), feedPosts('world').filter(inRange('world')), emptyText('world', 'No posts'));
+                    fill(tab.querySelector('.Kin_Flow_World_Friend_Posts_List'), feedPosts('friends').filter(inRange('friends')), emptyText('friends', 'No posts from friends'));
+                    fill(tab.querySelector('.Kin_Flow_World_Topic_List'), feedPosts('topics').filter(inRange('topics')), emptyText('topics', currentTopic === 'All' ? 'No posts' : 'No ' + currentTopic.toLowerCase() + ' posts'));
+                    showDistance();
+                };
+                var topicButtons = tab.querySelectorAll('.Kin_Flow_World_Topic_Tabs .Kin_Flow_Profile_Posts_Tab');
+                topicButtons.forEach(function (button) {
+                    button.addEventListener('click', function () {
+                        topicButtons.forEach(function (b) { b.classList.remove('Kin_Flow_Profile_Posts_Tab_Active'); });
+                        button.classList.add('Kin_Flow_Profile_Posts_Tab_Active');
+                        currentTopic = button.dataset.topic;
+                        var list = tab.querySelector('.Kin_Flow_World_Topic_List');
+                        list.scrollTop = 0;
+                        showColumns();
+                    });
+                });
+
+                // ---- popups ----
+                var openWindow = function (win) {
+                    [friendWindow, createWindow, distWindow].forEach(function (w) { if (w !== win) { w.classList.remove('Kin_Flow_World_Window_Open'); } });
+                    win.classList.add('Kin_Flow_World_Window_Open');
+                };
+                var closeWindows = function () {
+                    friendWindow.classList.remove('Kin_Flow_World_Window_Open');
+                    createWindow.classList.remove('Kin_Flow_World_Window_Open');
+                    distWindow.classList.remove('Kin_Flow_World_Window_Open');
+                };
+                var anyOpen = function () {
+                    return friendWindow.classList.contains('Kin_Flow_World_Window_Open') || createWindow.classList.contains('Kin_Flow_World_Window_Open') || distWindow.classList.contains('Kin_Flow_World_Window_Open');
+                };
+                kinFlow.querySelectorAll('.Kin_Flow_World_Window_Close_Button').forEach(function (button) { button.addEventListener('click', closeWindows); });
+                // Esc and clicking outside close the popup first, before Kin Flow itself
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape' && anyOpen()) { e.stopImmediatePropagation(); closeWindows(); }
+                }, true);
+                document.addEventListener('click', function (e) {
+                    if (!anyOpen() || !e.target.closest) { return; }
+                    if (e.target.closest('.Kin_Flow_World_Window, .Kin_Flow_World_Friend, .Kin_Flow_World_Name_Button, .Kin_Flow_World_Create_Button, .Kin_Flow_World_Distance_Button, .Kin_Flow_Chat_Box_Who')) { return; }
+                    closeWindows();
+                });
+                // switching Kin Flow tabs closes the popups too
+                kinFlow.querySelectorAll('.Kin_Flow_Nav_Button').forEach(function (button) { button.addEventListener('click', closeWindows); });
+
+                // friend window: picture, name, the four buttons, and every post from their first to their latest
+                var friendNote = friendWindow.querySelector('.Kin_Flow_Friend_Note');
+                var openFriend = function (person) {
+                    fillAvatar(friendWindow.querySelector('.Kin_Flow_Friend_Avatar'), person);
+                    friendWindow.querySelector('.Kin_Flow_Friend_Name').textContent = person.name;
+                    friendWindow.querySelector('.Kin_Flow_Friend_Since').textContent = [person.since ? 'Friends since ' + new Date(person.since).toLocaleDateString('en-US', { year: 'numeric', month: 'long' }) : '', person.place || ''].filter(Boolean).join(' \u00b7 ');
+                    friendNote.textContent = '';
+                    friendWindow.dataset.friend = person.id;
+                    var posts = allPosts().filter(function (p) { return p.author === person.id; }).reverse();
+                    var list = friendWindow.querySelector('.Kin_Flow_Friend_Posts_List');
+                    fill(list, posts, person.name.split(' ')[0] + ' has not posted yet');
+                    list.scrollTop = 0;
+                    openWindow(friendWindow);
+                };
+                friendWindow.querySelectorAll('.Kin_Flow_Friend_Action_Button').forEach(function (button) {
+                    button.addEventListener('click', function () {
+                        var person = people[friendWindow.dataset.friend];
+                        var action = button.dataset.action;
+                        document.dispatchEvent(new CustomEvent('Kin_Flow_Friend_Action', { detail: { action: action, friend: person } }));
+                        if (action === 'Message' && window.Kin_Flow_Messages) { window.Kin_Flow_Messages.open(person.id); return; }
+                        friendNote.textContent = action + ' is not connected yet. It needs accounts and a server.';
+                    });
+                });
+
+                // create window: one for each of the six toolbar buttons
+                var createInput = createWindow.querySelector('.Kin_Flow_Create_Input');
+                var createDetail = createWindow.querySelector('.Kin_Flow_Create_Detail');
+                var createFile = createWindow.querySelector('.Kin_Flow_Create_File');
+                var createPreview = createWindow.querySelector('.Kin_Flow_Create_Preview');
+                var createPreviewName = createWindow.querySelector('.Kin_Flow_Create_Preview_Name');
+                var createPost = createWindow.querySelector('.Kin_Flow_Create_Post_Button');
+                var createType = 'Post';
+                var attachment = null;
+                var clearAttachment = function () {
+                    attachment = null;
+                    createFile.value = '';
+                    createPreview.hidden = true;
+                };
+                tab.querySelectorAll('.Kin_Flow_World_Create_Button').forEach(function (button) {
+                    button.addEventListener('click', function () {
+                        createType = button.dataset.type;
+                        var info = CREATE[createType];
+                        createWindow.querySelector('.Kin_Flow_Create_Title').textContent = info.title;
+                        createInput.placeholder = info.hint;
+                        createInput.value = '';
+                        createDetail.hidden = !info.detail;
+                        createDetail.placeholder = info.detail || '';
+                        createDetail.value = '';
+                        clearAttachment();
+                        openWindow(createWindow);
+                        createInput.focus();
+                    });
+                });
+                createWindow.querySelector('.Kin_Flow_Create_Attach_Button').addEventListener('click', function () { createFile.click(); });
+                createWindow.querySelector('.Kin_Flow_Create_Remove_Button').addEventListener('click', clearAttachment);
+                createFile.addEventListener('change', function () {
+                    var file = createFile.files[0];
+                    if (!file) { return; }
+                    var kind = file.type.indexOf('video/') === 0 ? 'video' : file.type.indexOf('image/') === 0 ? 'image' : null;
+                    if (!kind) { clearAttachment(); return; }
+                    attachment = { file: file, kind: kind };
+                    createPreviewName.textContent = (kind === 'video' ? 'Video: ' : 'Photo: ') + file.name;
+                    createPreview.hidden = false;
+                });
+                createPost.addEventListener('click', function () {
+                    var text = createInput.value.trim();
+                    var detail = createDetail.hidden ? '' : createDetail.value.trim();
+                    if (!text && !attachment) { createInput.focus(); return; }
+                    if (!api) { return; }
+                    createPost.disabled = true;
+                    var extra = createType === 'Post' ? {} : { topic: createType };
+                    if (detail) { extra.detail = detail; }
+                    api.addPost(PROFILE_TAB[createType], text, attachment, extra).then(function (post) {
+                        createPost.disabled = false;
+                        if (!post) {
+                            createPreviewName.textContent = 'That file could not be saved (it may be too large for this browser)';
+                            return;
+                        }
+                        closeWindows();
+                        showColumns();
+                        tab.querySelector('.Kin_Flow_World_Posts_List').scrollTop = 0;
+                    });
+                });
+
+                // posts made, changed or deleted in the Profile tab show up here too
+                document.addEventListener('Kin_Flow_Posts_Changed', function (e) {
+                    if (e.detail !== 'world') { showColumns(); }
+                });
+
+                // ---- post distance ----
+                // each feed has its own radius around the user's location; people farther away are hidden from that feed.
+                // the user's own posts always show. Saved in this browser until accounts store a location.
+                var distPlace = distWindow.querySelector('.Kin_Flow_Distance_Place');
+                var distWhere = distWindow.querySelector('.Kin_Flow_Distance_Where');
+                var distRange = distWindow.querySelector('.Kin_Flow_Distance_Range');
+                var distFeed = 'world';
+                var FEED_NAME = { world: 'World Posts', friends: 'Friend Posts', topics: 'Topic posts' };
+                var storeDist = function () {
+                    try { localStorage.setItem(DIST_KEY, JSON.stringify(dist)); } catch (e) {}
+                };
+                var showDistance = function () {
+                    tab.querySelectorAll('.Kin_Flow_World_Distance_Label').forEach(function (label) {
+                        label.textContent = dist.location ? radiusText(dist.radius[label.dataset.feed]) : '';
+                    });
+                    if (!distWindow.classList.contains('Kin_Flow_World_Window_Open')) { return; }
+                    var radius = dist.radius[distFeed];
+                    distWindow.querySelector('.Kin_Flow_Distance_Title').textContent = FEED_NAME[distFeed] + ' distance';
+                    distRange.value = String(STEPS.indexOf(radius));
+                    distWindow.querySelector('.Kin_Flow_Distance_Value').textContent = radiusText(radius);
+                    var posts = feedPosts(distFeed);
+                    var shown = posts.filter(inRange(distFeed)).length;
+                    distWindow.querySelector('.Kin_Flow_Distance_Count').textContent = !dist.location ? 'Set your location to filter posts by distance' :
+                        shown === posts.length ? 'Showing all ' + posts.length + ' posts' : 'Showing ' + shown + ' of ' + posts.length + ' posts';
+                };
+                var placeName = function (p) {
+                    return [p.city || p.name, p.state, p.country].filter(function (v, i, all) { return v && all.indexOf(v) === i; }).join(', ');
+                };
+                var setLocation = function (location) {
+                    dist.location = location;
+                    storeDist();
+                    distPlace.value = location.name;
+                    distWhere.textContent = 'Location set to ' + location.name;
+                    showColumns();
+                };
+                var findPlace = function () {
+                    var query = distPlace.value.trim();
+                    if (!query) { distWhere.textContent = 'Type your city, state and country'; return; }
+                    var coords = query.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
+                    if (coords) { setLocation({ name: query, lat: Number(coords[1]), lon: Number(coords[2]) }); return; }
+                    distWhere.textContent = 'Finding ' + query + '\u2026';
+                    fetch('https://photon.komoot.io/api/?limit=1&lang=en&q=' + encodeURIComponent(query))
+                        .then(function (r) { return r.json(); })
+                        .then(function (data) {
+                            var found = data.features && data.features[0];
+                            if (!found) { distWhere.textContent = 'Could not find ' + query; return; }
+                            setLocation({ name: placeName(found.properties) || query, lat: found.geometry.coordinates[1], lon: found.geometry.coordinates[0] });
+                        })
+                        .catch(function () { distWhere.textContent = 'Could not look up places. Check your internet connection.'; });
+                };
+                distWindow.querySelector('.Kin_Flow_Distance_Find_Button').addEventListener('click', findPlace);
+                distPlace.addEventListener('keydown', function (e) { if (e.key === 'Enter') { findPlace(); } });
+                distWindow.querySelector('.Kin_Flow_Distance_Locate_Button').addEventListener('click', function () {
+                    if (!navigator.geolocation || !window.isSecureContext) { distWhere.textContent = 'Your location needs the page opened over https or localhost. Type your city instead.'; return; }
+                    distWhere.textContent = 'Getting your location\u2026';
+                    navigator.geolocation.getCurrentPosition(function (position) {
+                        var lat = position.coords.latitude;
+                        var lon = position.coords.longitude;
+                        var fallback = lat.toFixed(2) + ', ' + lon.toFixed(2);
+                        fetch('https://photon.komoot.io/reverse?lang=en&lat=' + lat + '&lon=' + lon)
+                            .then(function (r) { return r.json(); })
+                            .then(function (data) {
+                                var found = data.features && data.features[0];
+                                setLocation({ name: (found && placeName(found.properties)) || fallback, lat: lat, lon: lon });
+                            })
+                            .catch(function () { setLocation({ name: fallback, lat: lat, lon: lon }); });
+                    }, function () {
+                        distWhere.textContent = 'Could not get your location. Type your city instead.';
+                    }, { timeout: 15000 });
+                });
+                distRange.addEventListener('input', function () {
+                    dist.radius[distFeed] = STEPS[Number(distRange.value)];
+                    storeDist();
+                    showColumns();
+                });
+                tab.querySelectorAll('.Kin_Flow_World_Distance_Button').forEach(function (button) {
+                    button.addEventListener('click', function () {
+                        distFeed = button.dataset.feed;
+                        distPlace.value = dist.location ? dist.location.name : '';
+                        distWhere.textContent = dist.location ? 'Location set to ' + dist.location.name : '';
+                        openWindow(distWindow);
+                        showDistance();
+                    });
+                });
+
+                // used by the Message tab
+                window.Kin_Flow_World = { people: people, friends: friends, sample: SAMPLE_DATA, make: make, fillAvatar: fillAvatar, openFriend: openFriend };
+
+                showFriends();
+                showColumns();
+            })();
+
+            // ---- Message tab ----
+            // Works like Messenger, but there is no server yet: chats are saved in this browser only, so friends cannot reply for real.
+            (function () {
+                var world = window.Kin_Flow_World;
+                var tab = document.querySelector('.Kin_Flow_Tab_Message');
+                var kinFlow = document.querySelector('.Kin_Flow');
+                if (!world || !tab) { return; }
+                var make = world.make;
+                var fillAvatar = world.fillAvatar;
+                var people = world.people;
+                var groupWindow = kinFlow.querySelector('.Kin_Flow_Group_Window');
+                var chatPane = tab.querySelector('.Kin_Flow_Message_Chat');
+                var messageList = tab.querySelector('.Kin_Flow_Message_List');
+                var input = tab.querySelector('.Kin_Flow_Message_Input');
+                var STORE_KEY = 'Kin_Flow_Messages';
+                var MIN = 60000;
+                var HOUR = 60 * MIN;
+                var now = Date.now();
+                var GROUP_COLORS = ['#b0603b', '#3b8ac0', '#6b5bc0', '#3ba06b', '#c03b7b', '#c09a3b'];
+
+                // ---- sample chats: [who, minutes ago, text] ('me' is you) ----
+                var SAMPLE_CHATS = world.sample ? {
+                    s1: [['s1', 2900, 'Hey! Are you coming to the picnic Saturday?'], ['me', 2890, 'Yes, I will be there'], ['s1', 2885, 'Great, bring a blanket'], ['s1', 40, 'Did you see my marathon photos?']],
+                    s2: [['s2', 1500, 'The desk is ready to ship whenever you are'], ['me', 1440, 'Thanks, I will send the address tonight']],
+                    s3: [['s3', 300, 'I land in Nairobi on the 23rd'], ['s3', 299, 'Want anything from the market there?']],
+                    s4: [['s4', 6000, 'The robot arm finally picks up a cup'], ['me', 5990, 'That is amazing, send a video']]
+                } : {};
+                var SAMPLE_GROUPS = world.sample ? [
+                    { id: 'g1', name: 'Family', color: '#b0603b', members: ['s1', 's2'], sample: true, messages: [['s1', 600, 'Dinner at 7 on Sunday?'], ['s2', 590, 'Works for me'], ['me', 580, 'I will bring dessert']] },
+                    { id: 'g2', name: 'Road Trip 2027', color: '#3b8ac0', members: ['s3', 's4', 's5'], sample: true, messages: [['s3', 3000, 'Who is driving the first leg?'], ['s5', 2990, 'I can do it'], ['s4', 120, 'I booked the cabin!']] },
+                    { id: 'g3', name: 'Makers Club', color: '#6b5bc0', members: ['s4', 's2', 's6'], sample: true, messages: [['s6', 10000, 'Welcome to the club'], ['s4', 4000, 'Meetup is on Dec 30. Bring your projects.']] }
+                ] : [];
+
+                // ---- saved in this browser: messages you sent, groups you made, and how many messages you have read in each chat ----
+                var saved = {};
+                try { saved = JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) {}
+                var sent = saved.sent || {};
+                var read = saved.read || {};
+                var myGroups = saved.groups || [];
+                var store = function () {
+                    try { localStorage.setItem(STORE_KEY, JSON.stringify({ sent: sent, read: read, groups: myGroups })); } catch (e) {}
+                };
+
+                var chats = {};
+                var toMessage = function (row) { return { from: row[0], time: now - row[1] * MIN, text: row[2] }; };
+                var addGroupChat = function (group) {
+                    chats[group.id] = { id: group.id, group: group, name: group.name, person: { name: group.name, color: group.color }, base: (group.messages || []).map(toMessage) };
+                };
+                world.friends.forEach(function (person) {
+                    chats[person.id] = { id: person.id, name: person.name, person: person, base: (SAMPLE_CHATS[person.id] || []).map(toMessage) };
+                });
+                SAMPLE_GROUPS.concat(myGroups).forEach(addGroupChat);
+
+                var firstName = function (id) { return people[id] ? people[id].name.split(' ')[0] : 'Someone'; };
+                var messagesOf = function (chat) {
+                    return chat.base.concat(sent[chat.id] || []).sort(function (a, b) { return a.time - b.time; });
+                };
+                var fromOthers = function (chat) { return messagesOf(chat).filter(function (m) { return m.from !== 'me'; }).length; };
+                var unread = function (chat) { return Math.max(0, fromOthers(chat) - (read[chat.id] || 0)); };
+                var lastTime = function (chat) {
+                    var list = messagesOf(chat);
+                    return list.length ? list[list.length - 1].time : (chat.group && chat.group.time) || 0;
+                };
+                var when = function (time) {
+                    var date = new Date(time);
+                    var clock = date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+                    if (date.toDateString() === new Date().toDateString()) { return clock; }
+                    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ', ' + clock;
+                };
+                var memberNames = function (chat) {
+                    return ['You'].concat(chat.group.members.map(firstName)).join(', ');
+                };
+
+                // ---- friends list and groups list ----
+                var currentId = null;
+                var buildRow = function (chat) {
+                    var row = make('button', 'Kin_Flow_World_Friend Kin_Flow_Message_Row');
+                    row.setAttribute('aria-label', chat.name);
+                    row.dataset.chat = chat.id;
+                    if (chat.id === currentId) { row.classList.add('Kin_Flow_Message_Row_Active'); }
+                    var avatar = make('div', 'Kin_Flow_Profile_Post_Avatar');
+                    fillAvatar(avatar, chat.person);
+                    row.appendChild(avatar);
+                    var text = make('div', 'Kin_Flow_Message_Row_Text');
+                    text.appendChild(make('span', 'Kin_Flow_Message_Row_Name', chat.name));
+                    var list = messagesOf(chat);
+                    var last = list[list.length - 1];
+                    var preview = last
+                        ? (last.from === 'me' ? 'You: ' : chat.group ? firstName(last.from) + ': ' : '') + last.text
+                        : chat.group ? (chat.group.members.length + 1) + ' members' : 'Say hi to ' + firstName(chat.id);
+                    text.appendChild(make('span', 'Kin_Flow_Message_Row_Preview', preview));
+                    row.appendChild(text);
+                    var count = unread(chat);
+                    if (count) {
+                        row.classList.add('Kin_Flow_Message_Row_Unread');
+                        row.appendChild(make('span', 'Kin_Flow_Message_Badge', String(count)));
+                    }
+                    row.addEventListener('click', function () { openChat(chat.id); });
+                    return row;
+                };
+                var showLists = function () {
+                    var all = Object.keys(chats).map(function (id) { return chats[id]; }).sort(function (a, b) { return lastTime(b) - lastTime(a); });
+                    var friendChats = all.filter(function (c) { return !c.group; });
+                    var groupChats = all.filter(function (c) { return c.group; });
+                    tab.querySelector('.Kin_Flow_Message_Friends_Count').textContent = String(friendChats.length);
+                    var friendList = tab.querySelector('.Kin_Flow_Message_Friends_List');
+                    var groupList = tab.querySelector('.Kin_Flow_Message_Groups_List');
+                    friendList.replaceChildren();
+                    groupList.replaceChildren();
+                    if (!friendChats.length) { friendList.appendChild(make('p', 'Kin_Flow_Profile_Empty', 'No friends yet')); }
+                    if (!groupChats.length) { groupList.appendChild(make('p', 'Kin_Flow_Profile_Empty', 'No group chats yet')); }
+                    friendChats.forEach(function (c) { friendList.appendChild(buildRow(c)); });
+                    groupChats.forEach(function (c) { groupList.appendChild(buildRow(c)); });
+                };
+
+                // ---- chat area ----
+                var renderMessages = function (messageList, chat) {
+                    messageList.replaceChildren();
+                    var list = messagesOf(chat);
+                    if (!list.length) { messageList.appendChild(make('p', 'Kin_Flow_Message_Hint', 'No messages yet. Say hi!')); }
+                    list.forEach(function (m, i) {
+                        var prev = list[i - 1];
+                        var next = list[i + 1];
+                        var mine = m.from === 'me';
+                        var gapBefore = !prev || m.time - prev.time > HOUR;
+                        if (gapBefore) { messageList.appendChild(make('p', 'Kin_Flow_Message_Time', when(m.time))); }
+                        if (chat.group && !mine && (gapBefore || prev.from !== m.from)) {
+                            messageList.appendChild(make('p', 'Kin_Flow_Message_Sender', firstName(m.from)));
+                        }
+                        var line = make('div', 'Kin_Flow_Message_Line' + (mine ? ' Kin_Flow_Message_Line_Mine' : ''));
+                        if (!mine) {
+                            // the sender's picture sits next to the last message of each run, like Messenger
+                            var lastOfRun = !next || next.from !== m.from || next.time - m.time > HOUR;
+                            var avatar = make('div', 'Kin_Flow_Profile_Post_Avatar Kin_Flow_Message_Avatar' + (lastOfRun ? '' : ' Kin_Flow_Message_Avatar_Hidden'));
+                            fillAvatar(avatar, people[m.from] || { name: '?', color: '#555555' });
+                            line.appendChild(avatar);
+                        }
+                        var bubble = make('p', 'Kin_Flow_Message_Bubble', m.text);
+                        bubble.title = new Date(m.time).toLocaleString('en-US');
+                        line.appendChild(bubble);
+                        messageList.appendChild(line);
+                    });
+                    messageList.scrollTop = messageList.scrollHeight;
+                };
+                var showChat = function () {
+                    var chat = chats[currentId];
+                    chatPane.classList.toggle('Kin_Flow_Message_Chat_Empty', !chat);
+                    if (!chat) {
+                        messageList.replaceChildren();
+                        tab.querySelector('.Kin_Flow_Message_Chat_Name').textContent = 'Messages';
+                        tab.querySelector('.Kin_Flow_Message_Chat_Sub').textContent = '';
+                        messageList.appendChild(make('p', 'Kin_Flow_Message_Hint', 'Pick a friend or group to start chatting'));
+                        return;
+                    }
+                    fillAvatar(tab.querySelector('.Kin_Flow_Message_Chat_Avatar'), chat.person);
+                    tab.querySelector('.Kin_Flow_Message_Chat_Name').textContent = chat.name;
+                    tab.querySelector('.Kin_Flow_Message_Chat_Sub').textContent = chat.group ? memberNames(chat) : 'Friend';
+                    renderMessages(messageList, chat);
+                };
+                var openChat = function (id) {
+                    if (!chats[id]) { return; }
+                    currentId = id;
+                    read[id] = fromOthers(chats[id]);
+                    store();
+                    showLists();
+                    showChat();
+                    if (window.matchMedia('(max-width: 768px)').matches) {
+                        tab.scrollBy({ top: chatPane.getBoundingClientRect().top - tab.getBoundingClientRect().top - 10, behavior: 'smooth' });
+                    } else {
+                        input.focus();
+                    }
+                };
+                var sendTo = function (id, text) {
+                    if (!chats[id] || !text) { return; }
+                    (sent[id] = sent[id] || []).push({ from: 'me', time: Date.now(), text: text });
+                    store();
+                    showLists();
+                    showChat();
+                    showBoxes();
+                };
+                var send = function (text) { sendTo(currentId, text); };
+
+                // ---- chat boxes in the World tab, like Facebook: one box per friend, each new box opens next to the last ----
+                var ICON = {
+                    minimize: '<svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+                    close: '<svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>',
+                    like: tab.querySelector('.Kin_Flow_Message_Like_Button').innerHTML,
+                    send: tab.querySelector('.Kin_Flow_Message_Send_Button').innerHTML
+                };
+                var worldTab = document.querySelector('.Kin_Flow_Tab_World');
+                var dock = make('div', 'Kin_Flow_Chat_Dock');
+                dock.setAttribute('aria-label', 'Kin_Flow_Chat_Dock');
+                worldTab.appendChild(dock);
+                var boxes = [];
+                var iconButton = function (className, label, icon) {
+                    var button = make('button', 'Kin_Flow_Icon_Button ' + className);
+                    button.setAttribute('aria-label', label);
+                    button.title = label;
+                    button.innerHTML = icon;
+                    return button;
+                };
+                var boxFits = function () {
+                    if (window.matchMedia('(max-width: 768px)').matches) { return 1; }
+                    return Math.max(1, Math.floor((worldTab.clientWidth - 20) / 290));
+                };
+                var closeBox = function (box) {
+                    boxes.splice(boxes.indexOf(box), 1);
+                    box.node.remove();
+                };
+                var showBox = function (box) {
+                    var chat = chats[box.id];
+                    box.node.classList.toggle('Kin_Flow_Chat_Box_Minimized', box.minimized);
+                    var count = unread(chat);
+                    box.badge.textContent = count ? String(count) : '';
+                    if (!box.minimized) {
+                        read[box.id] = fromOthers(chat);
+                        box.badge.textContent = '';
+                        renderMessages(box.list, chat);
+                    }
+                };
+                var showBoxes = function () { boxes.forEach(showBox); };
+                var openBox = function (id) {
+                    var chat = chats[id];
+                    if (!chat) { return; }
+                    var box = boxes.filter(function (b) { return b.id === id; })[0];
+                    if (!box) {
+                        box = { id: id, minimized: false, node: make('div', 'Kin_Flow_Chat_Box') };
+                        box.node.setAttribute('aria-label', chat.name);
+                        box.node.dataset.chat = id;
+                        var header = make('div', 'Kin_Flow_Chat_Box_Header');
+                        var who = make('button', 'Kin_Flow_Chat_Box_Who');
+                        who.title = chat.group ? chat.name : 'See ' + chat.name + "'s posts";
+                        var avatar = make('div', 'Kin_Flow_Profile_Post_Avatar Kin_Flow_Message_Avatar');
+                        fillAvatar(avatar, chat.person);
+                        who.appendChild(avatar);
+                        who.appendChild(make('span', 'Kin_Flow_Chat_Box_Name', chat.name));
+                        box.badge = make('span', 'Kin_Flow_Chat_Box_Badge');
+                        who.appendChild(box.badge);
+                        who.addEventListener('click', function () {
+                            if (box.minimized) { box.minimized = false; showBox(box); store(); showLists(); box.input.focus(); return; }
+                            if (!chat.group && world.openFriend) { world.openFriend(chat.person); }
+                        });
+                        var minimize = iconButton('Kin_Flow_Chat_Box_Minimize_Button', 'Minimize chat', ICON.minimize);
+                        minimize.addEventListener('click', function () {
+                            box.minimized = !box.minimized;
+                            showBox(box);
+                            store();
+                            showLists();
+                        });
+                        var close = iconButton('Kin_Flow_Chat_Box_Close_Button', 'Close chat', ICON.close);
+                        close.addEventListener('click', function () { closeBox(box); });
+                        header.appendChild(who);
+                        header.appendChild(minimize);
+                        header.appendChild(close);
+                        box.list = make('div', 'Kin_Flow_Message_List Kin_Flow_Chat_Box_List');
+                        var composer = make('div', 'Kin_Flow_Message_Composer');
+                        box.input = make('input', 'Kin_Flow_Message_Input');
+                        box.input.type = 'text';
+                        box.input.maxLength = 1000;
+                        box.input.placeholder = 'Aa';
+                        box.input.setAttribute('aria-label', 'Message ' + chat.name);
+                        var like = iconButton('Kin_Flow_Chat_Box_Like_Button', 'Send a like', ICON.like);
+                        var sendButton = iconButton('Kin_Flow_Chat_Box_Send_Button', 'Send', ICON.send);
+                        var submit = function () {
+                            sendTo(id, box.input.value.trim());
+                            box.input.value = '';
+                            box.input.focus();
+                        };
+                        box.input.addEventListener('keydown', function (e) {
+                            if (e.key === 'Enter') { e.preventDefault(); submit(); }
+                        });
+                        sendButton.addEventListener('click', submit);
+                        like.addEventListener('click', function () { sendTo(id, '\ud83d\udc4d'); });
+                        composer.appendChild(box.input);
+                        composer.appendChild(like);
+                        composer.appendChild(sendButton);
+                        box.node.appendChild(header);
+                        box.node.appendChild(box.list);
+                        box.node.appendChild(composer);
+                        // the newest box sits to the left of the previous one; the oldest closes when there is no more room
+                        boxes.push(box);
+                        dock.appendChild(box.node);
+                        while (boxes.length > boxFits()) { closeBox(boxes[0]); }
+                    }
+                    box.minimized = false;
+                    showBox(box);
+                    store();
+                    showLists();
+                    box.input.focus();
+                };
+                window.addEventListener('resize', function () {
+                    while (boxes.length > boxFits()) { closeBox(boxes[0]); }
+                });
+                input.addEventListener('keydown', function (e) {
+                    if (e.key !== 'Enter') { return; }
+                    e.preventDefault();
+                    send(input.value.trim());
+                    input.value = '';
+                });
+                tab.querySelector('.Kin_Flow_Message_Send_Button').addEventListener('click', function () {
+                    send(input.value.trim());
+                    input.value = '';
+                    input.focus();
+                });
+                tab.querySelector('.Kin_Flow_Message_Like_Button').addEventListener('click', function () { send('\ud83d\udc4d'); });
+
+                // ---- create group window ----
+                var groupName = groupWindow.querySelector('.Kin_Flow_Group_Name');
+                var groupNote = groupWindow.querySelector('.Kin_Flow_Group_Note');
+                var picks = groupWindow.querySelector('.Kin_Flow_Group_Picks');
+                var isOpen = function () { return groupWindow.classList.contains('Kin_Flow_World_Window_Open'); };
+                var closeGroup = function () { groupWindow.classList.remove('Kin_Flow_World_Window_Open'); };
+                tab.querySelector('.Kin_Flow_Message_New_Group_Button').addEventListener('click', function () {
+                    groupName.value = '';
+                    groupNote.textContent = '';
+                    picks.replaceChildren();
+                    if (!world.friends.length) { picks.appendChild(make('p', 'Kin_Flow_Profile_Empty', 'No friends yet')); }
+                    world.friends.forEach(function (person) {
+                        var row = make('label', 'Kin_Flow_World_Friend Kin_Flow_Group_Pick');
+                        var avatar = make('div', 'Kin_Flow_Profile_Post_Avatar');
+                        fillAvatar(avatar, person);
+                        var box = make('input');
+                        box.type = 'checkbox';
+                        box.value = person.id;
+                        row.appendChild(avatar);
+                        row.appendChild(make('span', '', person.name));
+                        row.appendChild(box);
+                        picks.appendChild(row);
+                    });
+                    groupWindow.classList.add('Kin_Flow_World_Window_Open');
+                    groupName.focus();
+                });
+                groupWindow.querySelector('.Kin_Flow_Group_Close_Button').addEventListener('click', closeGroup);
+                groupWindow.querySelector('.Kin_Flow_Group_Create_Button').addEventListener('click', function () {
+                    var name = groupName.value.trim();
+                    var members = Array.prototype.map.call(picks.querySelectorAll('input:checked'), function (box) { return box.value; });
+                    if (!name) { groupNote.textContent = 'Give the group a name'; groupName.focus(); return; }
+                    if (!members.length) { groupNote.textContent = 'Add at least one friend'; return; }
+                    var group = { id: 'g' + Date.now().toString(36), name: name, color: GROUP_COLORS[(myGroups.length + SAMPLE_GROUPS.length) % GROUP_COLORS.length], members: members, time: Date.now() };
+                    myGroups.push(group);
+                    store();
+                    addGroupChat(group);
+                    closeGroup();
+                    openChat(group.id);
+                });
+                groupName.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter') { groupWindow.querySelector('.Kin_Flow_Group_Create_Button').click(); }
+                });
+                // Esc and clicking outside close the window first, before Kin Flow itself; switching tabs closes it too
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape' && isOpen()) { e.stopImmediatePropagation(); closeGroup(); }
+                }, true);
+                document.addEventListener('click', function (e) {
+                    if (!isOpen() || !e.target.closest) { return; }
+                    if (e.target.closest('.Kin_Flow_Group_Window, .Kin_Flow_Message_New_Group_Button')) { return; }
+                    closeGroup();
+                });
+                kinFlow.querySelectorAll('.Kin_Flow_Nav_Button').forEach(function (button) { button.addEventListener('click', closeGroup); });
+
+                // used by the friend window's Message button in the World tab
+                window.Kin_Flow_Messages = {
+                    box: openBox,
+                    open: function (id) {
+                        var button = kinFlow.querySelector('.Kin_Flow_Nav_Button[aria-label="Message"]');
+                        if (button) { button.click(); }
+                        openChat(id);
+                    }
+                };
+
+                showLists();
+                showChat();
             })();
         </script>
     </div>

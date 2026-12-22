@@ -1,0 +1,1125 @@
+<!--
+For AI to follow...please read this for developmentpurposes !Important!: 
+
+round everything to the nearst 10th px.
+
+(html div rules)
+
+<div class="Example_Div">
+    <div class="Example_Div_Build" aria-label="Example_Div_Build">
+        // HTML elements will go here
+    </div>
+
+    <style aria-label="Example_Div_Style">
+        // Styles will go here
+    </style>
+
+    <script aria-label="Example_Div_Script">
+        // Script content go here
+    </script>
+</div>
+    
+(css rules) 
+
+ <style aria-label="AI_Agent_Manager">
+
+    :root {
+        --primary-color: #000;
+        --secondary-color: #fff;
+    }
+
+    </style>
+
+    button (Use pixel units for all measurements) {
+       border: 1px solid var(--Main_Button);
+       width: auto;
+       height: 20px;
+       color: var(--Main_Text_Color);
+       font-size: 8px;
+       border: var(--Main_Button);
+       background-color: var(--Main_UI_Background);
+       outline: none;
+       cursor: var(--Main_Cursor);
+    }
+
+    div (use pixel units for all measurements) {
+        width: auto;
+        height: auto;
+        border: var(--Main_Div);
+    }
+
+    input (use pixel units for all measurements) {
+        width: auto;
+        height: auto;
+        border: var(--Main_Input);
+    }
+
+    for Aanimations (Opening and closing popup windows/elements)
+    use cubic-bezier(0,1,0,1) to open and close popup windows/elements
+ 
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xuan CAD</title>
+
+    <style aria-label="Sozin-X_Stlye_Manager">
+
+    :root {
+
+        /*Viewport*/
+        --Sozin_Main_Page_Background: #000;
+
+        /*Glass Materials*/
+        --Glass_Backdrop_Filter: blur(10px);
+
+        /*UI Styles*/
+        --Main_UI_Background: #79797944;
+        --Main_Text_Color: #ffffff;
+        --Font_Size-1: 8px;
+        --Font_Size-2: 16px;
+        --Font_Size-3: 32px;
+        --Font_Family: 'SozinMainFont', sans-serif;
+        --Div_Border-radius: 5px;
+        --Box_Shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        
+
+        /*No Border Elements*/
+        --Main_Div_No_Border: none #ffffff1f;
+        
+        /*Main Border*/
+        --Main_Button: 1px solid #ffffff1f;
+        --Main_Input: 1px solid #ffffff1f;
+        --Main_Div: 1px solid #ffffff1f;
+
+        /*Secondary Border*/
+        --Main_Button_Secondary: 1px solid #ff99001f;
+        --Main_Input_Secondary: 1px solid #ff99001f;
+        --Main_Div_Secondary: 1px solid #ff99001f;
+
+        /*Cursors*/
+        --Main_Cursor: pointer;
+        --Cursor_2: grab;
+        --Cursor_3: pointer;
+
+    }
+
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'SozinMainFont', sans-serif;
+    }
+
+    html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    ::-webkit-scrollbar {
+        display: none;
+    }
+
+    @font-face {
+        font-family: 'SozinMainFont';
+        src: url('/Fonts/geist-font-v1.9.2/geist-font/Geist/ttf/Geist-Thin.ttf') format('truetype');
+    }
+
+
+
+    /* Tag Styles */
+    ::selection {
+        background: transparent;
+    }
+    * {
+        -webkit-tap-highlight-color: transparent;
+    }
+    button {
+        color: var(--Main_Text_Color);
+        font-size: 8px;
+        border: var(--Main_Button);
+        background-color: var(--Main_UI_Background);
+        outline: none;
+        cursor: var(--Main_Cursor);
+    }
+
+    input {
+        color: var(--Main_Text_Color);
+        font-size: 8px;
+        border: var(--Main_Input);
+        background-color: var(--Main_UI_Background);
+        outline: none;
+        cursor: var(--Main_Cursor);
+    }
+
+    p {
+        color: var(--Main_Text_Color);
+        font-size: 8px;
+        outline: none;
+        cursor: var(--Main_Cursor);
+    }
+
+    .Div_Window_Header {
+        
+        background-color: var(--Main_UI_Background);
+        outline: none;
+        cursor: var(--Main_Cursor);
+        border-radius: var(--Div_Border-radius);
+    }
+
+    .Div_Window {
+        border: var(--Main_Div);
+        background-color: var(--Main_UI_Background);
+        outline: none;
+        cursor: var(--Main_Cursor);
+        border-radius: var(--Div_Border-radius);
+        box-shadow: var(--Box_Shadow);
+    }
+    </style>
+</head>
+<body>
+
+    <div class="Cad_Page">
+        <div class="Cad_Page_Build" aria-label="Cad_Page_Build">
+            <img class="Cad_Page_Render" src="Images/Apps/Edge_CAD/edge-cad-render.jpg" alt="Xuan CAD: a bracket plate drawing on an Android tablet" draggable="false">
+            <div class="Cad_Page_Shade"></div>
+
+            <button class="Cad_Page_Back_Button" aria-label="Back to Sozin - X" title="Back to Sozin - X">
+                <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+
+            <div class="Cad_Page_Title_Build" aria-label="Cad_Page_Title_Build">
+                <img class="Cad_Page_Logo" src="Images/Apps/edge-cad.svg" alt="" draggable="false">
+                <p class="Cad_Page_Title">Xuan CAD</p>
+                <p class="Cad_Page_Subtitle">CAD built for engineering. Full 2D drafting on your Android tablet.</p>
+            </div>
+
+            <div class="Cad_Page_Download" aria-label="Cad_Page_Download">
+                <div class="Cad_Page_Buttons" aria-label="Cad_Page_Buttons">
+                    <a class="Cad_Page_Play_Button" href="https://play.google.com/store/apps/details?id=com.sozinx.edgecad" target="_blank" rel="noopener" aria-label="Get Xuan CAD on Google Play">
+                        <img class="Cad_Page_Play_Icon" src="Images/Apps/Open_Earth/google-play-icon.png" alt="" draggable="false">
+                        <span>Get it on Google Play</span>
+                    </a>
+                    <button class="Cad_Page_Play_Button Cad_Page_Pro_Button" aria-haspopup="dialog">Get Xuan CAD Pro</button>
+                </div>
+                <p class="Cad_Page_Download_Note">For Android tablets</p>
+                <p class="Cad_Page_Legal">Google Play and the Google Play logo are trademarks of Google LLC.</p>
+            </div>
+        </div>
+
+        <style aria-label="Cad_Page_Style">
+            body {
+                background: var(--Sozin_Main_Page_Background);
+            }
+            .Cad_Page {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100dvw;
+                height: 100dvh;
+                border: none;
+                background: none;
+                z-index: 1;
+            }
+            .Cad_Page > .Cad_Page_Build {
+                position: relative;
+                width: 100%;
+                height: 100%;
+                border: none;
+                background: none;
+            }
+            .Cad_Page_Render {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                pointer-events: none;
+                user-select: none;
+                opacity: 0;
+                transition: opacity 1s ease-in-out;
+            }
+            .Cad_Page_Render.Cad_Page_Render_Loaded {
+                opacity: 1;
+            }
+            .Cad_Page_Shade {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                border: none;
+                pointer-events: none;
+                background: linear-gradient(to bottom, #000000aa 0px, #00000000 220px, #00000000 50%, #000000cc 100%);
+            }
+            .Cad_Page_Back_Button {
+                position: absolute;
+                top: 10px;
+                left: 10px;
+                width: 20px;
+                height: 20px;
+                padding: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: var(--Main_Button);
+                border-radius: 50%;
+                background: var(--Main_UI_Background);
+                backdrop-filter: var(--Glass_Backdrop_Filter);
+                -webkit-backdrop-filter: var(--Glass_Backdrop_Filter);
+                color: var(--Main_Text_Color);
+                cursor: var(--Main_Cursor);
+                z-index: 3;
+                transition: transform 0.2s;
+            }
+            .Cad_Page_Back_Button:active {
+                transform: scale(0.9);
+            }
+            .Cad_Page_Title_Build {
+                position: absolute;
+                top: 50px;
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+                border: none;
+                background: none;
+                z-index: 3;
+            }
+            .Cad_Page_Logo {
+                width: 40px;
+                height: 40px;
+                opacity: 0;
+                transition: opacity 0.5s ease-in-out;
+            }
+            .Cad_Page_Logo.Section_Intro_Shown,
+            .Cad_Page_Subtitle.Section_Intro_Shown {
+                opacity: 1;
+            }
+            .Cad_Page_Title {
+                color: var(--Main_Text_Color);
+                font-size: 20px;
+                cursor: default;
+            }
+            .Cad_Page_Subtitle {
+                padding: 0 20px;
+                font-size: 10px;
+                text-align: center;
+                opacity: 0;
+                transition: opacity 0.5s ease-in-out;
+                cursor: default;
+            }
+            .Cad_Page_Download {
+                position: absolute;
+                bottom: 60px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 420px;
+                max-width: calc(100% - 20px);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+                border: none;
+                background: none;
+                z-index: 3;
+                opacity: 0;
+                transition: opacity 0.5s ease-in-out;
+            }
+            .Cad_Page_Download.Section_Intro_Shown {
+                opacity: 1;
+            }
+            .Cad_Page_Play_Button {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                height: 40px;
+                padding: 0 20px;
+                border: var(--Main_Button);
+                border-radius: 20px;
+                background: var(--Main_UI_Background);
+                backdrop-filter: var(--Glass_Backdrop_Filter);
+                -webkit-backdrop-filter: var(--Glass_Backdrop_Filter);
+                box-shadow: var(--Box_Shadow);
+                color: var(--Main_Text_Color);
+                font-size: 12px;
+                text-decoration: none;
+                white-space: nowrap;
+                cursor: var(--Main_Cursor);
+                transition: transform 0.2s;
+            }
+            .Cad_Page_Play_Button:active {
+                transform: scale(0.95);
+            }
+            .Cad_Page_Play_Icon {
+                width: 12px;
+                height: 13px;
+            }
+            .Cad_Page_Download_Note {
+                font-size: 8px;
+                opacity: 0.7;
+                cursor: default;
+            }
+            .Cad_Page_Legal {
+                font-size: 8px;
+                text-align: center;
+                opacity: 0.5;
+                cursor: default;
+            }
+        </style>
+        <script aria-label="Cad_Page_Script">
+            (function () {
+                var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+
+                // same title intro as the main page: 1s delay, then letters fade in
+                var intro = function (selector, typeMs) {
+                    var title = document.querySelector(selector), text = title.textContent;
+                    title.textContent = '';
+                    var letters = Array.prototype.map.call(text, function (ch) {
+                        var s = document.createElement('span');
+                        s.textContent = ch; s.style.opacity = '0'; s.style.transition = 'opacity 0.3s ease-in-out';
+                        title.appendChild(s);
+                        return s;
+                    });
+                    return wait(1000).then(function () {
+                        var step = typeMs / letters.length;
+                        return letters.reduce(function (p, s) { return p.then(function () { s.style.opacity = '1'; return wait(step); }); }, Promise.resolve());
+                    });
+                };
+
+                var render = document.querySelector('.Cad_Page_Render');
+                var showRender = function () { render.classList.add('Cad_Page_Render_Loaded'); };
+                if (render.complete) { showRender(); } else { render.addEventListener('load', showRender); }
+
+                document.querySelector('.Cad_Page_Logo').classList.add('Section_Intro_Shown');
+                intro('.Cad_Page_Title', 500).then(function () {
+                    document.querySelector('.Cad_Page_Subtitle').classList.add('Section_Intro_Shown');
+                    return wait(600);
+                }).then(function () {
+                    document.querySelector('.Cad_Page_Download').classList.add('Section_Intro_Shown');
+                });
+
+                document.querySelector('.Cad_Page_Back_Button').addEventListener('click', function () {
+                    window.location.href = 'index.html';
+                });
+            })();
+        </script>
+    </div>
+
+    <!-- ================= side panel: the Pro tab shows the Pro key for the app ================= -->
+    <div class="Cad_Side Cad_Side_Open">
+        <button class="Cad_Side_Toggle" aria-label="Show or hide the side panel" title="Show or hide the side panel" aria-expanded="true">
+            <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <aside class="Cad_Side_Build" aria-label="Cad_Side_Build">
+            <div class="Cad_Side_Tabs" role="tablist"><button class="Cad_Side_Tab" role="tab" aria-selected="true" aria-controls="Cad_Side_Pro" id="Cad_Side_Pro_Tab">Pro</button></div>
+            <div class="Cad_Side_Page" role="tabpanel" id="Cad_Side_Pro" aria-labelledby="Cad_Side_Pro_Tab">
+                <h2 class="Cad_Side_Heading">Xuan CAD Pro</h2>
+                <p class="Cad_Side_Plan"></p>
+                <div class="Cad_Side_Key" hidden>
+                    <h3>Pro key</h3>
+                    <code class="Cad_Side_Code" tabindex="0"></code>
+                    <div class="Cad_Side_Row"><button class="Cad_Side_Button Cad_Side_Button_Main" data-side="copy">Copy key</button><button class="Cad_Side_Button" data-side="reveal">Show</button></div>
+                    <p>Open Xuan CAD on your tablet and enter this key in the start window. Xuan AI turns on when the key is confirmed.</p>
+                    <p>Keep it private: anyone with this key uses your Xuan AI usage.</p>
+                    <button class="Cad_Side_Link" data-side="fresh">Make a new key</button>
+                </div>
+                <div class="Cad_Side_Row"><button class="Cad_Side_Button Cad_Side_Button_Main" data-side="main"></button><button class="Cad_Side_Button" data-side="second" hidden></button></div>
+                <p class="Cad_Side_Status" role="status"></p>
+            </div>
+        </aside>
+        <style aria-label="Cad_Side_Style">
+            .Cad_Side, .Cad_Side_Build, .Cad_Side_Build div {
+                border: none;
+                background: none;
+            }
+            .Cad_Side {
+                position: fixed;
+                top: 0;
+                right: 0;
+                width: 240px;
+                height: 100dvh;
+                z-index: 5;
+                transform: translateX(100%);
+                transition: transform 0.2s ease-out;
+            }
+            .Cad_Side.Cad_Side_Open {
+                transform: none;
+            }
+            .Cad_Side .Cad_Side_Build {
+                width: 100%;
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+                overflow-y: auto;
+                background: #121212ee;
+                border-left: 1px solid #ffffff1f;
+                visibility: hidden;
+                transition: visibility 0.2s;
+            }
+            .Cad_Side.Cad_Side_Open .Cad_Side_Build {
+                visibility: visible;
+            }
+            .Cad_Side * {
+                font-family: 'SozinReadFont', sans-serif;
+            }
+            .Cad_Side_Toggle {
+                position: absolute;
+                top: 10px;
+                left: -30px;
+                width: 20px;
+                height: 20px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+            }
+            .Cad_Side_Toggle::before {
+                content: '';
+                position: absolute;
+                inset: -10px;
+            }
+            .Cad_Side:not(.Cad_Side_Open) .Cad_Side_Toggle svg {
+                transform: scaleX(-1);
+            }
+            .Cad_Side .Cad_Side_Tabs {
+                display: flex;
+                flex-shrink: 0;
+                height: 40px;
+                padding: 0 10px;
+                border-bottom: 1px solid #ffffff1f;
+            }
+            .Cad_Side_Tab {
+                padding: 0 10px;
+                border: none;
+                border-bottom: 2px solid #ffffff;
+                background: none;
+                font-size: 12px;
+                font-weight: 600;
+            }
+            .Cad_Side_Page {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                padding: 20px;
+            }
+            .Cad_Side_Key {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                padding: 10px 0;
+            }
+            .Cad_Side_Key[hidden], .Cad_Side_Button[hidden] {
+                display: none;
+            }
+            .Cad_Side h2 {
+                color: #ffffff;
+                font-size: 16px;
+                font-weight: 600;
+            }
+            .Cad_Side h3 {
+                color: #ffffff;
+                font-size: 12px;
+                font-weight: 600;
+            }
+            .Cad_Side p {
+                color: #b8b8b8;
+                font-size: 12px;
+                line-height: 1.5;
+                cursor: default;
+            }
+            .Cad_Side .Cad_Side_Code {
+                padding: 10px;
+                border: 1px solid #ffffff3a;
+                border-radius: 5px;
+                background: #000000;
+                color: #ffffff;
+                font-family: Consolas, 'Roboto Mono', monospace;
+                font-size: 14px;
+                line-height: 1.5;
+                letter-spacing: 0.5px;
+                white-space: pre-line;
+                user-select: all;
+                -webkit-user-select: all;
+            }
+            .Cad_Side_Code::selection {
+                background: #3b82f6;
+            }
+            .Cad_Side_Row {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .Cad_Side_Button {
+                height: 40px;
+                padding: 0 20px;
+                border-radius: 20px;
+                font-size: 12px;
+                font-weight: 600;
+            }
+            .Cad_Side_Button_Main {
+                background: #ffffff;
+                color: #000000;
+            }
+            .Cad_Side button:disabled {
+                opacity: 0.5;
+                cursor: default;
+            }
+            .Cad_Side_Link {
+                align-self: flex-start;
+                height: 30px;
+                border: none;
+                background: none;
+                color: #8ab4f8;
+                font-size: 12px;
+            }
+            .Cad_Side button:focus-visible, .Cad_Side_Code:focus-visible {
+                outline: 2px solid #ffffff;
+                outline-offset: 2px;
+            }
+            .Cad_Side .Cad_Side_Status:empty {
+                display: none;
+            }
+            .Cad_Side .Cad_Side_Status[data-kind=bad] {
+                color: #ff9a90;
+            }
+        </style>
+    </div>
+
+    <!-- ================= Xuan CAD Pro: plans, account and checkout ================= -->
+    <div class="Cad_Pro" hidden>
+        <div class="Cad_Pro_Build" aria-label="Cad_Pro_Build" role="dialog" aria-modal="true" aria-labelledby="Cad_Pro_Heading">
+            <button class="Cad_Pro_Close" aria-label="Close" title="Close">
+                <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+            <h2 class="Cad_Pro_Heading" id="Cad_Pro_Heading">Choose your plan</h2>
+            <p class="Cad_Pro_Test" hidden>Test mode: no real money. Pay with card 4242 4242 4242 4242, any future date and any code.</p>
+
+            <div class="Cad_Pro_Plans" data-view="plans">
+                <section class="Cad_Pro_Plan">
+                    <h3>Free</h3>
+                    <p class="Cad_Pro_Price"><b>$0</b></p>
+                    <ul>
+                        <li>Full 2D drafting: draw, modify, layers and dimensions</li>
+                        <li>Physics with joints, motors and springs</li>
+                        <li>Chemistry window and particle simulations</li>
+                        <li>Save and export your drawings</li>
+                    </ul>
+                    <a class="Cad_Pro_Button" href="https://play.google.com/store/apps/details?id=com.sozinx.edgecad" target="_blank" rel="noopener">Get the app</a>
+                </section>
+                <section class="Cad_Pro_Plan Cad_Pro_Plan_Main">
+                    <h3>Pro</h3>
+                    <p class="Cad_Pro_Price"><b>$30</b> per month</p>
+                    <ul>
+                        <li>Everything in Free</li>
+                        <li>Xuan AI, powered by Claude, right beside your drawing</li>
+                        <li>Draws and edits parts from your words, a photo or a sketch</li>
+                        <li>Builds and tests mechanisms, particles and chemistry</li>
+                        <li>Researches with sources, estimates costs, does the math and reviews your design</li>
+                    </ul>
+                    <button class="Cad_Pro_Button Cad_Pro_Button_Main" data-do="buy">Get Pro</button>
+                </section>
+                <p class="Cad_Pro_Small">Pro renews every month until you cancel. Cancel any time and keep Pro until the end of the month you paid for. Xuan AI has an hourly and a weekly usage limit, and needs an internet connection. Prices are in US dollars. By subscribing you agree to the <a href="xuan-cad-terms.html">Terms</a>.</p>
+            </div>
+
+            <form class="Cad_Pro_Form" data-view="account" hidden>
+                <p class="Cad_Pro_Lead">Pro belongs to your Xuan CAD account. Sign in here any time to see your Pro key.</p>
+                <label>Email<input type="email" name="email" autocomplete="username" required></label>
+                <label>Password<input type="password" name="password" autocomplete="current-password" minlength="6" required></label>
+                <div class="Cad_Pro_Row">
+                    <button class="Cad_Pro_Button Cad_Pro_Button_Main" type="submit">Sign in</button>
+                    <button class="Cad_Pro_Button" type="button" data-do="create">Create account</button>
+                </div>
+                <button class="Cad_Pro_Link" type="button" data-do="forgot">Forgot password?</button>
+            </form>
+
+            <div class="Cad_Pro_Form" data-view="verify" hidden>
+                <p class="Cad_Pro_Lead">Open the link we sent to <b data-email></b>, then come back here. It may be in your spam folder.</p>
+                <div class="Cad_Pro_Row">
+                    <button class="Cad_Pro_Button Cad_Pro_Button_Main" data-do="verified">I've confirmed it</button>
+                    <button class="Cad_Pro_Button" data-do="resend">Send it again</button>
+                </div>
+                <label>Link shows an error? Copy it from the email and paste it here<input type="text" name="link" autocomplete="off" spellcheck="false" placeholder="https://"></label>
+                <div class="Cad_Pro_Row"><button class="Cad_Pro_Button" data-do="link">Confirm with this link</button></div>
+            </div>
+
+            <div class="Cad_Pro_Form" data-view="reset" hidden>
+                <label>New password<input type="password" name="newpass" autocomplete="new-password" minlength="6"></label>
+                <div class="Cad_Pro_Row"><button class="Cad_Pro_Button Cad_Pro_Button_Main" data-do="newpass">Save password</button></div>
+            </div>
+
+            <div class="Cad_Pro_Form" data-view="active" hidden>
+                <p class="Cad_Pro_Lead" data-plan></p>
+                <div class="Cad_Pro_Row"><button class="Cad_Pro_Button Cad_Pro_Button_Main" data-do="manage">Manage subscription</button></div>
+                <p class="Cad_Pro_Small">Change your card, see receipts or cancel. To use Xuan AI, copy your Pro key from the panel on the right and enter it in Xuan CAD on your tablet.</p>
+            </div>
+
+            <p class="Cad_Pro_Status" role="status"></p>
+            <div class="Cad_Pro_Foot">
+                <span class="Cad_Pro_Account" hidden><span data-email></span><button class="Cad_Pro_Link" data-do="signout">Sign out</button><button class="Cad_Pro_Link" data-do="delete">Delete account</button></span>
+                <a href="xuan-cad-terms.html">Terms</a><a href="xuan-cad-privacy.html">Privacy</a>
+            </div>
+        </div>
+
+        <style aria-label="Cad_Pro_Style">
+            @font-face {
+                font-family: 'SozinReadFont';
+                font-weight: 400;
+                font-display: swap;
+                src: url('/Fonts/geist-font-v1.9.2/geist-font/Geist/webfonts/Geist-Regular.woff2') format('woff2');
+            }
+            @font-face {
+                font-family: 'SozinReadFont';
+                font-weight: 600;
+                font-display: swap;
+                src: url('/Fonts/geist-font-v1.9.2/geist-font/Geist/webfonts/Geist-SemiBold.woff2') format('woff2');
+            }
+            .Cad_Page_Buttons {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+                border: none;
+            }
+            button.Cad_Page_Play_Button {
+                padding: 0 20px;
+            }
+            .Cad_Pro [hidden], .Cad_Pro[hidden] {
+                display: none;
+            }
+            .Cad_Pro {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100dvw;
+                height: 100dvh;
+                padding: 10px;
+                display: flex;
+                border: none;
+                background: #00000099;
+                overflow-y: auto;
+                opacity: 0;
+                transition: opacity 0.5s cubic-bezier(0,1,0,1);
+                z-index: 10;
+            }
+            .Cad_Pro.Cad_Pro_Open {
+                opacity: 1;
+            }
+            .Cad_Pro, .Cad_Pro * {
+                font-family: 'SozinReadFont', system-ui, sans-serif;
+            }
+            .Cad_Pro_Build {
+                position: relative;
+                width: 620px;
+                max-width: 100%;
+                margin: auto;
+                padding: 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+                border: var(--Main_Div);
+                border-radius: 10px;
+                background: #141414e6;
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                box-shadow: 0 20px 60px #000000cc;
+                color: var(--Main_Text_Color);
+                font-size: 14px;
+                line-height: 20px;
+                transform: scale(0.9);
+                transition: transform 0.5s cubic-bezier(0,1,0,1);
+            }
+            .Cad_Pro_Open .Cad_Pro_Build {
+                transform: scale(1);
+            }
+            .Cad_Pro p, .Cad_Pro li, .Cad_Pro input, .Cad_Pro label, .Cad_Pro button, .Cad_Pro a {
+                font-size: 14px;
+            }
+            .Cad_Pro p {
+                cursor: default;
+            }
+            .Cad_Pro :focus-visible {
+                outline: 2px solid #ffffff;
+                outline-offset: 2px;
+            }
+            .Cad_Pro_Close {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                width: 40px;
+                height: 40px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: none;
+                border-radius: 50%;
+                background: none;
+            }
+            .Cad_Pro_Heading {
+                padding-right: 40px;
+                font-size: 20px;
+                font-weight: 600;
+            }
+            .Cad_Pro_Plans {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+                border: none;
+            }
+            .Cad_Pro_Plan {
+                padding: 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                border: var(--Main_Div);
+                border-radius: 10px;
+            }
+            .Cad_Pro_Plan_Main {
+                border-color: #4aa3ff;
+            }
+            .Cad_Pro_Plan h3 {
+                font-size: 14px;
+                font-weight: 600;
+            }
+            .Cad_Pro_Price b {
+                font-size: 30px;
+                line-height: 40px;
+                font-weight: 600;
+            }
+            .Cad_Pro_Plan ul {
+                flex: 1;
+                padding-left: 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                color: #d0d0d0;
+            }
+            .Cad_Pro_Button {
+                min-height: 40px;
+                padding: 0 20px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid #ffffff44;
+                border-radius: 20px;
+                background: var(--Main_UI_Background);
+                color: var(--Main_Text_Color);
+                font-weight: 600;
+                text-decoration: none;
+                cursor: var(--Main_Cursor);
+                transition: transform 0.2s;
+            }
+            .Cad_Pro_Button:active {
+                transform: scale(0.95);
+            }
+            .Cad_Pro_Button_Main {
+                border-color: #ffffff;
+                background: #ffffff;
+                color: #000000;
+            }
+            .Cad_Pro_Button:disabled {
+                opacity: 0.5;
+                cursor: default;
+            }
+            .Cad_Pro .Cad_Pro_Small {
+                grid-column: 1 / -1;
+                font-size: 12px;
+                color: #b0b0b0;
+            }
+            .Cad_Pro_Form {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                border: none;
+            }
+            .Cad_Pro_Form label {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+                color: #d0d0d0;
+            }
+            .Cad_Pro_Form input {
+                height: 40px;
+                padding: 0 10px;
+                border: 1px solid #ffffff44;
+                border-radius: 5px;
+                background: #00000080;
+                color: var(--Main_Text_Color);
+                font-size: 16px;
+                cursor: text;
+            }
+            .Cad_Pro_Row {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                border: none;
+            }
+            .Cad_Pro_Link {
+                min-height: 40px;
+                align-self: flex-start;
+                border: none;
+                background: none;
+                color: #8cc4ff;
+                text-decoration: none;
+            }
+            .Cad_Pro_Test {
+                padding: 10px;
+                border: 1px solid #ff9900;
+                border-radius: 5px;
+                color: #ffc266;
+            }
+            .Cad_Pro_Status:empty {
+                display: none;
+            }
+            .Cad_Pro_Status[data-kind="bad"] {
+                color: #ff9c94;
+            }
+            .Cad_Pro_Foot {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 0 20px;
+                border: none;
+                color: #b0b0b0;
+            }
+            .Cad_Pro .Cad_Pro_Small a {
+                font-size: 12px;
+                color: #b0b0b0;
+            }
+            .Cad_Pro_Foot a {
+                min-height: 40px;
+                display: inline-flex;
+                align-items: center;
+                color: #b0b0b0;
+            }
+            .Cad_Pro_Account {
+                flex: 1 1 auto;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 0 10px;
+                overflow-wrap: anywhere;
+            }
+            @media (max-width: 520px) {
+                .Cad_Pro_Plans {
+                    grid-template-columns: 1fr;
+                }
+                .Cad_Pro_Plan_Main {
+                    order: -1;
+                }
+            }
+        </style>
+
+        <script src="xuan-cad-config.js"></script>
+        <script aria-label="Cad_Pro_Script">
+            (function () {
+                'use strict';
+                var CFG = window.EDGE_CAD_PRO || {}, KEY = 'edgecad.account', root = document.querySelector('.Cad_Pro');
+                var $ = function (s) { return root.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
+                var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), open = !!(CFG.server && CFG.firebaseKey) && (!CFG.test || local);
+                var opener = document.querySelector('.Cad_Page_Pro_Button'), me = null, plan = null, wantsToBuy = false, working = false, resetCode = '';
+                try { me = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { me = null; }
+
+                // ---------- account (the same one as in the Xuan CAD app) ----------
+                var WORDS = {
+                    EMAIL_EXISTS: 'That email already has an account. Sign in instead.', INVALID_LOGIN_CREDENTIALS: 'That email or password is not right.', EMAIL_NOT_FOUND: 'That email or password is not right.', INVALID_PASSWORD: 'That email or password is not right.',
+                    INVALID_EMAIL: 'Check the email address.', MISSING_EMAIL: 'Enter your email address first.', MISSING_PASSWORD: 'Enter your password.', WEAK_PASSWORD: 'Use a password with at least 6 characters.', INVALID_OOB_CODE: 'That link was already used or replaced by a newer one. Use the newest email.', EXPIRED_OOB_CODE: 'That link is too old. Ask for a new one.', TOO_MANY_ATTEMPTS_TRY_LATER: 'Too many tries. Wait a few minutes and try again.'
+                };
+                function save() { try { if (me) localStorage.setItem(KEY, JSON.stringify(me)); else localStorage.removeItem(KEY); } catch (e) { /* storage blocked: signed in until the page closes */ } }
+                async function google(url, body, form) {
+                    var r, d;
+                    try { r = await fetch(url + '?key=' + encodeURIComponent(CFG.firebaseKey), { method: 'POST', headers: { 'content-type': form ? 'application/x-www-form-urlencoded' : 'application/json' }, body: form ? new URLSearchParams(body).toString() : JSON.stringify(body) }); d = await r.json(); }
+                    catch (e) { throw new Error('No connection. Check the internet and try again.'); }
+                    if (!r.ok) { var c = String(d.error && d.error.message || '').split(' ')[0], x = new Error(WORDS[c] || 'Sign-in did not work. Try again.'); x.code = c; throw x; }
+                    return d;
+                }
+                var account = function (what, body) { return google('https://identitytoolkit.googleapis.com/v1/accounts:' + what, body); };
+                function keep(id, refresh, secs) {
+                    var c = {}; try { c = JSON.parse(decodeURIComponent(escape(atob(id.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))))); } catch (e) { /* checked by the server */ }
+                    me = { email: c.email || '', refresh: refresh, token: id, until: Date.now() + (+secs || 3600) * 1000, verified: !!c.email_verified }; save();
+                }
+                async function token(force) {
+                    if (force || me.until - Date.now() < 120000) {
+                        try { var d = await google('https://securetoken.googleapis.com/v1/token', { grant_type: 'refresh_token', refresh_token: me.refresh }, true); keep(d.id_token, d.refresh_token, d.expires_in); }
+                        catch (e) { if (e.code) { me = null; save(); throw new Error('Please sign in again.'); } throw e; }
+                    }
+                    return me.token;
+                }
+                async function api(method, path, body) {
+                    var t = await token(), r, d;
+                    try { r = await fetch(CFG.server + path, { method: method, headers: { authorization: 'Bearer ' + t, 'content-type': 'application/json' }, body: method === 'POST' ? JSON.stringify(body || {}) : undefined }); d = await r.json(); }
+                    catch (e) { throw new Error('Xuan CAD can’t be reached right now. Try again in a minute.'); }
+                    if (!r.ok) { var x = new Error(d.error && d.error.message || 'That did not work. Try again.'); x.code = d.error && d.error.code; throw x; }
+                    return d;
+                }
+
+                // ---------- the window ----------
+                function say(text, bad) { var s = $('.Cad_Pro_Status'); s.textContent = text || ''; s.dataset.kind = bad ? 'bad' : ''; }
+                function show(view) {
+                    $$('[data-view]').forEach(function (v) { v.hidden = v.dataset.view !== view; });
+                    $('.Cad_Pro_Heading').textContent = { plans: 'Choose your plan', account: 'Your Xuan CAD account', verify: 'Confirm your email', reset: 'Choose a new password', active: 'You have Xuan CAD Pro' }[view];
+                    $$('[data-email]').forEach(function (e) { e.textContent = me ? me.email : ''; });
+                    $('.Cad_Pro_Account').hidden = !me;
+                    if (view === 'active') {
+                        var day = plan.until ? new Date(plan.until).toLocaleDateString([], { year: 'numeric', month: 'long', day: 'numeric' }) : '';
+                        $('[data-plan]').textContent = plan.ending ? 'Your Pro plan is cancelled. You keep it until ' + day + '.' : 'Your plan is active: $30 per month.' + (day ? ' It renews on ' + day + '.' : '');
+                    }
+                    var buy = $('[data-do=buy]');
+                    panel();
+                    buy.disabled = !open; buy.textContent = !open ? 'Opens soon' : plan && /past_due|unpaid/.test(plan.status) ? 'Update your card' : 'Get Pro';
+                }
+
+                // ---------- the side panel ----------
+                var paying = /[?&]pro=/.test(location.search); // back from Stripe: only its answer counts, not an older one that arrives late
+                var side = document.querySelector('.Cad_Side'), S = function (q) { return side.querySelector(q); }, key = '', keyFor = '', shownKey = false, asking = false;
+                function tell(text, bad) { var s = S('.Cad_Side_Status'); s.textContent = text || ''; s.dataset.kind = bad ? 'bad' : ''; }
+                function drawKey() { S('.Cad_Side_Code').textContent = !key ? 'Getting your key…' : shownKey ? key : 'XUAN-•••••-•••••-•••••-•••••-' + key.slice(-5); S('[data-side=reveal]').textContent = shownKey ? 'Hide' : 'Show'; S('[data-side=reveal]').disabled = S('[data-side=copy]').disabled = S('[data-side=fresh]').disabled = !key; }
+                function panel() {
+                    var pro = !!(me && me.verified && plan && plan.pro), main = S('[data-side=main]'), second = S('[data-side=second]');
+                    if (!pro || keyFor !== me.email) { key = ''; keyFor = ''; shownKey = false; }
+                    S('.Cad_Side_Key').hidden = !pro;
+                    S('.Cad_Side_Plan').textContent = !open ? 'Pro opens soon. It adds Xuan AI, powered by Claude, to Xuan CAD.' : pro ? (plan.ending ? 'Cancelled. Pro stays on until ' : 'Active. Renews on ') + new Date(plan.until).toLocaleDateString([], { month: 'long', day: 'numeric' }) + '.' : me && me.verified && !plan ? 'Checking your plan…' : me ? 'Signed in as ' + me.email + '. Get Pro to see your key here.' : 'Get Pro, or sign in, to see your Pro key here. The key turns on Xuan AI in the app.';
+                    main.textContent = !open ? 'Opens soon' : pro ? 'Manage plan' : 'Get Pro'; main.disabled = !open; main.classList.toggle('Cad_Side_Button_Main', !pro);
+                    second.hidden = !open || !!me; second.textContent = 'Sign in';
+                    drawKey();
+                    if (pro && !key && !asking) getKey(false);
+                }
+                async function getKey(fresh) {
+                    asking = true; var who = me.email;
+                    try { var k = (await api('POST', '/key', { fresh: fresh })).key; if (me && me.email === who) { key = k; keyFor = who; if (fresh) tell('New key ready. The old one no longer works.'); else if (S('.Cad_Side_Status').dataset.kind === 'bad') tell(''); } }
+                    catch (e) { tell(e.message, true); }
+                    asking = false; if (key || !me) panel(); else S('.Cad_Side_Code').textContent = 'Your key did not load. Reload the page to try again.';
+                }
+                function slide(on) { side.classList.toggle('Cad_Side_Open', on); S('.Cad_Side_Toggle').setAttribute('aria-expanded', String(on)); }
+                S('.Cad_Side_Toggle').addEventListener('click', function () { slide(!side.classList.contains('Cad_Side_Open')); });
+                side.addEventListener('click', async function (e) {
+                    var b = e.target.closest('[data-side]'); if (!b) return;
+                    var what = b.dataset.side;
+                    if (what === 'reveal') { shownKey = !shownKey; drawKey(); }
+                    else if (what === 'copy') {
+                        try { await navigator.clipboard.writeText(key); tell('Copied.'); }
+                        catch (x) { shownKey = true; drawKey(); getSelection().selectAllChildren(S('.Cad_Side_Code')); tell('Press Ctrl+C to copy the key.'); }
+                    }
+                    else if (what === 'fresh') { if (confirm('Make a new Pro key? The old one stops working on every tablet that uses it.')) getKey(true); }
+                    else { opener = b; openWindow(); if (what === 'second') { show('account'); $('input[name=email]').focus(); } }
+                });
+                if (innerWidth < 900) slide(false); // on a phone or an upright tablet it would cover the page
+
+                function home() { if (plan && plan.pro) show('active'); else { show('plans'); if (plan && /past_due|unpaid/.test(plan.status)) say('Your last payment did not go through. Update your card to use Xuan AI again.', true); } }
+                function openWindow() { root.hidden = false; say(''); home(); void root.offsetWidth; root.classList.add('Cad_Pro_Open'); $('.Cad_Pro_Close').focus(); refresh(); }
+                function closeWindow() { root.classList.remove('Cad_Pro_Open'); wantsToBuy = false; setTimeout(function () { if (!root.classList.contains('Cad_Pro_Open')) root.hidden = true; }, 200); opener.focus(); }
+                async function refresh() {
+                    if (paying || !open || !me || !me.verified) return;
+                    try { plan = (await api('GET', '/usage')).plan; panel(); if (!working && !root.hidden && !$('[data-view=plans]').hidden) home(); } catch (e) { if (!me) home(); else tell(e.message, true); }
+                }
+                async function buy() {
+                    if (!me) { wantsToBuy = true; show('account'); $('input[name=email]').focus(); return; }
+                    if (!me.verified) { wantsToBuy = true; show('verify'); return; }
+                    say('Opening secure checkout…');
+                    try { location.href = (await api('POST', '/subscribe')).url; }
+                    catch (e) { if (e.code === 'already') { plan = (await api('POST', '/sync')).plan; say(''); home(); return; } if (e.code === 'verify') { me.verified = false; save(); show('verify'); } throw e; }
+                }
+                async function signedIn() {
+                    if (!me.verified) { show('verify'); return; }
+                    plan = (await api('GET', '/usage')).plan;
+                    if (plan.pro || !wantsToBuy) home(); else await buy();
+                }
+                // The links in our emails: they open this page, or are pasted into it
+                async function confirmEmail(code) {
+                    await account('update', { oobCode: code });
+                    if (me) await token(true);
+                    if (me && me.verified) { await signedIn(); say('Your email is confirmed.'); } else { show('account'); say('Your email is confirmed. Sign in to go on.'); }
+                }
+                var DO = {
+                    link: async function () {
+                        var box = $('input[name=link]'), m = /[?&]oobCode=([^&#\s]+)/.exec(box.value);
+                        if (!m) throw new Error('That is not the whole link. In the email, right-click the link and choose Copy link address.');
+                        await confirmEmail(decodeURIComponent(m[1])); box.value = '';
+                    },
+                    emailLink: confirmEmail,
+                    newpass: async function () {
+                        var box = $('input[name=newpass]');
+                        if (box.value.length < 6) throw new Error(WORDS.WEAK_PASSWORD);
+                        await account('resetPassword', { oobCode: resetCode, newPassword: box.value });
+                        box.value = ''; resetCode = ''; me = null; plan = null; save(); show('account'); say('Your new password is saved. Sign in with it.');
+                    },
+                    buy: buy,
+                    signin: async function (f) { var d = await account('signInWithPassword', { email: f.email.value.trim(), password: f.password.value, returnSecureToken: true }); keep(d.idToken, d.refreshToken, d.expiresIn); f.password.value = ''; await signedIn(); },
+                    create: async function () { var f = $('form').elements, d = await account('signUp', { email: f.email.value.trim(), password: f.password.value, returnSecureToken: true }); keep(d.idToken, d.refreshToken, d.expiresIn); f.password.value = ''; await account('sendOobCode', { requestType: 'VERIFY_EMAIL', idToken: me.token }); show('verify'); },
+                    forgot: async function () { await account('sendOobCode', { requestType: 'PASSWORD_RESET', email: $('form').elements.email.value.trim() }); say('If that email has an account, a link to set a new password is on its way.'); },
+                    verified: async function () { await token(true); if (!me.verified) throw new Error('Not confirmed yet. Open the link in the email first.'); await signedIn(); },
+                    resend: async function () { await account('sendOobCode', { requestType: 'VERIFY_EMAIL', idToken: await token() }); say('Sent.'); },
+                    manage: async function () { say('Opening…'); location.href = (await api('POST', '/portal')).url; },
+                    signout: function () { me = null; plan = null; save(); home(); },
+                    'delete': async function () {
+                        if (!confirm('Delete your Xuan CAD account?' + (plan && plan.pro ? ' Xuan CAD Pro stops right away, without a refund.' : '') + ' This can’t be undone. Your drawings stay on your tablet.')) return;
+                        await api('POST', '/delete'); me = null; plan = null; save(); home(); say('Your account is deleted.');
+                    }
+                };
+                async function act(name, arg) {
+                    if (working) return; working = true; say('');
+                    var bs = $$('button[data-do], button[type=submit]'); bs.forEach(function (b) { b.disabled = true; });
+                    try { await DO[name](arg); } catch (e) { if (!me && name !== 'newpass') show('account'); say(e.message, true); }
+                    working = false; bs.forEach(function (b) { b.disabled = b.dataset.do === 'buy' && !open; });
+                }
+                root.addEventListener('click', function (e) { var b = e.target.closest('[data-do]'); if (b) act(b.dataset.do); else if (e.target === root) closeWindow(); });
+                $('form').addEventListener('submit', function (e) { e.preventDefault(); act('signin', e.target.elements); });
+                $('.Cad_Pro_Close').addEventListener('click', closeWindow);
+                document.addEventListener('keydown', function (e) {
+                    if (root.hidden) return;
+                    if (e.key === 'Escape') closeWindow();
+                    if (e.key === 'Tab') { // keep the keyboard inside the window
+                        var f = $$('button, a, input').filter(function (x) { return x.offsetParent && !x.disabled; }), first = f[0], last = f[f.length - 1];
+                        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+                    }
+                });
+                opener.addEventListener('click', function () { opener = this; openWindow(); });
+                $('.Cad_Pro_Test').hidden = !(open && CFG.test);
+
+                $('input[name=link]').addEventListener('keydown', function (e) { if (e.key === 'Enter') act('link'); });
+                $('input[name=newpass]').addEventListener('keydown', function (e) { if (e.key === 'Enter') act('newpass'); });
+
+                panel(); refresh();
+
+                // opened from an email
+                var q = new URLSearchParams(location.search), code = q.get('oobCode');
+                if (code && CFG.firebaseKey) {
+                    history.replaceState(null, '', location.pathname); openWindow();
+                    if (q.get('mode') === 'resetPassword') { resetCode = code; show('reset'); $('input[name=newpass]').focus(); }
+                    else { show(me ? 'verify' : 'account'); say('Confirming your email…'); act('emailLink', code); }
+                }
+
+                // back from Stripe
+                var back = new URLSearchParams(location.search).get('pro');
+                if (back) {
+                    history.replaceState(null, '', location.pathname); openWindow();
+                    if (open && me) (async function () {
+                        working = true;
+                        try {
+                            for (var i = 0; i < 5; i++) { // Stripe can need a few seconds
+                                if (back === 'done') say('Payment received. Turning on Pro…');
+                                plan = (await api('POST', '/sync')).plan;
+                                if (plan.pro || back !== 'done') break;
+                                await new Promise(function (r) { setTimeout(r, 2000); });
+                            }
+                            say(''); home();
+                            if (back === 'done') { if (plan.pro) { closeWindow(); slide(true); tell('Welcome to Pro! Copy your key, then paste it in the start window of Xuan CAD.'); } else say('Your payment is still being confirmed. Check here again in a few minutes.', true); }
+                        } catch (e) { say(e.message, true); }
+                        working = paying = false; panel();
+                    })(); else paying = false;
+                }
+            })();
+        </script>
+    </div>
+
+</body>
+</html>

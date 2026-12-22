@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xuan CAD Terms</title>
+    <meta name="description" content="Terms for Xuan CAD, Xuan AI and the Xuan CAD Pro subscription.">
+
+    <style aria-label="Sozin-X_Style_Manager">
+    :root {
+        --Sozin_Main_Page_Background: #000;
+        --Glass: #79797933;
+        --Line: #ffffff2e;
+        --Text: #ffffff;
+        --Text_Dim: #c4c8cc;
+        --Accent: #ff4444;
+        --Good: #7fe0a0;
+        --Radius: 5px;
+    }
+    @font-face {
+        font-family: 'SozinReadFont';
+        font-weight: 400;
+        font-display: swap;
+        src: url('/Fonts/geist-font-v1.9.2/geist-font/Geist/webfonts/Geist-Regular.woff2') format('woff2');
+    }
+    @font-face {
+        font-family: 'SozinReadFont';
+        font-weight: 600;
+        font-display: swap;
+        src: url('/Fonts/geist-font-v1.9.2/geist-font/Geist/webfonts/Geist-SemiBold.woff2') format('woff2');
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { background: var(--Sozin_Main_Page_Background); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { color: var(--Text); font: 400 16px/1.6 'SozinReadFont', system-ui, sans-serif; overflow-wrap: break-word; }
+    a { color: var(--Text); text-underline-offset: 3px; }
+    a:hover { color: var(--Accent); }
+    :focus-visible { outline: 2px solid var(--Text); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+
+    .Golf_Doc_Header {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        min-height: 220px;
+        padding: 70px 20px 20px;
+        background: linear-gradient(to bottom, #00000066, #000000), url('Images/Apps/Edge_CAD/edge-cad-render.jpg') center 60% / cover no-repeat;
+    }
+    .Golf_Doc_Header_Build { width: 100%; max-width: 640px; margin: 0 auto; }
+    .Golf_Doc_Build { width: 100%; max-width: 680px; margin: 0 auto; }
+    .Golf_Doc_Name { white-space: nowrap; }
+    .Golf_Doc_Back {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        padding: 0 14px;
+        border: 1px solid var(--Line);
+        border-radius: var(--Radius);
+        background: #00000080;
+        font-size: 14px;
+        text-decoration: none;
+    }
+    h1 { font-size: 32px; line-height: 1.2; font-weight: 600; text-wrap: balance; }
+    .Golf_Doc_Sub { margin-top: 6px; color: var(--Text_Dim); font-size: 14px; }
+    .Golf_Doc_Build { padding: 20px 20px 70px; }
+    h2 { margin: 40px 0 10px; font-size: 20px; line-height: 1.3; font-weight: 600; scroll-margin-top: 20px; }
+    h3 { margin: 20px 0 4px; font-size: 16px; font-weight: 600; }
+    p + p, ul + p, ol + p { margin-top: 10px; }
+    #confirm { margin-top: 20px; }
+    ul, ol { margin: 10px 0 0; padding-left: 22px; }
+    li { margin-top: 6px; }
+    li::marker { color: var(--Text_Dim); }
+    strong { font-weight: 600; }
+
+    .Golf_Doc_Panel { margin-top: 20px; padding: 20px; border: 1px solid var(--Line); border-radius: var(--Radius); background: var(--Glass); }
+    .Golf_Doc_Panel > h2:first-child { margin-top: 0; }
+    label { display: block; margin-top: 16px; font-size: 14px; color: var(--Text_Dim); }
+    input, textarea {
+        display: block;
+        width: 100%;
+        min-height: 46px;
+        margin-top: 6px;
+        padding: 10px 12px;
+        border: 1px solid var(--Line);
+        border-radius: var(--Radius);
+        background: #00000080;
+        color: var(--Text);
+        font: inherit;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    button {
+        min-height: 46px;
+        margin: 20px 10px 0 0;
+        padding: 0 20px;
+        border: 1px solid var(--Line);
+        border-radius: var(--Radius);
+        background: var(--Glass);
+        color: var(--Text);
+        font: 600 16px 'SozinReadFont', system-ui, sans-serif;
+        cursor: pointer;
+    }
+    button:hover { border-color: var(--Text); }
+    button:disabled { opacity: 0.5; cursor: default; }
+    button.Golf_Doc_Danger { border-color: #c62828; background: #c62828; }
+    .Golf_Doc_Status { margin-top: 16px; font-weight: 600; }
+    .Golf_Doc_Status[data-kind="bad"] { color: #ff9c94; }
+    .Golf_Doc_Status[data-kind="good"] { color: var(--Good); }
+    </style>
+</head>
+<body>
+    <header class="Golf_Doc_Header">
+        <a class="Golf_Doc_Back" href="xuan-cad.html">Back to Xuan CAD</a>
+        <div class="Golf_Doc_Header_Build">
+            <h1><span class="Golf_Doc_Name">Xuan CAD</span> Terms</h1>
+            <p class="Golf_Doc_Sub">Effective December 21, 2026</p>
+        </div>
+    </header>
+    <main class="Golf_Doc_Build">
+
+        <p>These terms cover Xuan CAD, Xuan AI and the Xuan CAD Pro subscription, made by Sozin - X. "We" means Sozin - X. By making an account or subscribing, you agree to them.</p>
+
+        <h2 id="pro">Xuan CAD Pro</h2>
+        <ul>
+            <li>Pro costs <strong>$30 US per month</strong>, plus any tax that applies, and unlocks Xuan AI. Drawing, physics and particle simulations are free without it.</li>
+            <li>Your card is charged when you subscribe and again every month <strong>until you cancel</strong>.</li>
+            <li>Xuan AI has an hourly and a weekly usage limit for each person, shown in the app's Usage window. When you reach one, Xuan AI pauses until it resets. Unused usage doesn't carry over.</li>
+            <li>Pro belongs to one person and one account. Don't share or resell it.</li>
+            <li>If we change the price, we'll email you before it affects you, so you can cancel first.</li>
+        </ul>
+
+        <h2 id="cancel">Cancelling and refunds</h2>
+        <ul>
+            <li>Cancel any time: open <a href="xuan-cad.html">Xuan CAD</a>, tap <strong>Get Xuan CAD Pro</strong>, sign in, and choose <strong>Manage subscription</strong>. You keep Pro until the end of the month you paid for, and you aren't charged again.</li>
+            <li>We don't refund part of a month, except where the law gives you that right. If you were charged by mistake or Xuan AI didn't work for you, write to us below.</li>
+        </ul>
+
+        <h2 id="ai">Using Xuan AI</h2>
+        <ul>
+            <li>Xuan AI is powered by Claude and <strong>can make mistakes</strong> in drawings, calculations, research and prices. Check its work before you rely on it.</li>
+            <li>The simulations are 2D and approximate. Anything where a mistake could hurt someone or cause damage must be checked by a qualified engineer before it is built or used.</li>
+            <li>Don't use Xuan AI for anything illegal or harmful, or to get around its limits. You also need to follow <a href="https://www.anthropic.com/legal/aup" rel="noopener">Anthropic's usage policy</a>. We can close accounts that don't.</li>
+            <li>You must be at least 18 to make an account.</li>
+        </ul>
+
+        <h2 id="yours">Your work</h2>
+        <p>Your drawings, and what Xuan AI makes for you, are yours as far as the law allows. We don't claim any rights to them.</p>
+
+        <h2 id="service">The service</h2>
+        <p>Xuan AI needs the internet and other companies' services, so it may sometimes be unavailable. Xuan CAD is provided as it is, without a promise that it will be free of errors. As far as the law allows, the most we owe you for any claim is what you paid for Pro in the last 12 months. Nothing here takes away rights that the law gives you.</p>
+
+        <h2 id="changes">Changes to these terms</h2>
+        <p>If we change these terms, we'll update this page and its date. If a change affects what you pay for, we'll email you before it starts.</p>
+
+        <section class="Golf_Doc_Panel" aria-labelledby="contact">
+            <h2 id="contact">Contact us</h2>
+            <p>Send a question or request here. Only the developer can read it.</p>
+            <p id="email-line" hidden>Or email <a id="email-link"></a>.</p>
+            <form id="question-form" novalidate>
+                <label>Your email address
+                    <input name="contact" type="email" autocomplete="email" maxlength="120" required>
+                </label>
+                <label>Your question or request
+                    <textarea name="message" maxlength="980"></textarea>
+                </label>
+                <button type="submit">Send</button>
+                <p class="Golf_Doc_Status" id="question-status" role="status"></p>
+            </form>
+        </section>
+    </main>
+
+    <script aria-label="Cad_Doc_Script">
+    // Where the form is sent: the same private request inbox as Green Golf (messages start with "Xuan CAD:").
+    const DATABASE = 'https://global-golf-olympics-default-rtdb.firebaseio.com';
+    // Want to show an email too? Put it between the quotes and it appears on this page.
+    const CONTACT_EMAIL = '';
+
+    const $ = id => document.getElementById(id);
+    function say(id, text, kind) { $(id).textContent = text; $(id).dataset.kind = kind || ''; }
+    if (CONTACT_EMAIL) {
+        $('email-link').href = 'mailto:' + CONTACT_EMAIL;
+        $('email-link').textContent = CONTACT_EMAIL;
+        $('email-line').hidden = false;
+    }
+
+    // Leaves a note that only the developer can read.
+    async function sendRequest(kind, contact, userName, message) {
+        const body = { kind, contact, sentMs: { '.sv': 'timestamp' } };
+        message = 'Xuan CAD: ' + (message || '');
+        if (userName) body.userName = userName;
+        if (message) body.message = message;
+        const id = crypto.randomUUID();
+        const reply = await fetch(DATABASE + '/privacyRequests/' + id + '.json', { method: 'PUT', body: JSON.stringify(body) });
+        if (!reply.ok) throw new Error('refused');
+    }
+    function requestForm(formId, statusId, kind) {
+        $(formId).addEventListener('submit', async e => {
+            e.preventDefault();
+            const form = e.target, button = form.querySelector('button'), f = form.elements;
+            const contact = f.contact.value.trim();
+            if (contact.length < 5) { say(statusId, 'Enter an email address we can reply to.', 'bad'); f.contact.focus(); return; }
+            button.disabled = true;
+            say(statusId, 'Sending...');
+            try {
+                await sendRequest(kind, contact, f.userName ? f.userName.value.trim() : '', f.message ? f.message.value.trim() : '');
+                form.reset();
+                say(statusId, kind === 'delete' ? 'Request sent. We\'ll reply to ' + contact + '.' : 'Message sent. We\'ll reply to ' + contact + '.', 'good');
+            } catch (_) {
+                say(statusId, 'That didn\'t send. Check your connection and try again.', 'bad');
+            }
+            button.disabled = false;
+        });
+    }
+
+    requestForm('question-form', 'question-status', 'question');
+    </script>
+</body>
+</html>

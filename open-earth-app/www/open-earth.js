@@ -15,14 +15,18 @@
 (function () {
     'use strict';
 
-    var GOOGLE_MAPS_KEY = '';
-    var CESIUM_ION_TOKEN = '';
+    // the tablet app's build puts the key from the GitHub secret OPEN_EARTH_GOOGLE_MAPS_KEY (or OPEN_EARTH_CESIUM_TOKEN)
+    // into cesium-local.js, so Google's scanned 3D cities show by default. Never type a key into this file.
+    var BUILT_IN = window.OPEN_EARTH_KEYS || {};
+    var GOOGLE_MAPS_KEY = BUILT_IN.google || '';
+    var CESIUM_ION_TOKEN = BUILT_IN.ion || ''; // ion: Cesium OSM Buildings (3D Tiles); Google key: Google 3D
 
     // a key pasted into the app's own "Google 3D" box is kept in this browser only
+    // the token box was taken out of the app: only the key built in by GitHub is used
     var KEY_NAME = 'Open_Earth_3D_Key', savedKey = '';
-    try { savedKey = localStorage.getItem(KEY_NAME) || ''; } catch (e) { /* storage is switched off */ }
-    if (!GOOGLE_MAPS_KEY && !CESIUM_ION_TOKEN && savedKey) {
-        if (/^AIza/.test(savedKey)) { GOOGLE_MAPS_KEY = savedKey; } else { CESIUM_ION_TOKEN = savedKey; }
+    try { localStorage.removeItem(KEY_NAME); } catch (e) { /* storage is switched off */ }
+    if (savedKey) {
+        if (/^AIza/.test(savedKey)) { GOOGLE_MAPS_KEY = GOOGLE_MAPS_KEY || savedKey; } else { CESIUM_ION_TOKEN = CESIUM_ION_TOKEN || savedKey; }
     }
 
     // the app build copies Cesium next to this file and sets OPEN_EARTH_CESIUM; otherwise it comes from the internet
@@ -44,7 +48,6 @@
     var credits = win.querySelector('.Open_Earth_Credits');
     var help = win.querySelector('.Open_Earth_Help');
     var compassNeedle = win.querySelector('.Open_Earth_Compass_Needle');
-    var tiltButton = win.querySelector('.Open_Earth_Tilt_Button');
     var searchInput = win.querySelector('.Open_Earth_Search input');
 
     // tablets and phones have far less graphics memory than a PC; "lite" graphics (Settings) uses even less
@@ -52,6 +55,10 @@
     var LITE = false;
     try { LITE = localStorage.getItem('Open_Earth_Graphics') === 'lite'; } catch (e) { /* storage is switched off */ }
     var MSAA = MOBILE || LITE ? 1 : 2;
+    // building look (Layers): 'gray' (default) = plain gray 3D buildings from map data, no scans or roof photos;
+    // 'detailed' = photo roofs, drawn walls and the laser-scan cities
+    var GRAY = true;
+    try { GRAY = localStorage.getItem('Open_Earth_Buildings') !== 'detailed'; } catch (e) { /* storage is switched off */ }
 
     var C = null;            // the Cesium library
     var widget = null, scene = null, camera = null;
@@ -322,7 +329,15 @@
     };
     var pixelSize = function (distance) { return distance * 2 * Math.tan(camera.frustum.fovy / 2) / box.clientHeight; };
 
+    // the last camera pose that was all real numbers: a turn that goes wrong (for example around a point
+    // in space with the wheel button) puts the camera back here instead of stopping the 3D Earth
+    var goodPose = null;
+    var poseOk = function (p) { return isFinite(p.lon) && isFinite(p.lat) && isFinite(p.h) && isFinite(p.heading) && isFinite(p.pitch); };
     var apply = function () {
+        if (!poseOk(pose)) {
+            if (!goodPose) { return; }
+            pose.lon = goodPose.lon; pose.lat = goodPose.lat; pose.h = goodPose.h; pose.heading = goodPose.heading; pose.pitch = goodPose.pitch;
+        }
         pose.lat = clamp(pose.lat, -89.5 * RAD, 89.5 * RAD);
         pose.lon = C.Math.negativePiToPi(pose.lon);
         pose.heading = C.Math.zeroToTwoPi(pose.heading);
@@ -333,6 +348,7 @@
         }
         pose.h = clamp(pose.h, -450, CEILING);
         camera.setView({ destination: C.Cartesian3.fromRadians(pose.lon, pose.lat, pose.h), orientation: { heading: pose.heading, pitch: pose.pitch, roll: 0 } });
+        goodPose = { lon: pose.lon, lat: pose.lat, h: pose.h, heading: pose.heading, pitch: pose.pitch };
         scene.requestRender();
         viewChanged();
     };
@@ -399,13 +415,15 @@
     };
     // turn and tilt around world point T
     var MAX_TILT = -1.5 * RAD;
+    var steep = function () { return -PI / 2; };
     var orbit = function (turn, tilt, T) {
+        if (!T || !isFinite(T.x) || !isFinite(T.y) || !isFinite(T.z) || length(T) < 1000) { return; }
         var v = view(pose), up = C.Ellipsoid.WGS84.geodeticSurfaceNormal(T), away = sub(v.pos, T);
         tilt = clamp(tilt, -PI / 2 - pose.pitch, Math.max(0, MAX_TILT - pose.pitch));
         var pos = spin(away, v.right, tilt), dir = spin(v.dir, v.right, tilt), right = v.right;
         if (tilt > 0) { // stop before the camera goes into the ground
-            var g = C.Cartographic.fromCartesian(mix(T, 1, pos, 1)), low = surfaceHeight(g.longitude, g.latitude);
-            if (low !== undefined && g.height < low + FLOOR + 1) { pos = away; dir = v.dir; }
+            var g = C.Cartographic.fromCartesian(mix(T, 1, pos, 1)), low = g ? surfaceHeight(g.longitude, g.latitude) : undefined;
+            if (!g || (low !== undefined && g.height < low + FLOOR + 1)) { pos = away; dir = v.dir; }
         }
         poseFrom(pose, mix(T, 1, spin(pos, up, -turn), 1), spin(dir, up, -turn), spin(right, up, -turn));
     };
@@ -496,7 +514,8 @@
             drag.T = pick(at.x, at.y);
             drag.d = drag.T ? C.Cartesian3.distance(drag.T, camera.positionWC) : Math.max(50, pose.h);
         }
-        else if (kind === 'orbit') { drag.T = pivotAt(at.x, at.y); }
+        // out in space there is no ground under an empty patch of sky: turn around the globe instead
+        else if (kind === 'orbit') { drag.T = pose.h > 1e6 ? pivotOrSpace(at.x, at.y) : pivotAt(at.x, at.y); }
         else if (kind === 'right') { drag.T = pivotOrSpace(at.x, at.y); }
     };
     var panTo = function (x, y) {
@@ -518,7 +537,7 @@
         } else if (drag.kind === 'orbit') { orbit(dx * 0.006, dy * 0.005, drag.T); }
         else if (drag.kind === 'look') {
             var k = camera.frustum.fovy / box.clientHeight;
-            pose.heading -= dx * k; pose.pitch = clamp(pose.pitch + dy * k, -PI / 2, 85 * RAD);
+            pose.heading -= dx * k; pose.pitch = clamp(pose.pitch + dy * k, steep(), 85 * RAD);
         } else if (drag.kind === 'right') {
             if (!drag.axis) { drag.axis = Math.abs(at.x - drag.sx) > Math.abs(at.y - drag.sy) * 1.5 ? 'turn' : 'zoom'; }
             if (drag.axis === 'turn') { orbit(dx * 0.006, 0, drag.T); }
@@ -555,14 +574,19 @@
                 if (fingers.size === 2) { endDrag(); throwing = null; startPinch(); return; }
                 if (fingers.size > 2) { return; }
             }
-            if (!drag) { startDrag(e, at); }
+            if (e.button === 1) { e.preventDefault(); }
+            if (!drag) {
+                try { startDrag(e, at); } catch (x) { drag = null; box.classList.remove('Open_Earth_Grabbing'); }
+            }
         });
         box.addEventListener('pointermove', function (e) {
             if (!ready) { return; }
             var at = place(e);
             cursor = e.pointerType === 'touch' ? null : at;
             if (fingers.has(e.pointerId)) { fingers.set(e.pointerId, at); if (pinch && fingers.size >= 2) { movePinch(); return; } }
-            if (drag && drag.id === e.pointerId) { moveDrag(at); } else { statusSoon(); }
+            if (drag && drag.id === e.pointerId) {
+                try { moveDrag(at); } catch (x) { endDrag(); apply(); } // a bad step ends the drag, the Earth keeps going
+            } else { statusSoon(); }
         });
         var up = function (e) {
             if (!ready) { return; }
@@ -721,6 +745,7 @@
         return Math.abs(m) >= 10000 ? Math.round(m / 1000).toLocaleString('en-US') + ' km' : Math.round(m).toLocaleString('en-US') + ' m';
     };
     var updateStatus = function () {
+        if (tiltButton) { tiltButton.textContent = pose.pitch > -80 * RAD ? '2D' : '3D'; }
         statusWanted = false;
         var at = { longitude: pose.lon, latitude: pose.lat }, elevation;
         if (cursor && !drag) {
@@ -730,7 +755,6 @@
         statusText.textContent = degrees(at.latitude, 'N', 'S') + '  ' + degrees(at.longitude, 'E', 'W') +
             (elevation !== undefined && pose.h < 2e6 ? '  \u00b7  Elevation: ' + metres(elevation) : '') + '  \u00b7  Camera: ' + metres(pose.h);
         compassNeedle.style.transform = 'rotate(' + (-pose.heading / RAD) + 'deg)';
-        tiltButton.textContent = pose.pitch > -80 * RAD ? '2D' : '3D';
     };
 
     // =====================================================================
@@ -756,7 +780,7 @@
     // info = wall length, wall height, style + seed, colour
     // styles: 0 roof with photo, 1 house, 2 brick or stone, 3 glass, 4 warehouse, 6 plain (trim, machines), 7 siding, 8 parking deck, 9 concrete piers, 10 painted or metal roof
     var FS = [
-        'uniform sampler2D u_photo; uniform float u_hasPhoto;',
+        'uniform sampler2D u_photo; uniform float u_hasPhoto; uniform float u_gray;',
         'in vec2 v_st; flat in vec4 v_info; in vec3 v_ec; in vec3 v_n; in vec3 v_p; flat in vec3 v_up;',
         NOISE,
         // soft-edged bar between a and b; when it gets smaller than a pixel it blends to its average, so far walls do not flicker
@@ -769,6 +793,14 @@
         '    float sun = max(0.0, dot(n, normalize(vec3(-0.45, -0.70, 0.72))));',
         '    vec3 light = vec3(0.60, 0.635, 0.70) + vec3(0.54, 0.50, 0.42) * sun;', // blue shade, warm sun
         '    vec3 col = base; float u = v_st.x, v = v_st.y, len = v_info.x, H = v_info.y, wu = fwidth(u), wv = fwidth(v);',
+        // plain gray buildings: one soft gray, lit by the sun, roofs a little lighter than walls
+        '    if (u_gray > 0.5) {',
+        '        float up = dot(n, vec3(0.0, 0.0, 1.0));',
+        '        col = vec3(0.80, 0.81, 0.83) * (up > 0.7 ? 1.06 : 0.96);',
+        '        col *= 0.72 + 0.28 * smoothstep(-0.5, min(9.0, 3.0 + H * 0.2), v) + (up > 0.7 ? 0.28 : 0.0);',
+        '        out_FragColor = vec4(haze(col * (vec3(0.62, 0.64, 0.68) + vec3(0.46, 0.45, 0.42) * sun), d), 1.0);',
+        '        return;',
+        '    }',
         '    if (style < 0.5) {',
         '        vec2 uv = (v_st + 0.25) / 1.5;',
         '        vec3 photo = pow(texture(u_photo, clamp(uv, 0.002, 0.998)).rgb, vec3(0.87)) * 1.08;',
@@ -885,7 +917,7 @@
             this.command = new C.DrawCommand({
                 owner: this, primitiveType: C.PrimitiveType.TRIANGLES, vertexArray: this.va, shaderProgram: shader, renderState: renderState,
                 modelMatrix: this.matrix, boundingVolume: this.sphere, pass: C.Pass.OPAQUE,
-                uniformMap: { u_photo: function () { return me.photo || blankTexture; }, u_hasPhoto: function () { return me.photo ? 1 : 0; } }
+                uniformMap: { u_photo: function () { return me.photo || blankTexture; }, u_hasPhoto: function () { return me.photo ? 1 : 0; }, u_gray: function () { return GRAY ? 1 : 0; } }
             });
             this.mesh = null;
         }
@@ -1487,7 +1519,7 @@
         var shown = above < 5000;
         groves.forEach(function (s) { if (s.grove) { s.grove.show = shown; } });
         if (!shown) { return; }
-        var size = EARTH * Math.cos(here.lat) / 131072, fx = lonToX(here.lon, 17), fy = latToY(here.lat, 17), R0 = clamp(950 + above * 0.6, 950, 2000) * (LITE ? 0.55 : MOBILE ? 0.8 : 1), reach = Math.ceil(R0 / size), keep = new Set();
+        var size = EARTH * Math.cos(here.lat) / 131072, fx = lonToX(here.lon, 17), fy = latToY(here.lat, 17), R0 = clamp(950 + above * 0.6, 950, 2000) * (LITE ? 0.55 : MOBILE ? 0.8 : 1) * (pose.pitch < -80 * RAD ? 0.6 : 1), reach = Math.ceil(R0 / size), keep = new Set();
         groveQueue = [];
         for (var Y = Math.floor(fy) - reach; Y <= fy + reach; Y++) {
             for (var X = Math.floor(fx) - reach; X <= fx + reach; X++) {
@@ -1596,7 +1628,7 @@
         var matrix = C.Transforms.eastNorthUpToFixedFrame(C.Cartesian3.fromRadians(lon, lat, 0)), ground = function (u, v) { return readHeight(tile.grid, u * 256, v * 256); };
         var m = new Mesh(), list = tile.cells[cell.x + ',' + cell.y] || [];
         list.forEach(function (f, index) {
-            var scan = scans.byId.get(f.p.id), seed = hash((cell.X + f.x * 1e5) | 0, (cell.Y + f.y * 1e5) | 0);
+            var scan = GRAY ? null : scans.byId.get(f.p.id), seed = hash((cell.X + f.x * 1e5) | 0, (cell.Y + f.y * 1e5) | 0);
             if (scan && scan.p) {
                 if (!cell.level && scan.h < 9) { return; }
                 addScanned(m, { scan: scan, unit: scan.unit, x: lx(lonToX(scan.o[0] * RAD, 14) % 1), y: ly(latToY(scan.o[1] * RAD, 14) % 1), seed: seed, p: f.p, level: cell.level }, east / 2);
@@ -1634,6 +1666,7 @@
         return fetch(fill(PHOTO_URL, z, x, y)).then(function (r) { if (!r.ok) { throw new Error('no photo'); } return r.blob(); }).then(function (b) { return createImageBitmap(b); });
     };
     var loadRoofs = function (cell, zoom) {
+        if (GRAY) { cell.photoZoom = zoom; return; } // gray buildings need no roof photos
         photosBusy++;
         cell.photoZoom = zoom;
         var n = Math.pow(2, zoom - 16), size = zoom === 19 ? 2048 : zoom === 18 ? 1024 : 512, px = size / (n * 1.5), canvas = document.createElement('canvas'), jobs = [], missing = 0;
@@ -1660,8 +1693,11 @@
     var cityWanted = false, cityAt = 0;
     var updateCity = function () {
         cityWanted = false;
+        shiftTiles();
         var ground = surfaceHeight(pose.lon, pose.lat) || 0, above = pose.h - ground;
-        var near = above < 9000;
+        // 3D buildings and trees show in 2D and 3D (their switches are in Layers).
+        // Looking straight down (2D) loads a smaller area around the middle, so tablets don't run out of memory.
+        var flat = pose.pitch < -80 * RAD, near = above < 9000, reachScale = flat ? 0.55 : 1;
         cells.forEach(function (c) { if (c.block) { c.block.show = near; } });
         if (!near) { return; }
         // what matters is around the point being looked at, but never too far from the camera
@@ -1669,9 +1705,10 @@
         var here = { lon: pose.lon, lat: pose.lat };
         here.lat += ahead * Math.cos(pose.heading) / R; here.lon += ahead * Math.sin(pose.heading) / R / Math.cos(pose.lat);
         var size = EARTH * Math.cos(here.lat) / 65536, fx = lonToX(here.lon, 16), fy = latToY(here.lat, 16), cxm = lonToX(pose.lon, 16), cym = latToY(pose.lat, 16);
-        findScan(pose.lon, pose.lat);
+        if (!GRAY) { findScan(pose.lon, pose.lat); }
         updateTrees(here, above);
-        var fullR = 1900, bigR = clamp(2400 + above * 0.4, 2400, 4200), reach = Math.ceil(bigR / size), want = [];
+        if (osmTiles) { cells.forEach(function (cell, key) { dropCell(key, cell); }); return; } // buildings come from 3D Tiles
+        var fullR = 1900 * reachScale, bigR = clamp(2400 + above * 0.4, 2400, 4200) * reachScale, reach = Math.ceil(bigR / size), want = [];
         for (var Y = Math.floor(fy) - reach; Y <= fy + reach; Y++) {
             for (var X = Math.floor(fx) - reach; X <= fx + reach; X++) {
                 var d = Math.hypot(X + 0.5 - fx, Y + 0.5 - fy) * size, dc = Math.hypot(X + 0.5 - cxm, Y + 0.5 - cym) * size;
@@ -1938,6 +1975,8 @@
         photoreal = on ? googleTiles : null;
         if (googleTiles) { googleTiles.show = on; }
         scene.globe.show = !on; city.show = !on;
+        if (osmTiles) { osmTiles.show = !on && city.buildings !== false; }
+        ownTiles.forEach(function (t) { if (t.tileset) { t.tileset.show = !on; } });
         viewButton.hidden = !googleTiles;
         viewButton.textContent = on ? 'Show scan city' : 'Show Google 3D';
         win.querySelector('.Open_Earth_Credits_Button').hidden = on;
@@ -1948,12 +1987,70 @@
     };
     viewButton.addEventListener('click', function () { showGoogle(!photoreal); this.blur(); });
     var startPhotoreal = function () { // Google's textured 3D tiles
+        if (!GOOGLE_MAPS_KEY && CESIUM_ION_TOKEN) { C.Ion.defaultAccessToken = CESIUM_ION_TOKEN; }
         var go = GOOGLE_MAPS_KEY ? C.createGooglePhotorealistic3DTileset({ key: GOOGLE_MAPS_KEY, onlyUsingWithGoogleGeocoder: true }, { showCreditsOnScreen: true })
             : C.Cesium3DTileset.fromIonAssetId(2275207, { enableCollision: true, showCreditsOnScreen: true });
         return go.then(function (tileset) {
             googleTiles = scene.primitives.add(tileset);
             showGoogle(true);
         });
+    };
+    // =====================================================================
+    //  OGC 3D TILES: Cesium OSM Buildings (every building on Earth) and your own scans (drone, lidar)
+    // =====================================================================
+    // Open Earth's ground is sea-level height (Mapzen); 3D Tiles are placed on the ellipsoid, so they are moved by the geoid height
+    var geoid = null;
+    var geoidAt = function (lon, lat) { // radians in, metres out
+        if (!geoid) { var t = atob(window.OPEN_EARTH_GEOID || ''); if (!t) { return 0; } geoid = new Int8Array(t.length); for (var k = 0; k < t.length; k++) { geoid[k] = t.charCodeAt(k) << 24 >> 24; } }
+        var x = clamp(lon / RAD + 180, 0, 359.999), y = clamp(lat / RAD + 90, 0, 179.999), i = x | 0, j = y | 0, fx = x - i, fy = y - j, a = j * 361 + i;
+        return (geoid[a] * (1 - fx) + geoid[a + 1] * fx) * (1 - fy) + (geoid[a + 361] * (1 - fx) + geoid[a + 362] * fx) * fy;
+    };
+    var osmTiles = null, ownTiles = [], tilesShift = null, tilesShiftAt = { lon: 9, lat: 9 };
+    var TILES_NAME = 'Open_Earth_3D_Tiles';
+    var tileOptions = function () {
+        return { maximumScreenSpaceError: LITE ? 24 : MOBILE ? 16 : 12, cacheBytes: (LITE ? 64 : MOBILE ? 160 : 512) * 1048576, maximumCacheOverflowBytes: (LITE ? 32 : MOBILE ? 64 : 256) * 1048576, showCreditsOnScreen: false };
+    };
+    var shiftTiles = function (force) {
+        if (!osmTiles && !ownTiles.length) { return; }
+        if (!force && Math.abs(pose.lon - tilesShiftAt.lon) < 0.002 && Math.abs(pose.lat - tilesShiftAt.lat) < 0.002) { return; }
+        tilesShiftAt = { lon: pose.lon, lat: pose.lat };
+        var up = C.Cartesian3.normalize(C.Cartesian3.fromRadians(pose.lon, pose.lat, 0), new C.Cartesian3());
+        tilesShift = C.Matrix4.fromTranslation(C.Cartesian3.multiplyByScalar(up, -geoidAt(pose.lon, pose.lat), new C.Cartesian3()));
+        // a fixed afternoon sun for 3D Tiles (the real clock would make them dark at night), from the south-west like the gray buildings
+        var east = C.Cartesian3.normalize(C.Cartesian3.cross(C.Cartesian3.UNIT_Z, up, new C.Cartesian3()), new C.Cartesian3()), north = C.Cartesian3.cross(up, east, new C.Cartesian3());
+        var toSun = C.Cartesian3.add(C.Cartesian3.multiplyByScalar(up, 0.72, new C.Cartesian3()), C.Cartesian3.add(C.Cartesian3.multiplyByScalar(east, -0.45, new C.Cartesian3()), C.Cartesian3.multiplyByScalar(north, -0.53, new C.Cartesian3()), new C.Cartesian3()), new C.Cartesian3());
+        scene.light = new C.DirectionalLight({ direction: C.Cartesian3.normalize(C.Cartesian3.negate(toSun, toSun), toSun), intensity: 2.2 });
+        if (osmTiles) { osmTiles.modelMatrix = tilesShift; }
+        ownTiles.forEach(function (t) { if (t.tileset) { t.tileset.modelMatrix = tilesShift; } });
+    };
+    var startOsm = function () {
+        if (osmTiles || !CESIUM_ION_TOKEN || !GRAY) { return Promise.resolve(); }
+        C.Ion.defaultAccessToken = CESIUM_ION_TOKEN;
+        return C.Cesium3DTileset.fromIonAssetId(96188, tileOptions()).then(function (tileset) {
+            tileset.style = new C.Cesium3DTileStyle({ color: 'color("#d4d6da")' });
+            tileset.show = !photoreal && city.buildings !== false;
+            osmTiles = scene.primitives.add(tileset);
+            shiftTiles(true); cityWanted = true; scene.requestRender();
+            document.dispatchEvent(new CustomEvent('Open_Earth_View', { detail: { google: !!photoreal, hasGoogle: !!googleTiles } }));
+        }, function (error) { console.warn('Open Earth: 3D Tiles buildings', error); showMessage('3D Tiles buildings did not load - check the Cesium ion token. Showing gray map buildings', 7000); });
+    };
+    var stopOsm = function () { if (osmTiles) { scene.primitives.remove(osmTiles); osmTiles = null; cityWanted = true; scene.requestRender(); } };
+    // your own 3D Tiles: a tileset.json link (from Pix4D, RealityCapture, OpenDroneMap...) or a Cesium ion asset number
+    var savedTiles = function () { try { return JSON.parse(localStorage.getItem(TILES_NAME) || '[]'); } catch (e) { return []; } };
+    var keepTiles = function () { try { localStorage.setItem(TILES_NAME, JSON.stringify(ownTiles.map(function (t) { return { name: t.name, url: t.url }; }))); } catch (e) { /* storage is off */ } };
+    var loadOwn = function (t) {
+        var go = /^\d+$/.test(t.url) ? C.Cesium3DTileset.fromIonAssetId(+t.url, tileOptions()) : C.Cesium3DTileset.fromUrl(t.url, tileOptions());
+        return go.then(function (tileset) {
+            t.tileset = scene.primitives.add(tileset); t.failed = false;
+            if (tilesShift) { tileset.modelMatrix = tilesShift; } else { shiftTiles(true); }
+            scene.requestRender(); return t;
+        }, function (error) { t.failed = true; console.warn('Open Earth: 3D Tiles', t.url, error); throw error; });
+    };
+    var flyToTiles = function (t) {
+        if (!t.tileset) { return; }
+        var s = t.tileset.boundingSphere, c = C.Cartographic.fromCartesian(s.center), r = Math.max(s.radius, 60);
+        var dLat = r / R, dLon = r / R / Math.cos(c.latitude);
+        flyToArea(c.longitude - dLon, c.latitude - dLat, c.longitude + dLon, c.latitude + dLat);
     };
     var startEarth = function () {
         C = window.Cesium;
@@ -1992,9 +2089,11 @@
         ready = true;
         apply();
         run();
-        var first = GOOGLE_MAPS_KEY || CESIUM_ION_TOKEN ? startPhotoreal().then(hideMessage, function () {
+        var first = GOOGLE_MAPS_KEY ? startPhotoreal().then(hideMessage, function () {
             openData(); showMessage('Photoreal 3D did not load - check the key in open-earth.js. Showing open data', 8000);
         }) : Promise.resolve().then(function () { openData(); hideMessage(); });
+        first.then(startOsm);
+        savedTiles().forEach(function (t) { ownTiles.push(t); loadOwn(t).catch(function () { }); });
         first.then(function () { scene.requestRender(); viewChanged(); whenReady.splice(0).forEach(function (fn) { fn(); }); });
         window.Sozin_Open_Earth = { scene: scene, pose: pose, apply: apply, flyTo: flyTo, cells: cells, tiles: tiles, groves: groves };
         document.dispatchEvent(new CustomEvent('Open_Earth_Ready'));
@@ -2023,20 +2122,21 @@
     // =====================================================================
     //  BUTTONS AND SEARCH
     // =====================================================================
-    var flat3d = function () { turnSmoothly(null, pose.pitch > -80 * RAD ? -PI / 2 : -35 * RAD, 900); };
     var goToSpace = function () { flyTo(pose.lon, pose.lat, spaceRange() - R, 0, -PI / 2, 2.5, 0); };
+    var tiltButton = win.querySelector('.Open_Earth_Tilt_Button');
     var button = function (name, fn) { win.querySelector('.Open_Earth_' + name).addEventListener('click', function () { if (ready) { fn(); } this.blur(); }); };
     button('Zoom_In_Button', function () { var m = middle(); addZoom(0.8, m.x, m.y); });
     button('Zoom_Out_Button', function () { var m = middle(); addZoom(-0.8, m.x, m.y); });
-    button('Tilt_Button', flat3d);
     // compass: first press points north, a second press also looks straight down
+    var flat3d = function () { turnSmoothly(null, pose.pitch > -80 * RAD ? -PI / 2 : -35 * RAD, 900); };
+    button('Tilt_Button', flat3d);
     button('Compass_Button', function () { var h = C.Math.negativePiToPi(pose.heading); turnSmoothly(0, Math.abs(h) > 0.02 ? null : -PI / 2); });
     button('Help_Button', function () { help.hidden = !help.hidden; });
     button('Credits_Button', function () { credits.classList.toggle('Open_Earth_Credits_Folded'); });
     button('Locate_Button', function () { locate(); });
 
     // ---- "Google 3D" box: paste a key, or go back to the free data ----
-    var keyBox = win.querySelector('.Open_Earth_Key'), keyInput = keyBox.querySelector('input');
+    var keyBox = win.querySelector('.Open_Earth_Key') || document.createElement('div'), keyInput = keyBox.querySelector('input') || document.createElement('input');
     var keyButton = win.querySelector('.Open_Earth_Key_Button');
     keyButton.addEventListener('click', function () { keyBox.hidden = !keyBox.hidden; this.blur(); if (!keyBox.hidden) { keyInput.focus(); } });
     var setKey = function (key) {
@@ -2045,16 +2145,16 @@
         keyBox.hidden = true; keyInput.value = '';
         if (!ready) { return; }
         if (googleTiles) { scene.primitives.remove(googleTiles); googleTiles = photoreal = null; viewButton.hidden = true; }
-        if (!key) { openData(); cityWanted = true; viewChanged(); showMessage('Showing the free open data', 3000); return; }
-        C.Ion.defaultAccessToken = CESIUM_ION_TOKEN;
+        if (!key) { stopOsm(); openData(); cityWanted = true; viewChanged(); showMessage('Showing the free open data', 3000); return; }
+        if (!GOOGLE_MAPS_KEY) { stopOsm(); showMessage('Loading 3D Tiles buildings...'); startOsm().then(function () { hideMessage(); viewChanged(); }); return; }
         showMessage('Loading Google 3D...');
         startPhotoreal().then(function () { hideMessage(); viewChanged(); scene.requestRender(); }, function (error) {
             console.warn('Open Earth: Google 3D', error); openData(); cityWanted = true; viewChanged(); showMessage('That key did not work - still showing the free open data', 7000);
         });
     };
     keyInput.addEventListener('keydown', function (e) { if (e.key === 'Enter' && keyInput.value.trim()) { setKey(keyInput.value.trim()); } });
-    keyBox.querySelector('.Open_Earth_Key_Use').addEventListener('click', function () { if (keyInput.value.trim()) { setKey(keyInput.value.trim()); } });
-    keyBox.querySelector('.Open_Earth_Key_Clear').addEventListener('click', function () { setKey(''); });
+    if (keyBox.querySelector('.Open_Earth_Key_Use')) keyBox.querySelector('.Open_Earth_Key_Use').addEventListener('click', function () { if (keyInput.value.trim()) { setKey(keyInput.value.trim()); } });
+    if (keyBox.querySelector('.Open_Earth_Key_Clear')) keyBox.querySelector('.Open_Earth_Key_Clear').addEventListener('click', function () { setKey(''); });
 
     var dot2 = null;
     var locate = function () {
@@ -2067,7 +2167,7 @@
                 dot2 = dot2 || scene.primitives.add(new C.PointPrimitiveCollection());
                 dot2.removeAll();
                 dot2.add({ position: C.Cartesian3.fromRadians(lon, lat, g + 2), pixelSize: 11, color: C.Color.fromCssColorString('#2f80ff'), outlineColor: C.Color.WHITE, outlineWidth: 2, disableDepthTestDistance: Infinity });
-                flyTo(lon, lat, 900, 0, -40 * RAD, 4, g);
+                flyTo(lon, lat, 900, 0, -PI / 2, 4, g);
             });
         }, function () {
             showMessage('Location not available - allow location access for this page', 4000);
@@ -2081,12 +2181,12 @@
         var tall = (north - south) * R, wide = (east - west) * R * Math.cos(lat) * box.clientHeight / box.clientWidth;
         var range = clamp(Math.max(tall, wide) * 1.15 / (2 * Math.tan(camera.frustum.fovy / 2)), 700, 2e7);
         // cities and smaller places are shown in 3D, countries from above
-        groundAt(lon, lat).then(function (g) { flyTo(lon, lat, range, 0, range < 60000 ? -45 * RAD : -PI / 2, 4.5, g); });
+        groundAt(lon, lat).then(function (g) { flyTo(lon, lat, range, 0, -PI / 2, 4.5, g); });
     };
     var flyToSearch = function (text) {
         var n = text.match(/^\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)\s*$/);
         if (n && Math.abs(+n[1]) <= 90 && Math.abs(+n[2]) <= 180) {
-            groundAt(+n[2] * RAD, +n[1] * RAD).then(function (g) { flyTo(+n[2] * RAD, +n[1] * RAD, 1200, 0, -45 * RAD, 4.5, g); });
+            groundAt(+n[2] * RAD, +n[1] * RAD).then(function (g) { flyTo(+n[2] * RAD, +n[1] * RAD, 1200, 0, -PI / 2, 4.5, g); });
             return;
         }
         showMessage('Searching...');
@@ -2130,30 +2230,51 @@
         search: when(function (text) { flyToSearch(text); }),
         locate: when(function () { locate(); }),
         space: when(function () { goToSpace(); }),
-        flat3d: when(function () { flat3d(); }),
         north: when(function () { turnSmoothly(0, null); }),
         down: when(function () { turnSmoothly(null, -PI / 2); }),
+        flat3d: when(function () { flat3d(); }),
         zoom: when(function (step) { var m = middle(); addZoom(step, m.x, m.y); }),
         // the camera as plain numbers (degrees, metres) to save a view, and going back to it
         view: function () { return { lon: pose.lon / RAD, lat: pose.lat / RAD, h: pose.h, heading: pose.heading / RAD, pitch: pose.pitch / RAD }; },
         goToView: when(function (v) { Object.assign(pose, { lon: v.lon * RAD, lat: v.lat * RAD, h: v.h, heading: v.heading * RAD, pitch: v.pitch * RAD }); throwing = null; apply(); viewChanged(); }),
-        flyToPoint: when(function (lon, lat, range) { groundAt(lon * RAD, lat * RAD).then(function (g) { flyTo(lon * RAD, lat * RAD, range || 1200, 0, -45 * RAD, 4.5, g); }); }),
+        flyToPoint: when(function (lon, lat, range) { groundAt(lon * RAD, lat * RAD).then(function (g) { flyTo(lon * RAD, lat * RAD, range || 1200, 0, -PI / 2, 4.5, g); }); }),
         flyToBox: when(function (w, s, e, n) { flyToArea(w * RAD, s * RAD, e * RAD, n * RAD); }),
         // layers: buildings, trees, labels, borders
         layer: function (name, on) {
             if (!ready) { return; }
-            if (name === 'buildings') { city.buildings = on; }
+            if (name === 'buildings') { city.buildings = on; if (osmTiles) { osmTiles.show = on && !photoreal; } }
             if (name === 'trees') { city.trees = on; }
             if (name === 'labels') { names.show = on; }
             if (name === 'borders' && bordersLayer) { bordersLayer.show = on; }
             scene.requestRender();
         },
-        google: function (on) { if (ready && googleTiles) { showGoogle(on); } },
+        google: function (on) {
+            if (!ready) { return; }
+            if (googleTiles) { showGoogle(on); return; }
+            if (on && (GOOGLE_MAPS_KEY || CESIUM_ION_TOKEN)) { showMessage('Loading Google 3D...'); startPhotoreal().then(hideMessage, function () { showMessage('Google 3D did not load with this token', 6000); }); }
+        },
+        canGoogle: function () { return !!(googleTiles || GOOGLE_MAPS_KEY || CESIUM_ION_TOKEN); },
+        tiles3d: function () { return !!osmTiles; },
+        // your own 3D Tiles scans
+        tilesList: function () { return ownTiles.map(function (t, i) { return { i: i, name: t.name, url: t.url, ready: !!t.tileset, failed: !!t.failed }; }); },
+        addTiles: function (url, name) {
+            if (!ready || !url) { return Promise.reject(new Error('not ready')); }
+            var t = { name: name || (/^\d+$/.test(url) ? 'Cesium ion asset ' + url : decodeURIComponent(url.split('?')[0].replace(/\/(tileset\.json)?$/i, '').split('/').pop() || 'Scan')), url: url };
+            return loadOwn(t).then(function () { ownTiles.push(t); keepTiles(); flyToTiles(t); return t; });
+        },
+        flyToTiles: function (i) { if (ownTiles[i]) { flyToTiles(ownTiles[i]); } },
+        removeTiles: function (i) { var t = ownTiles[i]; if (!t) { return; } if (t.tileset) { scene.primitives.remove(t.tileset); } ownTiles.splice(i, 1); keepTiles(); scene.requestRender(); },
         hasGoogle: function () { return !!googleTiles; },
         isGoogle: function () { return !!photoreal; },
         setKey: function (key) { setKey(key || ''); },
         hasKey: function () { return !!(GOOGLE_MAPS_KEY || CESIUM_ION_TOKEN); },
         // graphics: 'full' or 'lite' (less memory); takes effect after the app restarts
+        // building look: 'gray' or 'detailed'; takes effect after the app restarts
+        buildings: function (mode) {
+            if (mode === undefined) { return GRAY ? 'gray' : 'detailed'; }
+            try { localStorage.setItem('Open_Earth_Buildings', mode); } catch (e) { /* storage is off */ }
+            location.reload();
+        },
         graphics: function (mode) {
             if (mode === undefined) { return LITE ? 'lite' : 'full'; }
             try { localStorage.setItem('Open_Earth_Graphics', mode); } catch (e) { /* storage is off */ }
