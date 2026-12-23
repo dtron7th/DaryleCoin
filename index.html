@@ -2760,6 +2760,7 @@ round everything to the nearst 10th px.
                 </div>
                 <p class="Profile_Popup_Message" role="status"></p>
                 <button class="Profile_Popup_Download_Login_Button" title="Sozin-X Login for Android">Download Sozin-X Login</button>
+                <button class="Profile_Popup_Logout_Button" title="Log out of your account">Log Out</button>
             </div>
             <style aria-label="Profile_Popup_Style">
                 .Profile_Popup {
@@ -2800,7 +2801,8 @@ round everything to the nearst 10th px.
                     background: var(--Main_UI_Background);
                     color: var(--Main_Text_Color);
                 }
-                .Profile_Popup_Download_Login_Button {
+                .Profile_Popup_Download_Login_Button,
+                .Profile_Popup_Logout_Button {
                     position: absolute;
                     left: 10px;
                     right: 10px;
@@ -2816,8 +2818,22 @@ round everything to the nearst 10th px.
                     font-weight: normal;
                     cursor: var(--Main_Cursor);
                 }
-                .Profile_Popup_Download_Login_Button:active {
+                .Profile_Popup_Download_Login_Button:active,
+                .Profile_Popup_Logout_Button:active {
                     transform: scale(0.98);
+                }
+                /* Log Out only shows while logged in; the menu grows one row to fit it */
+                .Profile_Popup_Logout_Button {
+                    display: none;
+                }
+                .Profile_Popup.Profile_Popup_Logged_In {
+                    height: 110px;
+                }
+                .Profile_Popup_Logged_In .Profile_Popup_Download_Login_Button {
+                    bottom: 40px;
+                }
+                .Profile_Popup_Logged_In .Profile_Popup_Logout_Button {
+                    display: block;
                 }
             </style>
             <script aria-label="Profile_Popup_Script">
@@ -6161,6 +6177,7 @@ round everything to the nearst 10th px.
                     nameButton.textContent = loginId ? (lookedUp ? 'Finish Login' : 'Try Again') : account ? account.name : '';
                     nameButton.title = loginId ? 'Finish logging in' : 'Open your account';
                     nameButton.hidden = !nameButton.textContent;
+                    popup.classList.toggle('Profile_Popup_Logged_In', !!session);
                 };
 
                 // ---- account window ----
@@ -6259,14 +6276,16 @@ round everything to the nearst 10th px.
                         message.textContent = error.message;
                     });
                 });
-                $('.Account_Logout_Button').addEventListener('click', function () {
+                var logOut = function () {
                     if (session) { ask('POST', '/logout', {}, session.token).catch(function () {}).then(updateStats); }
                     sends++;
                     sending = null;
                     setSession(null);
                     closeWindow();
                     drawPopup();
-                });
+                };
+                $('.Account_Logout_Button').addEventListener('click', logOut);
+                popup.querySelector('.Profile_Popup_Logout_Button').addEventListener('click', logOut);
                 $('.Account_Close_Button').addEventListener('click', function () { closeWindow(); drawPopup(); });
                 document.addEventListener('keydown', function (e) {
                     if (e.key === 'Escape' && win.classList.contains('Account_Window_Open')) { closeWindow(); drawPopup(); }
