@@ -55,7 +55,7 @@ round everything to the nearst 10th px.
     }
 
     for Aanimations (Opening and closing popup windows/elements)
-    use sue to open and close popup windows/elements
+    use the cubic-bezier(0,1,0,1) animation to open and close popup windows/elements
  
 -->
 
@@ -2863,6 +2863,34 @@ round everything to the nearst 10th px.
         </div>
     </div>
 
+    <!-- Which account this page belongs to. It has to come before anything that loads saved data. -->
+    <script aria-label="Sozin_X_Store_Script">
+        // Kin Flow's posts, pictures, messages and settings are saved in this browser, separately for each account.
+        // Logged out, nothing is loaded and nothing is saved. When the same account logs back in, its data is there again.
+        window.Sozin_X_Store = (function () {
+            var OWNER_KEY = 'Sozin_X_Kin_Flow_Owner';   // the account that owns the data saved before accounts were separate
+            var account = null;
+            var ending = '';
+            try {
+                var session = JSON.parse(localStorage.getItem('Sozin_X_Session'));
+                account = session && session.token && session.account ? session.account : null;
+                if (account && account.id) {
+                    var owner = localStorage.getItem(OWNER_KEY);
+                    if (!owner) { owner = account.id; localStorage.setItem(OWNER_KEY, owner); }
+                    if (owner !== account.id) { ending = '_' + account.id; }
+                }
+            } catch (e) { account = null; }
+            return {
+                loggedIn: !!account,
+                account: (account && account.id) || '',
+                get: function (key) { return account ? localStorage.getItem(key + ending) : null; },
+                set: function (key, value) { if (account) { localStorage.setItem(key + ending, value); } },
+                // the browser database for pictures and videos, or null while logged out
+                database: function (name) { return account ? name + ending : null; }
+            };
+        })();
+    </script>
+
     <div class="Kin_Flow">
         <div class="Kin_Flow_Build" aria-label="Kin_Flow_Build">
             <button class="Kin_Flow_Close_Button" aria-label="Close Kin Flow">
@@ -4424,7 +4452,8 @@ round everything to the nearst 10th px.
             })();
 
             // ---- Profile tab ----
-            // Everything is saved in this browser: text in localStorage ("Kin_Flow_Profile"), pictures and videos in IndexedDB ("Kin_Flow").
+            // Everything is saved in this browser for the account that is logged in (see Sozin_X_Store):
+            // text in localStorage ("Kin_Flow_Profile"), pictures and videos in IndexedDB ("Kin_Flow").
             (function () {
                 var root = document.querySelector('.Kin_Flow_Tab_Profile');
                 var $ = function (selector) { return root.querySelector(selector); };
@@ -4441,7 +4470,7 @@ round everything to the nearst 10th px.
                 // ---- saved data ----
                 var state = { joined: Date.now(), bio: '', relationship: false, friends: 0, avatar: null, posts: [] };
                 try {
-                    var saved = JSON.parse(localStorage.getItem(STORE_KEY));
+                    var saved = JSON.parse(Sozin_X_Store.get(STORE_KEY));
                     if (saved && typeof saved === 'object') { Object.keys(state).forEach(function (k) { if (k in saved) { state[k] = saved[k]; } }); }
                 } catch (e) {}
                 if (!Array.isArray(state.posts)) { state.posts = []; }
@@ -4450,7 +4479,7 @@ round everything to the nearst 10th px.
                     document.dispatchEvent(new CustomEvent('Kin_Flow_Posts_Changed', { detail: source }));
                 };
                 var store = function () {
-                    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+                    try { Sozin_X_Store.set(STORE_KEY, JSON.stringify(state)); } catch (e) {}
                 };
                 var save = function () {
                     store();
@@ -4460,10 +4489,12 @@ round everything to the nearst 10th px.
                 var newId = function () { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); };
 
                 // pictures and videos: { id, blob, kind: 'image' | 'video', time, gallery: true when shown in Uploaded Pictures }
-                var memory = {}; // used only if the browser blocks IndexedDB
+                var memory = {}; // used while logged out, or if the browser blocks IndexedDB
                 var database = new Promise(function (resolve) {
                     try {
-                        var request = indexedDB.open('Kin_Flow', 1);
+                        var name = Sozin_X_Store.database('Kin_Flow');
+                        if (!name) { resolve(null); return; }
+                        var request = indexedDB.open(name, 1);
                         request.onupgradeneeded = function () { request.result.createObjectStore('media', { keyPath: 'id' }); };
                         request.onsuccess = function () { resolve(request.result); };
                         request.onerror = function () { resolve(null); };
@@ -5029,7 +5060,7 @@ round everything to the nearst 10th px.
                 var STEPS = [10, 25, 50, 100, 250, 500, 1000, 2500, null];
                 var dist = { location: null, radius: { world: null, friends: null, topics: null } };
                 try {
-                    var savedDist = JSON.parse(localStorage.getItem(DIST_KEY));
+                    var savedDist = JSON.parse(Sozin_X_Store.get(DIST_KEY));
                     if (savedDist && savedDist.location && isFinite(savedDist.location.lat) && isFinite(savedDist.location.lon)) { dist.location = savedDist.location; }
                     if (savedDist && savedDist.radius) {
                         Object.keys(dist.radius).forEach(function (feed) {
@@ -5328,7 +5359,7 @@ round everything to the nearst 10th px.
                 var distFeed = 'world';
                 var FEED_NAME = { world: 'World Posts', friends: 'Friend Posts', topics: 'Topic posts' };
                 var storeDist = function () {
-                    try { localStorage.setItem(DIST_KEY, JSON.stringify(dist)); } catch (e) {}
+                    try { Sozin_X_Store.set(DIST_KEY, JSON.stringify(dist)); } catch (e) {}
                 };
                 var showDistance = function () {
                     tab.querySelectorAll('.Kin_Flow_World_Distance_Label').forEach(function (label) {
@@ -5433,7 +5464,7 @@ round everything to the nearst 10th px.
 
                 // ---- saved in this browser: messages you sent, groups you made, and how many messages you have read in each chat ----
                 var saved = {};
-                try { saved = JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) {}
+                try { saved = JSON.parse(Sozin_X_Store.get(STORE_KEY)) || {}; } catch (e) {}
                 var sent = saved.sent || {};
                 var read = saved.read || {};
                 var myGroups = saved.groups || [];
@@ -5449,7 +5480,7 @@ round everything to the nearst 10th px.
                     return false;
                 });
                 var store = function () {
-                    try { localStorage.setItem(STORE_KEY, JSON.stringify({ sent: sent, read: read, groups: myGroups })); } catch (e) {}
+                    try { Sozin_X_Store.set(STORE_KEY, JSON.stringify({ sent: sent, read: read, groups: myGroups })); } catch (e) {}
                 };
                 store();
 
@@ -5825,7 +5856,7 @@ round everything to the nearst 10th px.
                 transform: translate(-50%, -50%) scale(0.96);
                 opacity: 0;
                 pointer-events: none;
-                transition: opacity 0.4s ease-out, transform 0.4s ease-out, display 0.4s allow-discrete;
+                transition: opacity 1s cubic-bezier(0, 1, 0, 1), transform 1s cubic-bezier(0, 1, 0, 1), display 1s allow-discrete;
                 z-index: 25;
                 display: none;
                 overflow: hidden;
@@ -6054,6 +6085,13 @@ round everything to the nearst 10th px.
                         if (value) { localStorage.setItem(SESSION_KEY, JSON.stringify(value)); } else { localStorage.removeItem(SESSION_KEY); }
                     } catch (e) {}
                 };
+                // The page only holds one account's data at a time, so it starts fresh whenever the account changes.
+                // `note` is shown in the profile menu afterwards.
+                var AFTER_KEY = 'Sozin_X_After_Reload';
+                var startFresh = function (note) {
+                    try { sessionStorage.setItem(AFTER_KEY, note || ' '); } catch (e) {}
+                    location.reload();
+                };
                 // answers with the server's data, or fails with a message for the user
                 var ask = function (method, path, body, token) {
                     var fail = function (message, status) { var e = new Error(message); e.status = status || 0; return e; };
@@ -6132,7 +6170,7 @@ round everything to the nearst 10th px.
                 };
                 var drawPicture = function () {
                     var own = accountPicture();
-                    var data = own || (window.Kin_Flow_Profile && window.Kin_Flow_Profile.avatarUrl()) || '';
+                    var data = own || (session && window.Kin_Flow_Profile && window.Kin_Flow_Profile.avatarUrl()) || '';
                     showPicture(iconImage, iconDefault, data);
                     showPicture(topImage, topDefault, data);
                     if (own !== shownPicture) {
@@ -6160,7 +6198,7 @@ round everything to the nearst 10th px.
                         }, function (error) {
                             if (run !== sends) { return; }
                             sending = null;
-                            if (error.status === 401 && session && session.token === token) { setSession(null); }
+                            if (error.status === 401 && session && session.token === token) { loggedOut(); return; }
                             drawPopup();
                             throw error;
                         });
@@ -6265,25 +6303,62 @@ round everything to the nearst 10th px.
                         sending = null;
                         setSession({ token: data.token || token, account: data.account });
                         loginId = null;
+                        // a different account than the page was loaded for: load that account's data
+                        if (!Sozin_X_Store.loggedIn || (data.account.id && data.account.id !== Sozin_X_Store.account)) {
+                            var kept = false;
+                            try { kept = !!localStorage.getItem(SESSION_KEY); } catch (e) {}
+                            if (kept) { startFresh(); return; }
+                        }
                         updateStats();
                         if (opened === during) { closeWindow(); }
                         drawPopup();
                         openPopup();
                     }).catch(function (error) {
-                        if (error.status === 401) { setSession(null); drawPopup(); }
+                        if (error.status === 401) { loggedOut(); return; }
                         if (opened !== during) { return; }
                         setBusy(false);
                         message.textContent = error.message;
                     });
                 });
-                var logOut = function () {
-                    if (session) { ask('POST', '/logout', {}, session.token).catch(function () {}).then(updateStats); }
+                // takes everything about the account off the page and out of this browser's login
+                var clearAccount = function () {
                     sends++;
                     sending = null;
+                    loading++;
+                    loginId = null;
+                    found = null;
+                    lookedUp = false;
                     setSession(null);
                     closeWindow();
+                    nameInput.value = '';
+                    country.value = '';
+                    setGender('');
+                    setDraftPicture('');
+                    message.textContent = '';
+                    popupMessage.textContent = '';
+                    loader.classList.remove('Profile_Popup_Loader_On');
                     drawPopup();
                 };
+                var logOut = function () {
+                    var token = session && session.token;
+                    clearAccount();
+                    // tell the server, but don't let a slow connection hold up the clean page
+                    var told = token ? ask('POST', '/logout', {}, token).catch(function () {}) : Promise.resolve();
+                    Promise.race([told, new Promise(function (done) { setTimeout(done, 3000); })]).then(function () { startFresh(); });
+                };
+                // the server says this login has ended
+                var loggedOut = function () {
+                    if (loginId) { setSession(null); drawPopup(); return; }   // a new login is already on its way
+                    clearAccount();
+                    startFresh('You were logged out. Scan your ID to log back in.');
+                };
+                // logged in or out in another tab: this tab follows
+                window.addEventListener('storage', function (e) {
+                    if (e.key !== SESSION_KEY && e.key !== null) { return; }
+                    var other = null;
+                    try { other = JSON.parse(localStorage.getItem(SESSION_KEY)); } catch (x) {}
+                    if ((other && other.token) !== (session && session.token)) { location.reload(); }
+                });
                 $('.Account_Logout_Button').addEventListener('click', logOut);
                 popup.querySelector('.Profile_Popup_Logout_Button').addEventListener('click', logOut);
                 $('.Account_Close_Button').addEventListener('click', function () { closeWindow(); drawPopup(); });
@@ -6355,9 +6430,7 @@ round everything to the nearst 10th px.
                         statOnline.textContent = data.online.toLocaleString('en-US');
                     }).catch(function (error) {
                         if (error.status === 401 && session && session.token === token) {
-                            setSession(null);
-                            if (!loader.classList.contains('Profile_Popup_Loader_On')) { drawPopup(); }
-                            updateStats();
+                            loggedOut();
                         }
                     });
                 };
@@ -6366,6 +6439,14 @@ round everything to the nearst 10th px.
                 window.addEventListener('hashchange', takeLogin);
                 drawPopup();
                 updateStats();
+                try {
+                    var after = sessionStorage.getItem(AFTER_KEY);
+                    if (after) {
+                        sessionStorage.removeItem(AFTER_KEY);
+                        popupMessage.textContent = after.trim();
+                        openPopup();
+                    }
+                } catch (e) {}
                 takeLogin();
                 // already logged in: pick up changes made on another device
                 if (session) {
@@ -6375,7 +6456,7 @@ round everything to the nearst 10th px.
                         if (session !== savedSession) { return; }
                         setSession({ token: savedToken, account: data.account });
                     }).catch(function (error) {
-                        if (error.status === 401 && session && session.token === savedToken) { setSession(null); }
+                        if (error.status === 401 && session && session.token === savedToken) { loggedOut(); }
                     }).then(function () { if (!loader.classList.contains('Profile_Popup_Loader_On')) { drawPopup(); } });
                 }
             })();
