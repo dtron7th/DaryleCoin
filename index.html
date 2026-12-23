@@ -6455,6 +6455,14 @@ round everything to the nearst 10th px.
                         // skip when the account was changed here in the meantime: this answer is older
                         if (session !== savedSession) { return; }
                         setSession({ token: savedToken, account: data.account });
+                        // The account has no picture, but this account's Kin Flow has one: save it to the account,
+                        // so the login window shows it the next time the ID is scanned, on any device.
+                        if (!data.account.picture && window.Kin_Flow_Profile) {
+                            var current = session;
+                            window.Kin_Flow_Profile.avatarSquare().then(function (square) {
+                                if (square && session === current && sending === null) { return window.Sozin_X_Account.setPicture(square); }
+                            }).catch(function () {});   // tried again the next time the page opens
+                        }
                     }).catch(function (error) {
                         if (error.status === 401 && session && session.token === savedToken) { loggedOut(); }
                     }).then(function () { if (!loader.classList.contains('Profile_Popup_Loader_On')) { drawPopup(); } });
