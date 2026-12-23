@@ -590,6 +590,8 @@ round everything to the nearst 10th px.
                         <button class="Apps_Section_App" aria-label="Nova EDA" title="Nova EDA"><img class="Apps_Section_App_Logo" src="Images/Apps/nova-eda.svg" alt="Nova EDA" draggable="false"></button>
                         <button class="Apps_Section_App" aria-label="Barn IDE" title="Barn IDE"><img class="Apps_Section_App_Logo" src="Images/Apps/barn-ide.svg" alt="Barn IDE" draggable="false"></button>
                         <button class="Apps_Section_App" aria-label="Open Earth" title="Open Earth"><img class="Apps_Section_App_Logo" src="Images/Apps/open-earth.svg" alt="Open Earth" draggable="false"></button>
+                        <button class="Apps_Section_App" aria-label="Travel" title="Travel"><img class="Apps_Section_App_Logo" src="Images/Apps/travel.svg" alt="Travel" draggable="false"></button>
+                        <button class="Apps_Section_App" aria-label="More Apps" title="More Apps"><img class="Apps_Section_App_Logo" src="Images/Apps/more-apps.svg" alt="More Apps" draggable="false"></button>
                     </div>
                 </div>
 
@@ -598,6 +600,7 @@ round everything to the nearst 10th px.
                         position: absolute;
                         top: 100px;
                         left: 50%;
+                        width: max-content;
                         transform: translateX(-50%);
                         background: none;
                         border: none;
@@ -624,6 +627,7 @@ round everything to the nearst 10th px.
                         border: none;
                     }
                     .Apps_Section_App {
+                        flex: none;
                         width: 50px;
                         height: 50px;
                         border: var(--Main_Button);
@@ -652,6 +656,16 @@ round everything to the nearst 10th px.
                     }
                     .Apps_Section_App:active {
                         transform: scale(0.9);
+                    }
+                    /* phones: all seven apps stay on one row */
+                    @media (max-width: 450px) {
+                        .Apps_Section_Grid {
+                            gap: 6px;
+                        }
+                        .Apps_Section_App {
+                            width: calc((100vw - 56px) / 7);
+                            height: calc((100vw - 56px) / 7);
+                        }
                     }
                 </style>
                 <script aria-label="Apps_Section_Script">
@@ -687,7 +701,7 @@ round everything to the nearst 10th px.
                         align-items: center;
                         justify-content: center;
                         gap: 24px;
-                        width: min(417px, calc(50vw - 202px));
+                        width: min(417px, calc(50vw - 262px));
                         height: 92px;
                         border: none;
                         background: none;
@@ -995,7 +1009,7 @@ round everything to the nearst 10th px.
                         position: absolute;
                         bottom: 100px;
                         left: 50%;
-                        width: 290px;
+                        width: min(410px, calc(100vw - 20px));
                         transform: translateX(-50%);
                         background: none;
                         border: none;
