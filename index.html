@@ -667,6 +667,87 @@ round everything to the nearst 10th px.
                 </script>
             </div>
 
+            <div class="Account_Stats_Section" role="group" aria-label="Sozin-X accounts">
+                <div class="Account_Stat">
+                    <p class="Account_Stat_Number Account_Stat_Total">-</p>
+                    <p class="Account_Stat_Label">Accounts</p>
+                </div>
+                <div class="Account_Stat">
+                    <span class="Account_Stat_Dot"></span>
+                    <p class="Account_Stat_Number Account_Stat_Online">-</p>
+                    <p class="Account_Stat_Label">Online Now</p>
+                </div>
+                <style aria-label="Account_Stats_Section_Style">
+                    .Account_Stats_Section {
+                        position: absolute;
+                        top: 113px;
+                        right: 37px;
+                        display: flex;
+                        flex-direction: row;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 24px;
+                        width: min(417px, calc(50vw - 202px));
+                        height: 92px;
+                        border: none;
+                        background: none;
+                        opacity: 0;
+                        transition: opacity 0.5s ease-in-out;
+                        z-index: 3;
+                    }
+                    .Account_Stats_Section.Section_Intro_Shown {
+                        opacity: 1;
+                    }
+                    .Account_Stat {
+                        display: flex;
+                        flex-direction: row;
+                        align-items: center;
+                        gap: 6px;
+                        border: none;
+                        background: none;
+                    }
+                    .Account_Stat > p {
+                        color: var(--Main_Text_Color);
+                        font-family: var(--Font_Family);
+                        font-size: 12px;
+                        font-weight: normal;
+                        white-space: nowrap;
+                        cursor: default;
+                    }
+                    .Account_Stat > .Account_Stat_Number {
+                        font-variant-numeric: tabular-nums;
+                    }
+                    .Account_Stat > .Account_Stat_Label {
+                        display: flex;
+                        flex-direction: row;
+                        align-items: center;
+                        gap: 6px;
+                    }
+                    .Account_Stat_Dot {
+                        width: 7px;
+                        height: 7px;
+                        border: none;
+                        border-radius: 50%;
+                        background: #22c55e;
+                    }
+                    @media (max-width: 820px) {
+                        .Account_Stats_Section {
+                            top: 10px;
+                            left: 10px;
+                            right: auto;
+                            width: auto;
+                            height: 20px;
+                            gap: 12px;
+                        }
+                    }
+                </style>
+                <script aria-label="Account_Stats_Section_Script">
+                    document.addEventListener('Apps_Section_Intro_Done', function () {
+                        document.querySelector('.Account_Stats_Section').classList.add('Section_Intro_Shown');
+                    });
+                </script>
+            </div>
+
             <div class="Apps_Cards_Section">
                 <div class="Apps_Cards_Section_Build" aria-label="Apps_Cards_Section_Build">
                     <div class="Apps_Card" aria-label="Kin Flow">
@@ -2668,6 +2749,7 @@ round everything to the nearst 10th px.
                     <div class="Profile_Popup_Loader" aria-hidden="true"><div class="Profile_Popup_Loader_Fill"></div></div>
                     <button class="Profile_Popup_Name_Button" hidden></button>
                 </div>
+                <p class="Profile_Popup_Message" role="status"></p>
                 <button class="Profile_Popup_Download_Login_Button" title="Sozin-X Login for Android">Download Sozin-X Login</button>
             </div>
             <style aria-label="Profile_Popup_Style">
@@ -5615,6 +5697,7 @@ round everything to the nearst 10th px.
             <p class="Account_Message" role="status"></p>
             <div class="Account_Actions">
                 <button class="Account_Button Account_Close_Button" type="button">Close</button>
+                <button class="Account_Button Account_Logout_Button" type="button" hidden>Log Out</button>
                 <button class="Account_Button Account_Login_Button" type="submit">Login</button>
             </div>
         </form>
@@ -5706,6 +5789,9 @@ round everything to the nearst 10th px.
                 font-weight: normal;
                 cursor: var(--Main_Cursor);
                 transition: background 0.2s;
+            }
+            .Account_Button:disabled {
+                opacity: 0.5;
             }
             .Account_Button:active {
                 transform: scale(0.98);
@@ -5812,6 +5898,19 @@ round everything to the nearst 10th px.
             .Profile_Popup_Login > .Profile_Popup_Name_Button[hidden] {
                 display: none;
             }
+            .Profile_Popup .Profile_Popup_Message {
+                position: absolute;
+                top: calc(100% + 6px);
+                left: 0;
+                right: 0;
+                padding: 8px 10px;
+                border-radius: 10px;
+                background: #2b2b2be6;
+                font-size: 11px;
+            }
+            .Profile_Popup .Profile_Popup_Message:empty {
+                display: none;
+            }
             .Profile_Popup_Profile_Icon {
                 overflow: hidden;
             }
@@ -5824,36 +5923,47 @@ round everything to the nearst 10th px.
                 display: none;
             }
         </style>
+        <script src="sozin-x-login-config.js"></script>
         <script aria-label="Account_Window_Script">
             (function () {
-                // ---- where accounts are kept ----
-                // There is no account server yet, so accounts are saved in this browser only.
-                // This is not a secure login: nothing paid (like Pro) should trust it until a server checks it.
-                // To add the server, replace the functions in "store"; the rest of the script stays the same.
-                var ACCOUNTS_KEY = 'Sozin_X_Accounts';
-                var CURRENT_KEY = 'Sozin_X_Current_Account';
-                var store = {
-                    all: function () {
-                        try { return JSON.parse(localStorage.getItem(ACCOUNTS_KEY)) || {}; } catch (e) { return {}; }
-                    },
-                    get: function (id) {
-                        var accounts = store.all();
-                        return Object.prototype.hasOwnProperty.call(accounts, id) ? accounts[id] : null;
-                    },
-                    save: function (id, account) {
-                        try {
-                            var accounts = store.all();
-                            accounts[id] = account;
-                            localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
-                            return true;
-                        } catch (e) { return false; }
-                    },
-                    current: function () {
-                        try { return localStorage.getItem(CURRENT_KEY); } catch (e) { return null; }
-                    },
-                    setCurrent: function (id) {
-                        try { localStorage.setItem(CURRENT_KEY, id); return true; } catch (e) { return false; }
-                    }
+                // ---- the account server ----
+                // Accounts are kept in the Neon database, behind the server in Sozin-X-Login/server.
+                // This browser only keeps a login token and a copy of the profile, so the menu shows it right away.
+                var SERVER = (window.SOZIN_X_LOGIN && window.SOZIN_X_LOGIN.server) || '';
+                var SESSION_KEY = 'Sozin_X_Session';
+                var session = null;      // { token, account } while logged in
+                try {
+                    session = JSON.parse(localStorage.getItem(SESSION_KEY));
+                    if (!session || !session.token || !session.account) { session = null; }
+                    // left over from before there was a server
+                    localStorage.removeItem('Sozin_X_Accounts');
+                    localStorage.removeItem('Sozin_X_Current_Account');
+                } catch (e) { session = null; }
+                var setSession = function (value) {
+                    session = value;
+                    try {
+                        if (value) { localStorage.setItem(SESSION_KEY, JSON.stringify(value)); } else { localStorage.removeItem(SESSION_KEY); }
+                    } catch (e) {}
+                };
+                // answers with the server's data, or fails with a message for the user
+                var ask = function (method, path, body, token) {
+                    var fail = function (message, status) { var e = new Error(message); e.status = status || 0; return e; };
+                    if (!SERVER) { return Promise.reject(fail('Login is not set up yet. Try again later.')); }
+                    var headers = {};
+                    if (body) { headers['content-type'] = 'application/json'; }
+                    if (token) { headers.authorization = 'Bearer ' + token; }
+                    var stop = new AbortController();
+                    var timer = setTimeout(function () { stop.abort(); }, 20000);
+                    return fetch(SERVER + path, { method: method, headers: headers, body: body ? JSON.stringify(body) : undefined, signal: stop.signal }).then(function (r) {
+                        return r.json().catch(function () { return {}; }).then(function (data) {
+                            clearTimeout(timer);
+                            if (!r.ok) { throw fail(data.error || 'The login server had a problem. Try again in a minute.', r.status); }
+                            return data;
+                        });
+                    }, function () {
+                        clearTimeout(timer);
+                        throw fail('Could not reach the login server. Check your internet and try again.');
+                    });
                 };
 
                 var win = document.querySelector('.Account_Window');
@@ -5870,11 +5980,15 @@ round everything to the nearst 10th px.
                 var loader = popup.querySelector('.Profile_Popup_Loader');
                 var loaderFill = popup.querySelector('.Profile_Popup_Loader_Fill');
                 var nameButton = popup.querySelector('.Profile_Popup_Name_Button');
+                var popupMessage = popup.querySelector('.Profile_Popup_Message');
                 var iconImage = popup.querySelector('.Profile_Popup_Profile_Icon img');
                 var iconDefault = popup.querySelector('.Profile_Popup_Profile_Icon svg');
 
                 var loginId = null;      // the SHA-256 from the app, waiting for the user to press Login
-                var editing = null;      // the account id shown in the window
+                var found = null;        // the account the server has for loginId, or null when it is new
+                var lookedUp = false;    // the server has answered for loginId
+                var opened = 0;          // goes up each time the window opens or closes
+                var busy = false;
                 var draftPicture = '';
                 var draftGender = '';
                 var loading = 0;
@@ -5896,9 +6010,9 @@ round everything to the nearst 10th px.
                 };
                 var openPopup = function () { popup.classList.add('Profile_Popup_Open'); };
                 var drawPopup = function () {
-                    var account = store.get(store.current());
+                    var account = session && session.account;
                     showPicture(iconImage, iconDefault, account ? account.picture : '');
-                    nameButton.textContent = loginId ? 'Finish Login' : account ? account.name : '';
+                    nameButton.textContent = loginId ? (lookedUp ? 'Finish Login' : 'Try Again') : account ? account.name : '';
                     nameButton.title = loginId ? 'Finish logging in' : 'Open your account';
                     nameButton.hidden = !nameButton.textContent;
                 };
@@ -5912,9 +6026,14 @@ round everything to the nearst 10th px.
                     draftPicture = data || '';
                     showPicture(picture, pictureDefault, draftPicture);
                 };
-                var openWindow = function (id) {
-                    var account = store.get(id) || {};
-                    editing = id;
+                var setBusy = function (value) {
+                    busy = value;
+                    win.querySelectorAll('.Account_Actions > button').forEach(function (b) { b.disabled = value; });
+                };
+                var openWindow = function () {
+                    var account = (loginId ? found : session && session.account) || {};
+                    opened++;
+                    setBusy(false);
                     nameInput.value = account.name || '';
                     country.value = account.country || '';
                     setGender(account.gender || '');
@@ -5922,11 +6041,12 @@ round everything to the nearst 10th px.
                     message.textContent = '';
                     // already logged in: the same window is where the account is changed
                     $('.Account_Login_Button').textContent = loginId ? 'Login' : 'Save';
+                    $('.Account_Logout_Button').hidden = !!loginId;
                     win.classList.add('Account_Window_Open');
                 };
                 var closeWindow = function () {
                     win.classList.remove('Account_Window_Open');
-                    editing = null;
+                    opened++;
                 };
                 genders.forEach(function (b) {
                     b.addEventListener('click', function () { setGender(b.dataset.gender); });
@@ -5938,7 +6058,7 @@ round everything to the nearst 10th px.
                     if (!file) { return; }
                     var url = URL.createObjectURL(file);
                     var image = new Image();
-                    var forId = editing;
+                    var during = opened;
                     image.onload = function () {
                         // cropped to a small square so it saves quickly
                         var side = Math.min(image.naturalWidth, image.naturalHeight);
@@ -5946,7 +6066,7 @@ round everything to the nearst 10th px.
                         canvas.width = canvas.height = 256;
                         canvas.getContext('2d').drawImage(image, (image.naturalWidth - side) / 2, (image.naturalHeight - side) / 2, side, side, 0, 0, 256, 256);
                         URL.revokeObjectURL(url);
-                        if (editing !== forId) { return; }
+                        if (opened !== during) { return; }
                         setDraftPicture(canvas.toDataURL('image/jpeg', 0.85));
                         message.textContent = '';
                     };
@@ -5961,38 +6081,78 @@ round everything to the nearst 10th px.
                     var name = nameInput.value.replace(/\s+/g, ' ').trim();
                     var missing = !name ? 'Enter a user name.' : !draftGender ? 'Choose male or female.' : !country.value ? 'Choose your country.' : '';
                     if (missing) { message.textContent = missing; return; }
-                    if (!store.save(editing, { name: name, gender: draftGender, country: country.value, picture: draftPicture }) || !store.setCurrent(editing)) {
-                        message.textContent = 'This browser could not save your account. Check that site data is allowed.';
-                        return;
-                    }
-                    loginId = null;
+                    if (busy) { return; }
+                    var during = opened;
+                    var profile = { name: name, gender: draftGender, country: country.value, picture: draftPicture };
+                    setBusy(true);
+                    message.textContent = loginId ? 'Logging in...' : 'Saving...';
+                    var token = session && session.token;
+                    var sent = loginId
+                        ? ask('POST', '/login', Object.assign({ login: loginId }, profile))
+                        : ask('POST', '/account', profile, token);
+                    sent.then(function (data) {
+                        setSession({ token: data.token || token, account: data.account });
+                        loginId = null;
+                        updateStats();
+                        if (opened === during) { closeWindow(); }
+                        drawPopup();
+                        openPopup();
+                    }).catch(function (error) {
+                        if (error.status === 401) { setSession(null); drawPopup(); }
+                        if (opened !== during) { return; }
+                        setBusy(false);
+                        message.textContent = error.message;
+                    });
+                });
+                $('.Account_Logout_Button').addEventListener('click', function () {
+                    if (session) { ask('POST', '/logout', {}, session.token).catch(function () {}).then(updateStats); }
+                    setSession(null);
                     closeWindow();
                     drawPopup();
-                    openPopup();
                 });
                 $('.Account_Close_Button').addEventListener('click', function () { closeWindow(); drawPopup(); });
                 document.addEventListener('keydown', function (e) {
                     if (e.key === 'Escape' && win.classList.contains('Account_Window_Open')) { closeWindow(); drawPopup(); }
                 });
-                nameButton.addEventListener('click', function () { openWindow(loginId || store.current()); });
+                nameButton.addEventListener('click', function () { if (loginId && !lookedUp) { startLogin(); } else { openWindow(); } });
                 // clicks in the window are not "outside" clicks for the profile menu
                 win.addEventListener('click', function (event) { event.stopPropagation(); });
 
                 // ---- login handed over by the app ----
-                var runLoader = function (done) {
-                    var run = ++loading, start = performance.now(), length = 1800;
+                // the loader slows down near the end until the server has answered, then goes to 100%
+                var runLoader = function (work, done) {
+                    var run = ++loading, last = performance.now(), at = 0, answered = false;
+                    work.then(function () { answered = true; }, function () { answered = true; });
                     nameButton.hidden = true;
                     loaderFill.style.width = '0';
                     loader.classList.add('Profile_Popup_Loader_On');
                     var step = function (now) {
                         if (run !== loading) { return; }
-                        var t = Math.min(1, Math.max(0, now - start) / length);
-                        loaderFill.style.width = ((1 - Math.pow(1 - t, 2)) * 100) + '%';
-                        if (t < 1) { requestAnimationFrame(step); return; }
+                        var passed = Math.min(100, Math.max(0, now - last));
+                        last = now;
+                        at = answered ? Math.min(1, at + passed / 1200) : at + (0.9 - at) * passed / 1500;
+                        loaderFill.style.width = (at * 100) + '%';
+                        if (at < 1) { requestAnimationFrame(step); return; }
                         loader.classList.remove('Profile_Popup_Loader_On');
                         done();
                     };
                     requestAnimationFrame(step);
+                };
+                var startLogin = function () {
+                    var id = loginId, problem = '';
+                    found = null;
+                    lookedUp = false;
+                    popupMessage.textContent = '';
+                    openPopup();
+                    runLoader(ask('POST', '/lookup', { login: id }).then(function (data) {
+                        if (loginId !== id) { return; }
+                        found = data.account;
+                        lookedUp = true;
+                    }).catch(function (error) { problem = error.message; }), function () {
+                        if (loginId !== id) { return; }
+                        drawPopup();
+                        if (lookedUp) { openWindow(); } else { popupMessage.textContent = problem; }
+                    });
                 };
                 var takeLogin = function () {
                     var match = /^#login=([0-9a-f]{64})$/.exec(location.hash);
@@ -6001,15 +6161,46 @@ round everything to the nearst 10th px.
                     history.replaceState(null, '', location.pathname + location.search);
                     closeWindow();
                     loginId = match[1];
-                    openPopup();
-                    runLoader(function () {
-                        drawPopup();
-                        openWindow(loginId);
+                    startLogin();
+                };
+                // ---- how many accounts there are, and how many are online ----
+                // While this page is showing, it asks every minute. A logged-in browser counts as online when it asks.
+                var statTotal = document.querySelector('.Account_Stat_Total');
+                var statOnline = document.querySelector('.Account_Stat_Online');
+                var statTimer = 0;
+                var updateStats = function () {
+                    clearTimeout(statTimer);
+                    if (!SERVER || document.hidden) { return; }
+                    statTimer = setTimeout(updateStats, 60000);
+                    var token = session && session.token;
+                    (token ? ask('POST', '/ping', {}, token) : ask('GET', '/stats')).then(function (data) {
+                        if (typeof data.accounts !== 'number' || typeof data.online !== 'number') { return; }
+                        statTotal.textContent = data.accounts.toLocaleString('en-US');
+                        statOnline.textContent = data.online.toLocaleString('en-US');
+                    }).catch(function (error) {
+                        if (error.status === 401 && session && session.token === token) {
+                            setSession(null);
+                            if (!loader.classList.contains('Profile_Popup_Loader_On')) { drawPopup(); }
+                            updateStats();
+                        }
                     });
                 };
+                document.addEventListener('visibilitychange', updateStats);
+
                 window.addEventListener('hashchange', takeLogin);
                 drawPopup();
+                updateStats();
                 takeLogin();
+                // already logged in: pick up changes made on another device
+                if (session) {
+                    var savedToken = session.token;
+                    ask('GET', '/account', null, savedToken).then(function (data) {
+                        if (!session || session.token !== savedToken) { return; }
+                        setSession({ token: savedToken, account: data.account });
+                    }).catch(function (error) {
+                        if (error.status === 401 && session && session.token === savedToken) { setSession(null); }
+                    }).then(function () { if (!loader.classList.contains('Profile_Popup_Loader_On')) { drawPopup(); } });
+                }
             })();
         </script>
     </div>
