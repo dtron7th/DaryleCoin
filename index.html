@@ -2592,6 +2592,7 @@ round everything to the nearst 10th px.
             </button>
             <button class="Top_Right_Profile_Button" aria-label="Profile">
                 <svg viewBox="0 0 30 30" width="10" height="10"><circle cx="15" cy="11" r="5" fill="currentColor"/><path d="M5 26c0-6 4.5-9 10-9s10 3 10 9z" fill="currentColor"/></svg>
+                <img alt="" draggable="false" hidden>
             </button>
         </div>
         <style aria-label="Top_Right_Section_Style">
@@ -2629,6 +2630,14 @@ round everything to the nearst 10th px.
             }
             .Top_Right_Section_Build > button.Section_Intro_Shown {
                 opacity: 1;
+            }
+            .Top_Right_Profile_Button img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            .Top_Right_Profile_Button [hidden] {
+                display: none;
             }
         </style>
         <script aria-label="Top_Right_Section_Script">
@@ -3148,6 +3157,15 @@ round everything to the nearst 10th px.
                     <button class="Kin_Flow_Profile_Text_Button Kin_Flow_Group_Create_Button">Create</button>
                 </div>
             </div>
+            <div class="Kin_Flow_World_Window Kin_Flow_Login_Window" role="alertdialog" aria-label="Kin_Flow_Login_Window" aria-describedby="Kin_Flow_Login_Text">
+                <svg class="Kin_Flow_Login_Icon" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12" y2="17"/></svg>
+                <p class="Kin_Flow_Login_Text" id="Kin_Flow_Login_Text">You must be logged in or create an account</p>
+                <p class="Kin_Flow_Profile_Empty">The Sozin-X Login app for Android does both.</p>
+                <div class="Kin_Flow_Login_Actions">
+                    <button class="Kin_Flow_Profile_Text_Button Kin_Flow_Login_Close_Button">Close</button>
+                    <button class="Kin_Flow_Profile_Text_Button Kin_Flow_Login_Download_Button">Download Sozin-X Login</button>
+                </div>
+            </div>
         </div>
         <style aria-label="Kin_Flow_Style">
             .Kin_Flow {
@@ -3365,6 +3383,8 @@ round everything to the nearst 10th px.
                 cursor: var(--Main_Cursor);
             }
             .Kin_Flow_Profile_Title {
+                min-width: 0;
+                overflow-wrap: anywhere;
                 font-size: var(--Font_Size-2);
             }
             .Kin_Flow_Profile_Card {
@@ -3577,6 +3597,7 @@ round everything to the nearst 10th px.
                 min-width: 0;
             }
             .Kin_Flow_Profile_Post_Name {
+                overflow-wrap: anywhere;
                 font-size: 10px;
             }
             .Kin_Flow_Profile_Post_Time {
@@ -3831,13 +3852,26 @@ round everything to the nearst 10th px.
                 text-overflow: ellipsis;
                 white-space: nowrap;
             }
-            .Kin_Flow_World_Sample {
-                margin-left: 5px;
-                padding: 0 5px;
-                border: var(--Main_Div);
-                border-radius: 10px;
-                font-size: 8px;
-                opacity: 0.6;
+            .Kin_Flow_Login_Window {
+                align-items: center;
+                width: 300px;
+                padding: 20px;
+                text-align: center;
+                z-index: 4;
+            }
+            .Kin_Flow_Login_Icon {
+                flex: none;
+                color: #f0b840;
+            }
+            .Kin_Flow_Login_Window > .Kin_Flow_Login_Text {
+                font-size: 12px;
+            }
+            .Kin_Flow_Login_Actions {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+                margin-top: 5px;
             }
             .Kin_Flow_World_Name_Button {
                 padding: 0;
@@ -4486,8 +4520,12 @@ round everything to the nearst 10th px.
                 var avatarImage = $('.Kin_Flow_Profile_Image');
                 var avatarDefault = $('.Kin_Flow_Profile_Image_Default');
                 var avatarUrl = null;
+                var avatarRun = 0;
+                // while logged in, the account's picture is the profile image; otherwise it is the one saved in this browser
                 var showAvatar = function () {
+                    var run = ++avatarRun;
                     var apply = function (url) {
+                        if (run !== avatarRun) { return; }
                         avatarUrl = url;
                         avatarImage.hidden = !url;
                         avatarDefault.style.display = url ? 'none' : '';
@@ -4495,6 +4533,8 @@ round everything to the nearst 10th px.
                         root.querySelectorAll('.Kin_Flow_Profile_Post_Avatar').forEach(fillAvatar);
                         changed('profile');
                     };
+                    var accountPicture = window.Sozin_X_Account ? window.Sozin_X_Account.picture() : '';
+                    if (accountPicture) { apply(accountPicture); return Promise.resolve(); }
                     if (!state.avatar) { apply(null); return Promise.resolve(); }
                     return mediaUrl(state.avatar).then(apply);
                 };
@@ -4508,6 +4548,48 @@ round everything to the nearst 10th px.
                         box.replaceChildren(image);
                     }
                 };
+                // the saved profile image as a small square, the size the account keeps; '' when there is none
+                var avatarSquare = function () {
+                    if (!state.avatar) { return Promise.resolve(''); }
+                    return mediaUrl(state.avatar).then(function (url) {
+                        if (!url) { return ''; }
+                        return new Promise(function (resolve) {
+                            var image = new Image();
+                            image.onload = function () {
+                                var side = Math.min(image.naturalWidth, image.naturalHeight);
+                                var canvas = document.createElement('canvas');
+                                canvas.width = canvas.height = 256;
+                                canvas.getContext('2d').drawImage(image, (image.naturalWidth - side) / 2, (image.naturalHeight - side) / 2, side, side, 0, 0, 256, 256);
+                                resolve(canvas.toDataURL('image/jpeg', 0.85));
+                            };
+                            image.onerror = function () { resolve(''); };
+                            image.src = url;
+                        });
+                    }).catch(function () { return ''; });
+                };
+                // saves a new profile image to the account too; without a login this does nothing
+                var profileTitle = $('.Kin_Flow_Profile_Title');
+                var titleTimer = 0;
+                // while logged in, the title and the name on your own posts are the account's user name
+                var userName = function () { return (window.Sozin_X_Account && window.Sozin_X_Account.name()) || ''; };
+                var showTitle = function () {
+                    clearTimeout(titleTimer);
+                    profileTitle.textContent = userName() || 'Profile';
+                };
+                document.addEventListener('Sozin_X_Name_Changed', function () {
+                    showTitle();
+                    // Profile and World posts already on the page
+                    document.querySelectorAll('.Kin_Flow_My_Name').forEach(function (node) { node.textContent = userName() || 'You'; });
+                });
+                var sendAvatar = function (data) {
+                    if (!window.Sozin_X_Account) { return; }
+                    window.Sozin_X_Account.setPicture(data).catch(function () {
+                        profileTitle.textContent = 'Picture not saved to your account. Try again.';
+                        clearTimeout(titleTimer);
+                        titleTimer = setTimeout(showTitle, 6000);
+                    });
+                };
+                document.addEventListener('Sozin_X_Picture_Changed', function () { showAvatar(); });
                 var avatarInput = $('.Kin_Flow_Profile_Image_Input');
                 $('.Kin_Flow_Profile_Image_Edit_Button').addEventListener('click', function () { avatarInput.click(); });
                 avatarInput.addEventListener('change', function () {
@@ -4519,6 +4601,7 @@ round everything to the nearst 10th px.
                         state.avatar = id;
                         save();
                         showAvatar();
+                        avatarSquare().then(function (data) { if (data && state.avatar === id) { sendAvatar(data); } });
                         showPictures();
                     });
                 });
@@ -4589,7 +4672,7 @@ round everything to the nearst 10th px.
                     var avatar = make('div', 'Kin_Flow_Profile_Post_Avatar');
                     fillAvatar(avatar);
                     var who = make('div', 'Kin_Flow_Profile_Post_Who');
-                    who.appendChild(make('p', 'Kin_Flow_Profile_Post_Name', 'You'));
+                    who.appendChild(make('p', 'Kin_Flow_Profile_Post_Name Kin_Flow_My_Name', userName() || 'You'));
                     who.appendChild(make('p', 'Kin_Flow_Profile_Post_Time', timeAgo(post.time)));
                     var remove = make('button', 'Kin_Flow_Profile_Text_Button', 'Delete');
                     remove.addEventListener('click', function () {
@@ -4625,6 +4708,7 @@ round everything to the nearst 10th px.
                     commentInput.type = 'text';
                     commentInput.maxLength = 500;
                     commentInput.placeholder = 'Write a comment and press Enter';
+                    readyComment(commentInput);
                     commentInput.setAttribute('aria-label', 'Write a comment');
                     var showComments = function () {
                         var all = post.comments || [];
@@ -4637,6 +4721,7 @@ round everything to the nearst 10th px.
                     comment.addEventListener('click', function () { comments.dataset.open = '1'; showComments(); commentInput.focus(); });
                     commentInput.addEventListener('keydown', function (e) {
                         if (e.key !== 'Enter') { return; }
+                        if (!canPost()) { logIn(); return; }
                         var text = commentInput.value.trim();
                         if (!text) { return; }
                         post.comments = (post.comments || []).concat([{ text: text, time: Date.now() }]);
@@ -4658,6 +4743,44 @@ round everything to the nearst 10th px.
                     if (!posts.length) { list.appendChild(make('p', 'Kin_Flow_Profile_Empty', TABS[currentTab].empty)); }
                     posts.forEach(function (post) { list.appendChild(buildPost(post)); });
                 };
+                // ---- only people logged in to an account can post and comment ----
+                var canPost = function () { return !!(window.Sozin_X_Account && window.Sozin_X_Account.loggedIn()); };
+                // a guest who tries to post or comment gets this warning, with the button to download the login app
+                var loginWindow = document.querySelector('.Kin_Flow_Login_Window');
+                var warnOpen = function () { return loginWindow.classList.contains('Kin_Flow_World_Window_Open'); };
+                var closeWarn = function () { loginWindow.classList.remove('Kin_Flow_World_Window_Open'); };
+                var logIn = function () {
+                    loginWindow.classList.add('Kin_Flow_World_Window_Open');
+                    loginWindow.querySelector('.Kin_Flow_Login_Download_Button').focus({ preventScroll: true });
+                };
+                loginWindow.querySelector('.Kin_Flow_Login_Close_Button').addEventListener('click', closeWarn);
+                loginWindow.querySelector('.Kin_Flow_Login_Download_Button').addEventListener('click', function () {
+                    document.querySelector('.Profile_Popup_Download_Login_Button').click();
+                });
+                // clicks in the warning are not "outside" clicks for the windows under it, so a half-written post stays
+                loginWindow.addEventListener('click', function (e) { e.stopPropagation(); });
+                document.addEventListener('pointerdown', function (e) {
+                    if (warnOpen() && !loginWindow.contains(e.target)) { closeWarn(); }
+                }, true);
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape' && warnOpen()) { e.stopImmediatePropagation(); closeWarn(); }
+                }, true);
+                // text boxes stay read-only for guests; clicking one shows the warning
+                var guard = function (input) {
+                    input.addEventListener('click', function () { if (!canPost()) { logIn(); } });
+                };
+                var readyComment = function (input) {
+                    input.readOnly = !canPost();
+                    if (!input.dataset.guarded) { input.dataset.guarded = '1'; guard(input); }
+                };
+                guard($('.Kin_Flow_Profile_Composer_Input'));
+                var showPosting = function () {
+                    composerInput.readOnly = !canPost();
+                    composerInput.placeholder = TABS[currentTab].hint;
+                    if (canPost()) { closeWarn(); }
+                    document.querySelectorAll('.Kin_Flow_Profile_Post_Comment_Input').forEach(readyComment);
+                };
+                document.addEventListener('Sozin_X_Name_Changed', showPosting);
                 var clearAttachment = function () {
                     attachment = null;
                     composerFile.value = '';
@@ -4670,7 +4793,7 @@ round everything to the nearst 10th px.
                         tabButtons.forEach(function (b) { b.classList.remove('Kin_Flow_Profile_Posts_Tab_Active'); });
                         button.classList.add('Kin_Flow_Profile_Posts_Tab_Active');
                         currentTab = button.dataset.tab;
-                        composerInput.placeholder = TABS[currentTab].hint;
+                        showPosting();
                         // fade the new tab's posts in
                         list.classList.add('Kin_Flow_Profile_Posts_List_Switching');
                         showPosts();
@@ -4679,7 +4802,7 @@ round everything to the nearst 10th px.
                         list.classList.remove('Kin_Flow_Profile_Posts_List_Switching');
                     });
                 });
-                $('.Kin_Flow_Profile_Composer_Attach_Button').addEventListener('click', function () { composerFile.click(); });
+                $('.Kin_Flow_Profile_Composer_Attach_Button').addEventListener('click', function () { if (canPost()) { composerFile.click(); } else { logIn(); } });
                 composerFile.addEventListener('change', function () {
                     var file = composerFile.files[0];
                     if (!file) { return; }
@@ -4692,6 +4815,7 @@ round everything to the nearst 10th px.
                 $('.Kin_Flow_Profile_Composer_Remove_Button').addEventListener('click', clearAttachment);
                 // saves a new post (and its photo or video); resolves to the post, or null if the file could not be saved
                 var addPost = function (tab, text, attached, extra) {
+                    if (!canPost()) { return Promise.resolve(null); }
                     var stored = !attached ? Promise.resolve(null)
                         : attached.kind === 'image' ? storePicture(attached.file)
                         : (function () {
@@ -4710,6 +4834,7 @@ round everything to the nearst 10th px.
                     });
                 };
                 postButton.addEventListener('click', function () {
+                    if (!canPost()) { logIn(); return; }
                     var text = composerInput.value.trim();
                     if (!text && !attachment) { composerInput.focus(); return; }
                     postButton.disabled = true;
@@ -4781,7 +4906,11 @@ round everything to the nearst 10th px.
                     var id = viewing;
                     if (!id) { return; }
                     closeViewer();
-                    mediaDelete(id).then(function () {
+                    // when the account uses this same picture, it is removed there as well
+                    (state.avatar === id ? avatarSquare() : Promise.resolve('')).then(function (data) {
+                        if (data && window.Sozin_X_Account && window.Sozin_X_Account.picture() === data) { sendAvatar(''); }
+                        return mediaDelete(id);
+                    }).then(function () {
                         forgetUrl(id);
                         if (state.avatar === id) { state.avatar = null; }
                         state.posts.forEach(function (post) { if (post.media === id) { post.media = null; post.mediaKind = null; } });
@@ -4800,6 +4929,11 @@ round everything to the nearst 10th px.
                     addPost: addPost,
                     mediaUrl: mediaUrl,
                     avatarUrl: function () { return avatarUrl; },
+                    userName: userName,
+                    canPost: canPost,
+                    logIn: logIn,
+                    readyComment: readyComment,
+                    avatarSquare: avatarSquare,
                     setFriendCount: function (count) { state.friends = count; store(); showInfo(); }
                 };
                 document.addEventListener('Kin_Flow_Posts_Changed', function (e) {
@@ -4807,6 +4941,7 @@ round everything to the nearst 10th px.
                 });
 
                 showBio();
+                showPosting();
                 showInfo();
                 showPosts();
                 showAvatar();
@@ -4814,10 +4949,8 @@ round everything to the nearst 10th px.
             })();
 
             // ---- World tab ----
-            // There is no shared server yet, so "everyone on the site" is: your own posts (saved by the Profile tab in this browser)
-            // plus the sample people below. Set SAMPLE_DATA to false to hide the samples once real accounts exist.
+            // There is no shared server for posts yet, so this shows the posts made in this browser.
             (function () {
-                var SAMPLE_DATA = true;
                 var api = window.Kin_Flow_Profile;
                 var tab = document.querySelector('.Kin_Flow_Tab_World');
                 var kinFlow = document.querySelector('.Kin_Flow');
@@ -4839,47 +4972,7 @@ round everything to the nearst 10th px.
                     'Pickup': { title: 'Create pickup post', hint: 'What needs to be picked up?', detail: 'Pickup location' }
                 };
 
-                // ---- sample people and posts (only used while SAMPLE_DATA is true) ----
-                var SAMPLE_PEOPLE = [
-                    { id: 's1', name: 'Maya Johnson', color: '#c0563b', friend: true, since: now - 400 * DAY, place: 'Chicago, Illinois, United States', lat: 41.88, lon: -87.63 },
-                    { id: 's2', name: 'Carlos Rivera', color: '#3b7bc0', friend: true, since: now - 300 * DAY, place: 'Austin, Texas, United States', lat: 30.27, lon: -97.74 },
-                    { id: 's3', name: 'Aisha Bello', color: '#3ba06b', friend: true, since: now - 210 * DAY, place: 'Atlanta, Georgia, United States', lat: 33.75, lon: -84.39 },
-                    { id: 's4', name: 'Kenji Tanaka', color: '#8a5bc0', friend: true, since: now - 120 * DAY, place: 'Tokyo, Japan', lat: 35.68, lon: 139.69 },
-                    { id: 's5', name: 'Sofia Rossi', color: '#c09a3b', friend: true, since: now - 60 * DAY, place: 'Rome, Italy', lat: 41.9, lon: 12.5 },
-                    { id: 's6', name: 'Liam O\'Brien', color: '#3ba0a0', friend: false, place: 'Dublin, Ireland', lat: 53.35, lon: -6.26 },
-                    { id: 's7', name: 'Priya Patel', color: '#c03b7b', friend: false, place: 'Houston, Texas, United States', lat: 29.76, lon: -95.37 },
-                    { id: 's8', name: 'Lucas Martin', color: '#6b8a3b', friend: false, place: 'Lyon, France', lat: 45.76, lon: 4.84 }
-                ];
-                var SAMPLE_POSTS = [
-                    ['s1', 380, null, null, 'Just joined Kin Flow. Hello world!'],
-                    ['s1', 200, 'Traveling', 'Lisbon, Portugal', 'Two weeks in Lisbon. The food is unreal.'],
-                    ['s1', 30, 'Event', 'Saturday 7 PM, Riverside Park', 'Picnic and live music this weekend. Everyone is welcome.'],
-                    ['s1', 0.1, null, null, 'Finished my first marathon today!'],
-                    ['s2', 290, null, null, 'New job, new city. Wish me luck.'],
-                    ['s2', 90, 'Job', '$28/hr \u00b7 Austin, TX', 'Hiring a part-time electrician for a small shop.'],
-                    ['s2', 2, 'Shipping', 'Austin \u2192 Denver', 'Need a desk shipped to Denver this month. Will pay well.'],
-                    ['s3', 200, null, null, 'Sunsets here never get old.'],
-                    ['s3', 14, 'Pickup', 'Downtown library', 'Can someone pick up 3 boxes of books for the school drive?'],
-                    ['s3', 0.4, 'Traveling', 'Nairobi, Kenya', 'Heading home for the holidays.'],
-                    ['s4', 110, null, null, 'Built my first robot arm this week.'],
-                    ['s4', 5, 'Event', 'Dec 30 \u00b7 Tokyo Big Sight', 'Maker meetup at the end of the month. Bring your projects.'],
-                    ['s5', 50, null, null, 'Hello everyone, happy to be here.'],
-                    ['s5', 1, 'Job', 'Remote \u00b7 Contract', 'Looking for a designer for a small coffee brand.'],
-                    ['s6', 3, null, null, 'Morning hike before work. Best decision all week.'],
-                    ['s6', 0.2, 'Shipping', 'Dublin \u2192 London', 'Sending a bike to London. Anyone driving over?'],
-                    ['s7', 7, 'Traveling', 'Kyoto, Japan', 'Cherry blossom season plans are set.'],
-                    ['s7', 0.05, null, null, 'Started learning the piano at 30. Never too late.'],
-                    ['s8', 4, 'Pickup', 'Lyon train station', 'Need a package picked up tomorrow morning.'],
-                    ['s8', 0.6, 'Event', 'Friday \u00b7 Lyon', 'Board game night at my place.']
-                ];
                 var people = {};
-                var samplePosts = [];
-                if (SAMPLE_DATA) {
-                    SAMPLE_PEOPLE.forEach(function (person) { person.sample = true; people[person.id] = person; });
-                    samplePosts = SAMPLE_POSTS.map(function (row, i) {
-                        return { id: 'sample' + i, author: row[0], time: now - row[1] * DAY, topic: row[2], detail: row[3], text: row[4], liked: false, comments: [], sample: true };
-                    });
-                }
                 var friends = Object.keys(people).map(function (id) { return people[id]; }).filter(function (p) { return p.friend; });
                 if (api) { api.setFriendCount(friends.length); }
 
@@ -4958,7 +5051,7 @@ round everything to the nearst 10th px.
                 // every post on the site, newest first
                 var allPosts = function () {
                     var mine = api ? api.posts() : [];
-                    return mine.concat(samplePosts).sort(function (a, b) { return b.time - a.time; });
+                    return mine.slice().sort(function (a, b) { return b.time - a.time; });
                 };
 
                 // ---- post card (same look as the Profile tab's posts) ----
@@ -4969,12 +5062,10 @@ round everything to the nearst 10th px.
                     var avatar = make('div', 'Kin_Flow_Profile_Post_Avatar');
                     fillAvatar(avatar, person);
                     var who = make('div', 'Kin_Flow_Profile_Post_Who');
-                    var name = make(person ? 'button' : 'p', person ? 'Kin_Flow_World_Name_Button Kin_Flow_Profile_Post_Name' : 'Kin_Flow_Profile_Post_Name', person ? person.name : 'You');
+                    var name = make(person ? 'button' : 'p', person ? 'Kin_Flow_World_Name_Button Kin_Flow_Profile_Post_Name' : 'Kin_Flow_Profile_Post_Name Kin_Flow_My_Name', person ? person.name : (api && api.userName()) || 'You');
                     if (person && person.friend) { name.addEventListener('click', function () { openFriend(person); }); }
-                    if (person && person.sample) { var badge = make('span', 'Kin_Flow_World_Sample', 'Sample'); }
                     var nameRow = make('div');
                     nameRow.appendChild(name);
-                    if (badge) { nameRow.appendChild(badge); }
                     who.appendChild(nameRow);
                     var miles = milesTo(post);
                     who.appendChild(make('p', 'Kin_Flow_Profile_Post_Time', timeAgo(post.time) + (miles === null ? '' : ' \u00b7 ' + milesText(miles))));
@@ -4990,8 +5081,7 @@ round everything to the nearst 10th px.
                         card.appendChild(media);
                         api.mediaUrl(post.media).then(function (url) { if (url) { media.src = url; } else { media.remove(); } });
                     }
-                    // like and comment: your own posts are saved, sample posts only last until the page reloads
-                    var keep = function () { if (!post.sample && api) { api.save(); } };
+                    var keep = function () { if (api) { api.save(); } };
                     var actions = make('div', 'Kin_Flow_Profile_Post_Actions');
                     var like = make('button', 'Kin_Flow_Profile_Text_Button Kin_Flow_Profile_Post_Like_Button');
                     var showLike = function () {
@@ -5006,6 +5096,7 @@ round everything to the nearst 10th px.
                     commentInput.type = 'text';
                     commentInput.maxLength = 500;
                     commentInput.placeholder = 'Write a comment and press Enter';
+                    if (api) { api.readyComment(commentInput); }
                     commentInput.setAttribute('aria-label', 'Write a comment');
                     var showComments = function () {
                         var list = post.comments || [];
@@ -5017,7 +5108,8 @@ round everything to the nearst 10th px.
                     };
                     comment.addEventListener('click', function () { comments.dataset.open = '1'; showComments(); commentInput.focus(); });
                     commentInput.addEventListener('keydown', function (e) {
-                        if (e.key !== 'Enter') { return; }
+                        if (e.key !== 'Enter' || !api) { return; }
+                        if (!api.canPost()) { api.logIn(); return; }
                         var text = commentInput.value.trim();
                         if (!text) { return; }
                         post.comments = (post.comments || []).concat([{ text: text, time: Date.now() }]);
@@ -5160,6 +5252,7 @@ round everything to the nearst 10th px.
                 };
                 tab.querySelectorAll('.Kin_Flow_World_Create_Button').forEach(function (button) {
                     button.addEventListener('click', function () {
+                        if (api && !api.canPost()) { closeWindows(); api.logIn(); return; }
                         createType = button.dataset.type;
                         var info = CREATE[createType];
                         createWindow.querySelector('.Kin_Flow_Create_Title').textContent = info.title;
@@ -5185,6 +5278,7 @@ round everything to the nearst 10th px.
                     createPreview.hidden = false;
                 });
                 createPost.addEventListener('click', function () {
+                    if (!api || !api.canPost()) { if (api) { api.logIn(); } return; }
                     var text = createInput.value.trim();
                     var detail = createDetail.hidden ? '' : createDetail.value.trim();
                     if (!text && !attachment) { createInput.focus(); return; }
@@ -5295,7 +5389,7 @@ round everything to the nearst 10th px.
                 });
 
                 // used by the Message tab
-                window.Kin_Flow_World = { people: people, friends: friends, sample: SAMPLE_DATA, make: make, fillAvatar: fillAvatar, openFriend: openFriend };
+                window.Kin_Flow_World = { people: people, friends: friends, make: make, fillAvatar: fillAvatar, openFriend: openFriend };
 
                 showFriends();
                 showColumns();
@@ -5321,28 +5415,27 @@ round everything to the nearst 10th px.
                 var now = Date.now();
                 var GROUP_COLORS = ['#b0603b', '#3b8ac0', '#6b5bc0', '#3ba06b', '#c03b7b', '#c09a3b'];
 
-                // ---- sample chats: [who, minutes ago, text] ('me' is you) ----
-                var SAMPLE_CHATS = world.sample ? {
-                    s1: [['s1', 2900, 'Hey! Are you coming to the picnic Saturday?'], ['me', 2890, 'Yes, I will be there'], ['s1', 2885, 'Great, bring a blanket'], ['s1', 40, 'Did you see my marathon photos?']],
-                    s2: [['s2', 1500, 'The desk is ready to ship whenever you are'], ['me', 1440, 'Thanks, I will send the address tonight']],
-                    s3: [['s3', 300, 'I land in Nairobi on the 23rd'], ['s3', 299, 'Want anything from the market there?']],
-                    s4: [['s4', 6000, 'The robot arm finally picks up a cup'], ['me', 5990, 'That is amazing, send a video']]
-                } : {};
-                var SAMPLE_GROUPS = world.sample ? [
-                    { id: 'g1', name: 'Family', color: '#b0603b', members: ['s1', 's2'], sample: true, messages: [['s1', 600, 'Dinner at 7 on Sunday?'], ['s2', 590, 'Works for me'], ['me', 580, 'I will bring dessert']] },
-                    { id: 'g2', name: 'Road Trip 2027', color: '#3b8ac0', members: ['s3', 's4', 's5'], sample: true, messages: [['s3', 3000, 'Who is driving the first leg?'], ['s5', 2990, 'I can do it'], ['s4', 120, 'I booked the cabin!']] },
-                    { id: 'g3', name: 'Makers Club', color: '#6b5bc0', members: ['s4', 's2', 's6'], sample: true, messages: [['s6', 10000, 'Welcome to the club'], ['s4', 4000, 'Meetup is on Dec 30. Bring your projects.']] }
-                ] : [];
-
                 // ---- saved in this browser: messages you sent, groups you made, and how many messages you have read in each chat ----
                 var saved = {};
                 try { saved = JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) {}
                 var sent = saved.sent || {};
                 var read = saved.read || {};
                 var myGroups = saved.groups || [];
+                // clears what is left of the old sample people: messages to them, and groups made with them
+                var oldSample = /^(s[1-8]|g[1-3])$/;
+                [sent, read].forEach(function (all) { Object.keys(all).forEach(function (id) { if (oldSample.test(id)) { delete all[id]; } }); });
+                myGroups = myGroups.filter(function (group) {
+                    var before = group.members.length;
+                    group.members = group.members.filter(function (id) { return !oldSample.test(id); });
+                    if (group.members.length || !before) { return true; }
+                    delete sent[group.id];
+                    delete read[group.id];
+                    return false;
+                });
                 var store = function () {
                     try { localStorage.setItem(STORE_KEY, JSON.stringify({ sent: sent, read: read, groups: myGroups })); } catch (e) {}
                 };
+                store();
 
                 var chats = {};
                 var toMessage = function (row) { return { from: row[0], time: now - row[1] * MIN, text: row[2] }; };
@@ -5350,9 +5443,9 @@ round everything to the nearst 10th px.
                     chats[group.id] = { id: group.id, group: group, name: group.name, person: { name: group.name, color: group.color }, base: (group.messages || []).map(toMessage) };
                 };
                 world.friends.forEach(function (person) {
-                    chats[person.id] = { id: person.id, name: person.name, person: person, base: (SAMPLE_CHATS[person.id] || []).map(toMessage) };
+                    chats[person.id] = { id: person.id, name: person.name, person: person, base: [] };
                 });
-                SAMPLE_GROUPS.concat(myGroups).forEach(addGroupChat);
+                myGroups.forEach(addGroupChat);
 
                 var firstName = function (id) { return people[id] ? people[id].name.split(' ')[0] : 'Someone'; };
                 var messagesOf = function (chat) {
@@ -5639,7 +5732,7 @@ round everything to the nearst 10th px.
                     var members = Array.prototype.map.call(picks.querySelectorAll('input:checked'), function (box) { return box.value; });
                     if (!name) { groupNote.textContent = 'Give the group a name'; groupName.focus(); return; }
                     if (!members.length) { groupNote.textContent = 'Add at least one friend'; return; }
-                    var group = { id: 'g' + Date.now().toString(36), name: name, color: GROUP_COLORS[(myGroups.length + SAMPLE_GROUPS.length) % GROUP_COLORS.length], members: members, time: Date.now() };
+                    var group = { id: 'g' + Date.now().toString(36), name: name, color: GROUP_COLORS[myGroups.length % GROUP_COLORS.length], members: members, time: Date.now() };
                     myGroups.push(group);
                     store();
                     addGroupChat(group);
@@ -5983,6 +6076,8 @@ round everything to the nearst 10th px.
                 var popupMessage = popup.querySelector('.Profile_Popup_Message');
                 var iconImage = popup.querySelector('.Profile_Popup_Profile_Icon img');
                 var iconDefault = popup.querySelector('.Profile_Popup_Profile_Icon svg');
+                var topImage = document.querySelector('.Top_Right_Profile_Button img');
+                var topDefault = document.querySelector('.Top_Right_Profile_Button svg');
 
                 var loginId = null;      // the SHA-256 from the app, waiting for the user to press Login
                 var found = null;        // the account the server has for loginId, or null when it is new
@@ -6009,9 +6104,60 @@ round everything to the nearst 10th px.
                     if (data) { fallback.setAttribute('hidden', ''); } else { fallback.removeAttribute('hidden'); }
                 };
                 var openPopup = function () { popup.classList.add('Profile_Popup_Open'); };
+                // ---- one profile picture for the whole site ----
+                // The top-right button, this menu and Kin Flow all show the account's picture.
+                // Without one, they show the profile image saved in Kin Flow in this browser.
+                var sending = null;      // a picture from Kin Flow on its way to the server
+                var sends = 0;
+                var shownPicture = '';
+                var accountPicture = function () {
+                    if (!session) { return ''; }
+                    return (sending === null ? session.account.picture : sending) || '';
+                };
+                var drawPicture = function () {
+                    var own = accountPicture();
+                    var data = own || (window.Kin_Flow_Profile && window.Kin_Flow_Profile.avatarUrl()) || '';
+                    showPicture(iconImage, iconDefault, data);
+                    showPicture(topImage, topDefault, data);
+                    if (own !== shownPicture) {
+                        shownPicture = own;
+                        document.dispatchEvent(new CustomEvent('Sozin_X_Picture_Changed'));
+                    }
+                };
+                document.addEventListener('Kin_Flow_Posts_Changed', function (e) {
+                    if (e.detail === 'profile') { drawPicture(); }
+                });
+                window.Sozin_X_Account = {
+                    name: function () { return (session && session.account.name) || ''; },
+                    loggedIn: function () { return !!session; },
+                    picture: accountPicture,
+                    setPicture: function (data) {
+                        if (!session) { return Promise.resolve(); }
+                        var token = session.token, account = session.account, run = ++sends;
+                        sending = data;
+                        drawPicture();
+                        return ask('POST', '/account', { name: account.name, gender: account.gender, country: account.country, picture: data }, token).then(function (answer) {
+                            if (run !== sends) { return; }
+                            sending = null;
+                            if (session && session.token === token) { setSession({ token: token, account: answer.account }); }
+                            drawPopup();
+                        }, function (error) {
+                            if (run !== sends) { return; }
+                            sending = null;
+                            if (error.status === 401 && session && session.token === token) { setSession(null); }
+                            drawPopup();
+                            throw error;
+                        });
+                    }
+                };
+                var shownName = '';
                 var drawPopup = function () {
                     var account = session && session.account;
-                    showPicture(iconImage, iconDefault, account ? account.picture : '');
+                    drawPicture();
+                    if (window.Sozin_X_Account.name() !== shownName) {
+                        shownName = window.Sozin_X_Account.name();
+                        document.dispatchEvent(new CustomEvent('Sozin_X_Name_Changed'));
+                    }
                     nameButton.textContent = loginId ? (lookedUp ? 'Finish Login' : 'Try Again') : account ? account.name : '';
                     nameButton.title = loginId ? 'Finish logging in' : 'Open your account';
                     nameButton.hidden = !nameButton.textContent;
@@ -6038,6 +6184,13 @@ round everything to the nearst 10th px.
                     country.value = account.country || '';
                     setGender(account.gender || '');
                     setDraftPicture(account.picture);
+                    // no account picture yet: start with the one from Kin Flow
+                    if (!account.picture && window.Kin_Flow_Profile) {
+                        var during = opened;
+                        window.Kin_Flow_Profile.avatarSquare().then(function (data) {
+                            if (data && opened === during && !draftPicture) { setDraftPicture(data); }
+                        });
+                    }
                     message.textContent = '';
                     // already logged in: the same window is where the account is changed
                     $('.Account_Login_Button').textContent = loginId ? 'Login' : 'Save';
@@ -6091,6 +6244,8 @@ round everything to the nearst 10th px.
                         ? ask('POST', '/login', Object.assign({ login: loginId }, profile))
                         : ask('POST', '/account', profile, token);
                     sent.then(function (data) {
+                        sends++;
+                        sending = null;
                         setSession({ token: data.token || token, account: data.account });
                         loginId = null;
                         updateStats();
@@ -6106,6 +6261,8 @@ round everything to the nearst 10th px.
                 });
                 $('.Account_Logout_Button').addEventListener('click', function () {
                     if (session) { ask('POST', '/logout', {}, session.token).catch(function () {}).then(updateStats); }
+                    sends++;
+                    sending = null;
                     setSession(null);
                     closeWindow();
                     drawPopup();
@@ -6193,9 +6350,10 @@ round everything to the nearst 10th px.
                 takeLogin();
                 // already logged in: pick up changes made on another device
                 if (session) {
-                    var savedToken = session.token;
+                    var savedSession = session, savedToken = session.token;
                     ask('GET', '/account', null, savedToken).then(function (data) {
-                        if (!session || session.token !== savedToken) { return; }
+                        // skip when the account was changed here in the meantime: this answer is older
+                        if (session !== savedSession) { return; }
                         setSession({ token: savedToken, account: data.account });
                     }).catch(function (error) {
                         if (error.status === 401 && session && session.token === savedToken) { setSession(null); }
