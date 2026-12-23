@@ -1587,10 +1587,6 @@ round everything to the nearst 10th px.
             document.addEventListener('DOMContentLoaded', function () {
                 var win = document.querySelector('.Create_Account_Window');
                 var close = function () { win.classList.remove('Create_Account_Window_Open'); };
-                document.querySelector('.Profile_Popup_Create_Account_Button').addEventListener('click', function (event) {
-                    event.stopPropagation();
-                    win.classList.add('Create_Account_Window_Open');
-                });
                 document.querySelector('.Create_Account_Window_Close_Button').addEventListener('click', close);
                 var tabs = win.querySelectorAll('.Create_Account_Tab');
                 var panels = win.querySelectorAll('.Create_Account_Panel');
@@ -2664,12 +2660,15 @@ round everything to the nearst 10th px.
 
         <div class="Div_Window Profile_Popup">
             <div class="Profile_Popup_Build" aria-label="Profile_Popup_Build">
-                <button class="Profile_Popup_Create_Account_Button">
-                    <span class="Profile_Popup_List_Icon">
-                        <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
-                    </span>
-                    <span class="Profile_Popup_List_Text">Create Account</span>
-                </button>
+                <span class="Profile_Popup_Profile_Icon" role="img" aria-label="Profile">
+                    <svg viewBox="0 0 30 30" width="14" height="14" aria-hidden="true"><circle cx="15" cy="11" r="5" fill="currentColor"/><path d="M5 26c0-6 4.5-9 10-9s10 3 10 9z" fill="currentColor"/></svg>
+                    <img alt="" draggable="false" hidden>
+                </span>
+                <div class="Profile_Popup_Login" aria-label="Profile_Popup_Login">
+                    <div class="Profile_Popup_Loader" aria-hidden="true"><div class="Profile_Popup_Loader_Fill"></div></div>
+                    <button class="Profile_Popup_Name_Button" hidden></button>
+                </div>
+                <button class="Profile_Popup_Download_Login_Button" title="Sozin-X Login for Android">Download Sozin-X Login</button>
             </div>
             <style aria-label="Profile_Popup_Style">
                 .Profile_Popup {
@@ -2697,45 +2696,47 @@ round everything to the nearst 10th px.
                     background: none;
                     border: none;
                 }
-                .Profile_Popup_Create_Account_Button {
-                    display: flex;
-                    align-items: center;
-                    gap: 10px;
-                    width: calc(100% - 20px);
-                    height: 40px;
-                    margin: 10px;
-                    padding: 0 10px;
-                    border: none;
-                    border-radius: 10px;
-                    background: transparent;
-                    color: var(--Main_Text_Color);
-                    cursor: var(--Main_Cursor);
-                    font-size: var(--Font_Size-1);
-                    text-align: left;
-                    transition: background 0.2s;
-                }
-                .Profile_Popup_Create_Account_Button:active {
-                    transform: scale(0.98);
-                }
-                .Profile_Popup_List_Icon {
+                .Profile_Popup_Profile_Icon {
+                    position: absolute;
+                    top: 10px;
+                    left: 10px;
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    flex-shrink: 0;
                     width: 30px;
                     height: 30px;
                     border-radius: 50%;
                     background: var(--Main_UI_Background);
+                    color: var(--Main_Text_Color);
                 }
-                .Profile_Popup_List_Text {
-                    flex: 1;
-                    font-weight: 600;
+                .Profile_Popup_Download_Login_Button {
+                    position: absolute;
+                    left: 10px;
+                    right: 10px;
+                    bottom: 10px;
+                    height: 20px;
+                    padding: 0 8px;
+                    border: var(--Main_Button);
+                    border-radius: 20px;
+                    background: var(--Main_UI_Background);
+                    color: var(--Main_Text_Color);
+                    font-size: var(--Font_Size-1);
+                    font-family: var(--Font_Family);
+                    font-weight: normal;
+                    cursor: var(--Main_Cursor);
+                }
+                .Profile_Popup_Download_Login_Button:active {
+                    transform: scale(0.98);
                 }
             </style>
             <script aria-label="Profile_Popup_Script">
                 (function () {
                     var button = document.querySelector('.Top_Right_Profile_Button');
                     var popup = document.querySelector('.Profile_Popup');
+                    // downloads the newest Sozin-X Login app for Android
+                    document.querySelector('.Profile_Popup_Download_Login_Button').addEventListener('click', function () {
+                        window.location.href = 'https://raw.githubusercontent.com/dtron7th/Sozin-X-Login/main/Sozin-X%20Login.apk';
+                    });
                     button.addEventListener('click', function (event) {
                         event.stopPropagation();
                         popup.classList.toggle('Profile_Popup_Open');
@@ -5592,6 +5593,426 @@ round everything to the nearst 10th px.
             })();
         </script>
     </div>
-    
+    <!-- Account window: opens after the Sozin-X Login app hands over a login (sozin-x.com/#login=...) -->
+    <div class="Div_Window Account_Window" role="dialog" aria-label="Account_Window">
+        <form class="Account_Window_Build" aria-label="Account_Window_Build" novalidate>
+            <p class="Account_Window_Title">Your Account</p>
+            <div class="Account_Picture_Box">
+                <svg class="Account_Picture_Default" viewBox="0 0 30 30" width="50" height="50" aria-hidden="true"><circle cx="15" cy="11" r="5" fill="currentColor"/><path d="M5 26c0-6 4.5-9 10-9s10 3 10 9z" fill="currentColor"/></svg>
+                <img class="Account_Picture" alt="Profile picture" draggable="false" hidden>
+            </div>
+            <button class="Account_Button Account_Picture_Button" type="button">Change Picture</button>
+            <input class="Account_Picture_File" type="file" accept="image/*" hidden>
+            <label class="Account_Label" for="Account_Name">User Name</label>
+            <input class="Account_Field Account_Name" id="Account_Name" type="text" maxlength="24" autocomplete="off" spellcheck="false">
+            <p class="Account_Label">Male / Female</p>
+            <div class="Account_Genders" role="radiogroup" aria-label="Male or female">
+                <button class="Account_Button Account_Gender" type="button" role="radio" aria-checked="false" data-gender="Male">Male</button>
+                <button class="Account_Button Account_Gender" type="button" role="radio" aria-checked="false" data-gender="Female">Female</button>
+            </div>
+            <label class="Account_Label" for="Account_Country">Country</label>
+            <select class="Account_Field Account_Country" id="Account_Country"></select>
+            <p class="Account_Message" role="status"></p>
+            <div class="Account_Actions">
+                <button class="Account_Button Account_Close_Button" type="button">Close</button>
+                <button class="Account_Button Account_Login_Button" type="submit">Login</button>
+            </div>
+        </form>
+        <style aria-label="Account_Window_Style">
+            .Account_Window {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                width: min(430px, calc(100% - 20px));
+                height: min(560px, calc(100dvh - 20px));
+                border: var(--Main_Div);
+                border-radius: 10px;
+                background: #2b2b2bb3;
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                transform: translate(-50%, -50%) scale(0.96);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.4s ease-out, transform 0.4s ease-out, display 0.4s allow-discrete;
+                z-index: 25;
+                display: none;
+                overflow: hidden;
+            }
+            .Account_Window.Account_Window_Open {
+                display: block;
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+                pointer-events: auto;
+            }
+            @starting-style {
+                .Account_Window.Account_Window_Open {
+                    opacity: 0;
+                    transform: translate(-50%, -50%) scale(0.96);
+                }
+            }
+            .Account_Window [hidden] {
+                display: none;
+            }
+            .Account_Window > .Account_Window_Build {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                width: 100%;
+                height: 100%;
+                padding: 20px 40px;
+                border: none;
+                background: none;
+                overflow-y: auto;
+                scrollbar-width: none;
+            }
+            .Account_Window p,
+            .Account_Window label {
+                color: var(--Main_Text_Color);
+                font-size: 12px;
+                font-weight: normal;
+            }
+            .Account_Window_Title {
+                text-align: center;
+            }
+            .Account_Picture_Box {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                align-self: center;
+                flex-shrink: 0;
+                width: 100px;
+                height: 100px;
+                margin-top: 8px;
+                border: var(--Main_Div);
+                border-radius: 50%;
+                background: var(--Main_UI_Background);
+                color: var(--Main_Text_Color);
+                overflow: hidden;
+            }
+            .Account_Picture {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            .Account_Button {
+                flex-shrink: 0;
+                height: 30px;
+                padding: 0 16px;
+                border: var(--Main_Button);
+                border-radius: 20px;
+                background: var(--Main_UI_Background);
+                color: var(--Main_Text_Color);
+                font-size: 12px;
+                font-weight: normal;
+                cursor: var(--Main_Cursor);
+                transition: background 0.2s;
+            }
+            .Account_Button:active {
+                transform: scale(0.98);
+            }
+            .Account_Picture_Button {
+                align-self: center;
+                margin-bottom: 4px;
+            }
+            .Account_Label {
+                margin-top: 6px;
+            }
+            .Account_Field {
+                flex-shrink: 0;
+                width: 100%;
+                height: 34px;
+                padding: 0 12px;
+                border: var(--Main_Input);
+                border-radius: 10px;
+                outline: none;
+                background: var(--Main_UI_Background);
+                color: var(--Main_Text_Color);
+                font-size: 14px;
+            }
+            .Account_Field:focus-visible,
+            .Account_Button:focus-visible {
+                border-color: #ffffff99;
+            }
+            .Account_Name {
+                cursor: text;
+                user-select: text;
+            }
+            .Account_Country option {
+                background: #2b2b2b;
+                color: #ffffff;
+            }
+            .Account_Genders,
+            .Account_Actions {
+                display: flex;
+                gap: 10px;
+                border: none;
+                background: none;
+            }
+            .Account_Genders > button,
+            .Account_Actions > button {
+                flex: 1;
+            }
+            .Account_Gender[aria-checked="true"],
+            .Account_Login_Button {
+                background: #2196f3cc;
+            }
+            .Account_Window .Account_Message {
+                min-height: 16px;
+                margin-top: auto;
+                text-align: center;
+            }
+
+            /* the profile menu: loader, then the user's name */
+            .Profile_Popup_Login {
+                position: absolute;
+                top: 10px;
+                left: 50px;
+                right: 10px;
+                height: 30px;
+                display: flex;
+                align-items: center;
+                border: none;
+                background: none;
+            }
+            .Profile_Popup_Loader {
+                width: 100%;
+                height: 3px;
+                border: none;
+                border-radius: 3px;
+                background: #ffffff33;
+                overflow: hidden;
+                opacity: 0;
+                transition: opacity 0.4s;
+            }
+            .Profile_Popup_Loader.Profile_Popup_Loader_On {
+                opacity: 1;
+            }
+            .Profile_Popup_Loader_Fill {
+                width: 0;
+                height: 100%;
+                border-radius: 3px;
+                background: #2196f3;
+            }
+            .Profile_Popup_Login > .Profile_Popup_Name_Button {
+                position: absolute;
+                inset: 0;
+                padding: 0;
+                border: none;
+                outline: none;
+                background: none;
+                color: var(--Main_Text_Color);
+                font-size: 12px;
+                font-weight: normal;
+                text-align: left;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                cursor: var(--Main_Cursor);
+            }
+            .Profile_Popup_Login > .Profile_Popup_Name_Button[hidden] {
+                display: none;
+            }
+            .Profile_Popup_Profile_Icon {
+                overflow: hidden;
+            }
+            .Profile_Popup_Profile_Icon img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            .Profile_Popup_Profile_Icon [hidden] {
+                display: none;
+            }
+        </style>
+        <script aria-label="Account_Window_Script">
+            (function () {
+                // ---- where accounts are kept ----
+                // There is no account server yet, so accounts are saved in this browser only.
+                // This is not a secure login: nothing paid (like Pro) should trust it until a server checks it.
+                // To add the server, replace the functions in "store"; the rest of the script stays the same.
+                var ACCOUNTS_KEY = 'Sozin_X_Accounts';
+                var CURRENT_KEY = 'Sozin_X_Current_Account';
+                var store = {
+                    all: function () {
+                        try { return JSON.parse(localStorage.getItem(ACCOUNTS_KEY)) || {}; } catch (e) { return {}; }
+                    },
+                    get: function (id) {
+                        var accounts = store.all();
+                        return Object.prototype.hasOwnProperty.call(accounts, id) ? accounts[id] : null;
+                    },
+                    save: function (id, account) {
+                        try {
+                            var accounts = store.all();
+                            accounts[id] = account;
+                            localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+                            return true;
+                        } catch (e) { return false; }
+                    },
+                    current: function () {
+                        try { return localStorage.getItem(CURRENT_KEY); } catch (e) { return null; }
+                    },
+                    setCurrent: function (id) {
+                        try { localStorage.setItem(CURRENT_KEY, id); return true; } catch (e) { return false; }
+                    }
+                };
+
+                var win = document.querySelector('.Account_Window');
+                var $ = function (selector) { return win.querySelector(selector); };
+                var form = $('.Account_Window_Build');
+                var nameInput = $('.Account_Name');
+                var country = $('.Account_Country');
+                var message = $('.Account_Message');
+                var picture = $('.Account_Picture');
+                var pictureDefault = $('.Account_Picture_Default');
+                var pictureFile = $('.Account_Picture_File');
+                var genders = win.querySelectorAll('.Account_Gender');
+                var popup = document.querySelector('.Profile_Popup');
+                var loader = popup.querySelector('.Profile_Popup_Loader');
+                var loaderFill = popup.querySelector('.Profile_Popup_Loader_Fill');
+                var nameButton = popup.querySelector('.Profile_Popup_Name_Button');
+                var iconImage = popup.querySelector('.Profile_Popup_Profile_Icon img');
+                var iconDefault = popup.querySelector('.Profile_Popup_Profile_Icon svg');
+
+                var loginId = null;      // the SHA-256 from the app, waiting for the user to press Login
+                var editing = null;      // the account id shown in the window
+                var draftPicture = '';
+                var draftGender = '';
+                var loading = 0;
+
+                // ---- country list, named by the browser ----
+                var codes = ('AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI CV KH CM CA CF TD CL CN CO KM CG CD CR CI HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HK HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KI KP KR XK KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MH MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NL NZ NI NE NG MK NO OM PK PW PS PA PG PY PE PH PL PT PR QA RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA SS ES LK SD SR SE CH SY TW TJ TZ TH TL TG TO TT TN TR TM TV UG UA AE GB US UY UZ VU VA VE VN YE ZM ZW').split(' ');
+                var regionNames = null;
+                try { regionNames = new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) {}
+                country.appendChild(new Option('Choose your country', ''));
+                codes.map(function (code) { return { code: code, name: regionNames ? regionNames.of(code) : code }; })
+                    .sort(function (a, b) { return a.name.localeCompare(b.name); })
+                    .forEach(function (c) { country.appendChild(new Option(c.name, c.code)); });
+
+                // ---- profile menu ----
+                var showPicture = function (img, fallback, data) {
+                    if (data) { img.src = data; } else { img.removeAttribute('src'); }
+                    img.hidden = !data;
+                    if (data) { fallback.setAttribute('hidden', ''); } else { fallback.removeAttribute('hidden'); }
+                };
+                var openPopup = function () { popup.classList.add('Profile_Popup_Open'); };
+                var drawPopup = function () {
+                    var account = store.get(store.current());
+                    showPicture(iconImage, iconDefault, account ? account.picture : '');
+                    nameButton.textContent = loginId ? 'Finish Login' : account ? account.name : '';
+                    nameButton.title = loginId ? 'Finish logging in' : 'Open your account';
+                    nameButton.hidden = !nameButton.textContent;
+                };
+
+                // ---- account window ----
+                var setGender = function (value) {
+                    draftGender = value;
+                    genders.forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.gender === value)); });
+                };
+                var setDraftPicture = function (data) {
+                    draftPicture = data || '';
+                    showPicture(picture, pictureDefault, draftPicture);
+                };
+                var openWindow = function (id) {
+                    var account = store.get(id) || {};
+                    editing = id;
+                    nameInput.value = account.name || '';
+                    country.value = account.country || '';
+                    setGender(account.gender || '');
+                    setDraftPicture(account.picture);
+                    message.textContent = '';
+                    // already logged in: the same window is where the account is changed
+                    $('.Account_Login_Button').textContent = loginId ? 'Login' : 'Save';
+                    win.classList.add('Account_Window_Open');
+                };
+                var closeWindow = function () {
+                    win.classList.remove('Account_Window_Open');
+                    editing = null;
+                };
+                genders.forEach(function (b) {
+                    b.addEventListener('click', function () { setGender(b.dataset.gender); });
+                });
+                $('.Account_Picture_Button').addEventListener('click', function () { pictureFile.click(); });
+                pictureFile.addEventListener('change', function () {
+                    var file = pictureFile.files[0];
+                    pictureFile.value = '';
+                    if (!file) { return; }
+                    var url = URL.createObjectURL(file);
+                    var image = new Image();
+                    var forId = editing;
+                    image.onload = function () {
+                        // cropped to a small square so it saves quickly
+                        var side = Math.min(image.naturalWidth, image.naturalHeight);
+                        var canvas = document.createElement('canvas');
+                        canvas.width = canvas.height = 256;
+                        canvas.getContext('2d').drawImage(image, (image.naturalWidth - side) / 2, (image.naturalHeight - side) / 2, side, side, 0, 0, 256, 256);
+                        URL.revokeObjectURL(url);
+                        if (editing !== forId) { return; }
+                        setDraftPicture(canvas.toDataURL('image/jpeg', 0.85));
+                        message.textContent = '';
+                    };
+                    image.onerror = function () {
+                        URL.revokeObjectURL(url);
+                        message.textContent = 'That picture could not be opened. Try another one.';
+                    };
+                    image.src = url;
+                });
+                form.addEventListener('submit', function (event) {
+                    event.preventDefault();
+                    var name = nameInput.value.replace(/\s+/g, ' ').trim();
+                    var missing = !name ? 'Enter a user name.' : !draftGender ? 'Choose male or female.' : !country.value ? 'Choose your country.' : '';
+                    if (missing) { message.textContent = missing; return; }
+                    if (!store.save(editing, { name: name, gender: draftGender, country: country.value, picture: draftPicture }) || !store.setCurrent(editing)) {
+                        message.textContent = 'This browser could not save your account. Check that site data is allowed.';
+                        return;
+                    }
+                    loginId = null;
+                    closeWindow();
+                    drawPopup();
+                    openPopup();
+                });
+                $('.Account_Close_Button').addEventListener('click', function () { closeWindow(); drawPopup(); });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape' && win.classList.contains('Account_Window_Open')) { closeWindow(); drawPopup(); }
+                });
+                nameButton.addEventListener('click', function () { openWindow(loginId || store.current()); });
+                // clicks in the window are not "outside" clicks for the profile menu
+                win.addEventListener('click', function (event) { event.stopPropagation(); });
+
+                // ---- login handed over by the app ----
+                var runLoader = function (done) {
+                    var run = ++loading, start = performance.now(), length = 1800;
+                    nameButton.hidden = true;
+                    loaderFill.style.width = '0';
+                    loader.classList.add('Profile_Popup_Loader_On');
+                    var step = function (now) {
+                        if (run !== loading) { return; }
+                        var t = Math.min(1, Math.max(0, now - start) / length);
+                        loaderFill.style.width = ((1 - Math.pow(1 - t, 2)) * 100) + '%';
+                        if (t < 1) { requestAnimationFrame(step); return; }
+                        loader.classList.remove('Profile_Popup_Loader_On');
+                        done();
+                    };
+                    requestAnimationFrame(step);
+                };
+                var takeLogin = function () {
+                    var match = /^#login=([0-9a-f]{64})$/.exec(location.hash);
+                    if (!match) { return; }
+                    // take the code out of the address bar and history right away
+                    history.replaceState(null, '', location.pathname + location.search);
+                    closeWindow();
+                    loginId = match[1];
+                    openPopup();
+                    runLoader(function () {
+                        drawPopup();
+                        openWindow(loginId);
+                    });
+                };
+                window.addEventListener('hashchange', takeLogin);
+                drawPopup();
+                takeLogin();
+            })();
+        </script>
+    </div>
+
 </body>
 </html>
