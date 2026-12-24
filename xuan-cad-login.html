@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- Xuan CAD opens this page to log in. If someone is logged in on this website, it gets a one-time code for the app and sends it
+     back to Xuan CAD; otherwise it tells Xuan CAD that nobody is logged in, and the app opens Sozin-X Login. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <meta name="referrer" content="no-referrer">
+    <title>Xuan CAD Login</title>
+</head>
+<body>
+<div class="Xuan_Login_Div">
+    <div class="Xuan_Login_Div_Build" aria-label="Xuan_Login_Div_Build">
+        <h1 class="Xuan_Login_Title">Logging In</h1>
+        <div class="Xuan_Login_Loader"><span></span></div>
+        <p class="Xuan_Login_Message" aria-live="polite">Checking your account...</p>
+        <a class="Xuan_Login_Button" hidden>Open Xuan CAD</a>
+    </div>
+
+    <style aria-label="Xuan_Login_Div_Style">
+        @font-face { font-family: 'Geist'; src: url('/Fonts/geist-font-v1.9.2/geist-font/Geist/webfonts/Geist-Regular.woff2') format('woff2'); }
+        * { box-sizing: border-box; margin: 0; }
+        body { background: #181818; color: #e6e6e6; font: 16px/1.5 'Geist', sans-serif; }
+        .Xuan_Login_Div { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .Xuan_Login_Div_Build { width: 340px; max-width: 100%; text-align: center; }
+        .Xuan_Login_Title { font-size: 30px; font-weight: 400; animation: Xuan_Login_Fade 1.6s ease both; }
+        .Xuan_Login_Loader { height: 4px; margin: 20px 0; border-radius: 2px; background: #2b2b2b; overflow: hidden; }
+        .Xuan_Login_Loader span { display: block; width: 35%; height: 100%; border-radius: 2px; background: #3b82f6; animation: Xuan_Login_Run 1.3s ease-in-out infinite; }
+        .Xuan_Login_Message { color: #a8a8a8; }
+        .Xuan_Login_Button { display: inline-block; margin-top: 20px; padding: 10px 30px; border-radius: 10px; background: #3b82f6; color: #fff; text-decoration: none; }
+        [hidden] { display: none; }
+        @keyframes Xuan_Login_Fade { from { opacity: 0; } }
+        @keyframes Xuan_Login_Run { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+    </style>
+
+    <script src="xuan-cad-login-config.js"></script>
+    <script aria-label="Xuan_Login_Div_Script">
+        (function () {
+            var $ = function (s) { return document.querySelector(s); };
+            var match = /^#c=([0-9a-f]{64})$/.exec(location.hash);
+            history.replaceState(null, '', location.pathname);
+            var finish = function (words, button) {
+                $('.Xuan_Login_Title').textContent = words[0];
+                $('.Xuan_Login_Message').textContent = words[1];
+                $('.Xuan_Login_Loader').hidden = true;
+                if (button) { $('.Xuan_Login_Button').hidden = false; }
+            };
+            if (!match) { finish(['Xuan CAD Login', 'Press Login in Xuan CAD to start.']); return; }
+            // names the app itself, so no other app on the tablet can get the code. The code is also useless without the secret Xuan CAD kept.
+            var goBack = function (answer, words) {
+                var link = 'intent://login?' + answer + '#Intent;scheme=xuancad;package=com.sozinx.edgecad;end';
+                $('.Xuan_Login_Button').href = link;
+                finish(words, true);        // the button is for browsers that only open an app after a tap
+                location.href = link;
+            };
+            var session = null;
+            try { session = JSON.parse(localStorage.getItem('Sozin_X_Session')); } catch (e) {}
+            var out = function () { goBack('state=out', ['Not logged in', 'Going back to Xuan CAD to open Sozin-X Login.']); };
+            if (!session || !session.token) { out(); return; }
+            fetch(window.XUAN_COLLAB.server + '/grant', {
+                method: 'POST',
+                headers: { 'content-type': 'application/json', authorization: 'Bearer ' + session.token },
+                body: JSON.stringify({ challenge: match[1] })
+            }).then(function (r) {
+                if (r.status === 401) { out(); return; }
+                return r.json().then(function (d) {
+                    if (!r.ok) { finish(['That did not work', d.error || 'Go back to Xuan CAD and try again.']); return; }
+                    goBack('code=' + d.code, ['Logged in', 'Returning your account to Xuan CAD.']);
+                });
+            }).catch(function () { finish(['That did not work', 'Check your internet, then go back to Xuan CAD and press Login again.']); });
+        })();
+    </script>
+</div>
+</body>
+</html>
