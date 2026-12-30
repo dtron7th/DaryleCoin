@@ -630,30 +630,25 @@ round everything to the nearst 10th px.
                 <p class="Cad_Pro_Small">Pro renews every month until you cancel. Cancel any time and keep Pro until the end of the month you paid for. Xuan AI has an hourly and a weekly usage limit, and needs an internet connection. Prices are in US dollars. By subscribing you agree to the <a href="xuan-cad-terms.html">Terms</a>.</p>
             </div>
 
-            <form class="Cad_Pro_Form" data-view="account" hidden>
-                <p class="Cad_Pro_Lead">Pro belongs to your Xuan CAD account. Sign in here any time to see your Pro key.</p>
-                <label>Email<input type="email" name="email" autocomplete="username" required></label>
-                <label>Password<input type="password" name="password" autocomplete="current-password" minlength="6" required></label>
+            <div class="Cad_Pro_Form" data-view="account" hidden>
+                <p class="Cad_Pro_Lead">Pro belongs to your Sozin-X account. Log in with the Sozin-X Login app on your Android device:</p>
+                <ol class="Cad_Pro_Steps">
+                    <li>Press Log in. Sozin-X Login opens: scan your ID.</li>
+                    <li>Tap the QR code. sozin-x.com opens: press Login there.</li>
+                    <li>Come back to this page.</li>
+                </ol>
                 <div class="Cad_Pro_Row">
-                    <button class="Cad_Pro_Button Cad_Pro_Button_Main" type="submit">Sign in</button>
-                    <button class="Cad_Pro_Button" type="button" data-do="create">Create account</button>
+                    <button class="Cad_Pro_Button Cad_Pro_Button_Main" data-do="login">Log in</button>
                 </div>
-                <button class="Cad_Pro_Link" type="button" data-do="forgot">Forgot password?</button>
-            </form>
-
-            <div class="Cad_Pro_Form" data-view="verify" hidden>
-                <p class="Cad_Pro_Lead">Open the link we sent to <b data-email></b>, then come back here. It may be in your spam folder.</p>
-                <div class="Cad_Pro_Row">
-                    <button class="Cad_Pro_Button Cad_Pro_Button_Main" data-do="verified">I've confirmed it</button>
-                    <button class="Cad_Pro_Button" data-do="resend">Send it again</button>
-                </div>
-                <label>Link shows an error? Copy it from the email and paste it here<input type="text" name="link" autocomplete="off" spellcheck="false" placeholder="https://"></label>
-                <div class="Cad_Pro_Row"><button class="Cad_Pro_Button" data-do="link">Confirm with this link</button></div>
             </div>
 
-            <div class="Cad_Pro_Form" data-view="reset" hidden>
-                <label>New password<input type="password" name="newpass" autocomplete="new-password" minlength="6"></label>
-                <div class="Cad_Pro_Row"><button class="Cad_Pro_Button Cad_Pro_Button_Main" data-do="newpass">Save password</button></div>
+            <div class="Cad_Pro_Form" data-view="getapp" hidden>
+                <p class="Cad_Pro_Lead">Sozin-X Login did not open, so it may not be on this device. Download it, install it, then press Try again.</p>
+                <div class="Cad_Pro_Row">
+                    <a class="Cad_Pro_Button Cad_Pro_Button_Main" href="https://raw.githubusercontent.com/dtron7th/Sozin-X-Login/main/Sozin-X%20Login.apk">Download Sozin-X Login</a>
+                    <button class="Cad_Pro_Button" data-do="login">Try again</button>
+                </div>
+                <p class="Cad_Pro_Small">Already have it? Open Sozin-X Login from your apps, log in, then come back here. It needs an Android device.</p>
             </div>
 
             <div class="Cad_Pro_Form" data-view="active" hidden>
@@ -664,7 +659,7 @@ round everything to the nearst 10th px.
 
             <p class="Cad_Pro_Status" role="status"></p>
             <div class="Cad_Pro_Foot">
-                <span class="Cad_Pro_Account" hidden><span data-email></span><button class="Cad_Pro_Link" data-do="signout">Sign out</button><button class="Cad_Pro_Link" data-do="delete">Delete account</button></span>
+                <span class="Cad_Pro_Account" hidden><span data-name></span><button class="Cad_Pro_Link" data-do="signout">Log out</button><button class="Cad_Pro_Link" data-do="delete">Delete Pro data</button></span>
                 <a href="xuan-cad-terms.html">Terms</a><a href="xuan-cad-privacy.html">Privacy</a>
             </div>
         </div>
@@ -857,6 +852,12 @@ round everything to the nearst 10th px.
                 font-size: 16px;
                 cursor: text;
             }
+            .Cad_Pro_Steps {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                padding-left: 20px;
+            }
             .Cad_Pro_Row {
                 display: flex;
                 flex-wrap: wrap;
@@ -919,46 +920,73 @@ round everything to the nearst 10th px.
             }
         </style>
 
+        <script src="sozin-x-login-config.js"></script>
+        <script src="xuan-cad-login-config.js"></script>
         <script src="xuan-cad-config.js"></script>
         <script aria-label="Cad_Pro_Script">
             (function () {
                 'use strict';
-                var CFG = window.EDGE_CAD_PRO || {}, KEY = 'edgecad.account', root = document.querySelector('.Cad_Pro');
+                var CFG = window.EDGE_CAD_PRO || {}, root = document.querySelector('.Cad_Pro');
                 var $ = function (s) { return root.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
-                var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), open = !!(CFG.server && CFG.firebaseKey) && (!CFG.test || local);
-                var opener = document.querySelector('.Cad_Page_Pro_Button'), me = null, plan = null, wantsToBuy = false, working = false, resetCode = '';
-                try { me = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { me = null; }
+                var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), open = !!CFG.server && (!CFG.test || local);
+                var opener = document.querySelector('.Cad_Page_Pro_Button'), me = null, plan = null, wantsToBuy = false, working = false;
 
-                // ---------- account (the same one as in the Xuan CAD app) ----------
-                var WORDS = {
-                    EMAIL_EXISTS: 'That email already has an account. Sign in instead.', INVALID_LOGIN_CREDENTIALS: 'That email or password is not right.', EMAIL_NOT_FOUND: 'That email or password is not right.', INVALID_PASSWORD: 'That email or password is not right.',
-                    INVALID_EMAIL: 'Check the email address.', MISSING_EMAIL: 'Enter your email address first.', MISSING_PASSWORD: 'Enter your password.', WEAK_PASSWORD: 'Use a password with at least 6 characters.', INVALID_OOB_CODE: 'That link was already used or replaced by a newer one. Use the newest email.', EXPIRED_OOB_CODE: 'That link is too old. Ask for a new one.', TOO_MANY_ATTEMPTS_TRY_LATER: 'Too many tries. Wait a few minutes and try again.'
-                };
-                function save() { try { if (me) localStorage.setItem(KEY, JSON.stringify(me)); else localStorage.removeItem(KEY); } catch (e) { /* storage blocked: signed in until the page closes */ } }
-                async function google(url, body, form) {
-                    var r, d;
-                    try { r = await fetch(url + '?key=' + encodeURIComponent(CFG.firebaseKey), { method: 'POST', headers: { 'content-type': form ? 'application/x-www-form-urlencoded' : 'application/json' }, body: form ? new URLSearchParams(body).toString() : JSON.stringify(body) }); d = await r.json(); }
-                    catch (e) { throw new Error('No connection. Check the internet and try again.'); }
-                    if (!r.ok) { var c = String(d.error && d.error.message || '').split(' ')[0], x = new Error(WORDS[c] || 'Sign-in did not work. Try again.'); x.code = c; throw x; }
+                // ---------- account: the Sozin-X login of this website (index.html and the Sozin-X Login app make it) ----------
+                var ACCOUNTS = (window.SOZIN_X_LOGIN || {}).server || '', COLLAB = (window.XUAN_COLLAB || {}).server || '', SESSION = 'Sozin_X_Session', STARTED = 'Xuan_Pro_Login';
+                function readMe() {
+                    var s = null; try { s = JSON.parse(localStorage.getItem(SESSION) || 'null'); } catch (e) { /* storage blocked */ }
+                    return s && s.token && s.account && s.account.id ? { token: s.token, id: s.account.id, name: s.account.name || 'your account' } : null;
+                }
+                function forget() { me = null; plan = null; try { localStorage.removeItem(SESSION); } catch (e) { /* storage blocked */ } }
+                async function post(url, body, token) {
+                    var r, d, head = { 'content-type': 'application/json' }; if (token) head.authorization = 'Bearer ' + token;
+                    try { r = await fetch(url, { method: 'POST', headers: head, body: JSON.stringify(body || {}) }); d = await r.json(); } catch (e) { throw new Error('No connection. Check the internet and try again.'); }
+                    if (!r.ok) throw new Error(d.error || 'That did not work. Try again.');
                     return d;
                 }
-                var account = function (what, body) { return google('https://identitytoolkit.googleapis.com/v1/accounts:' + what, body); };
-                function keep(id, refresh, secs) {
-                    var c = {}; try { c = JSON.parse(decodeURIComponent(escape(atob(id.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))))); } catch (e) { /* checked by the server */ }
-                    me = { email: c.email || '', refresh: refresh, token: id, until: Date.now() + (+secs || 3600) * 1000, verified: !!c.email_verified }; save();
+                // While testing on this device the page can't see the login of sozin-x.com, so it asks sozin-x.com for a one-time code.
+                // The code only works with the secret kept here.
+                async function borrowLogin() {
+                    var hex = function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); };
+                    var secret = hex(crypto.getRandomValues(new Uint8Array(32)));
+                    sessionStorage.setItem(STARTED, JSON.stringify({ secret: secret, buy: wantsToBuy }));
+                    location.href = 'https://sozin-x.com/xuan-cad-login.html#c=' + hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(secret))) + '&to=' + location.origin;
                 }
-                async function token(force) {
-                    if (force || me.until - Date.now() < 120000) {
-                        try { var d = await google('https://securetoken.googleapis.com/v1/token', { grant_type: 'refresh_token', refresh_token: me.refresh }, true); keep(d.id_token, d.refresh_token, d.expires_in); }
-                        catch (e) { if (e.code) { me = null; save(); throw new Error('Please sign in again.'); } throw e; }
-                    }
-                    return me.token;
+                // Opens the Sozin-X Login app. Without the app (or with one too old to be opened from here), Chrome goes to the
+                // fallback address instead; other browsers do nothing, so a page that is still in front after a moment says the same.
+                var away = false, checked = false, appTimer = 0; // checked: sozin-x.com was just asked, so the next press opens the app
+                function getApp() { clearTimeout(appTimer); away = true; if (root.hidden) openWindow(); say(''); show('getapp'); }
+                function openApp() {
+                    away = checked = false; say('Opening Sozin-X Login…'); clearTimeout(appTimer);
+                    var left = false, leave = function () { left = away = true; say('Finish in Sozin-X Login, then come back here.'); };
+                    window.addEventListener('blur', leave, { once: true });
+                    document.addEventListener('visibilitychange', leave, { once: true });
+                    appTimer = setTimeout(function () { window.removeEventListener('blur', leave); document.removeEventListener('visibilitychange', leave); if (!left) getApp(); }, 3000);
+                    location.href = 'intent://open#Intent;scheme=sozinxlogin;package=com.sozinx.login;S.browser_fallback_url=' + encodeURIComponent(location.origin + location.pathname + '#login=getapp') + ';end';
+                }
+                // back from the app: look once by itself whether the login is there now
+                document.addEventListener('visibilitychange', function () {
+                    if (document.hidden || !away || me || root.hidden) return;
+                    away = false; clearTimeout(appTimer); me = readMe();
+                    if (me) act('login'); else if (local) act('check'); else say('You are not logged in yet. Press Log in to open Sozin-X Login.');
+                });
+                async function returned(code) {
+                    var started = null; try { started = JSON.parse(sessionStorage.getItem(STARTED) || 'null'); sessionStorage.removeItem(STARTED); } catch (e) { /* storage blocked */ }
+                    if (!started) throw new Error('Press Log in to start.');
+                    wantsToBuy = started.buy;
+                    if (!code) { checked = true; say('You are not logged in yet. Press Log in to open Sozin-X Login.'); return; } // Chrome only opens an app after a press
+                    var d = await post(COLLAB + '/exchange', { code: code, verifier: started.secret });
+                    localStorage.setItem(SESSION, JSON.stringify({ token: d.token, account: d.account }));
+                    me = readMe(); await signedIn();
                 }
                 async function api(method, path, body) {
-                    var t = await token(), r, d;
-                    try { r = await fetch(CFG.server + path, { method: method, headers: { authorization: 'Bearer ' + t, 'content-type': 'application/json' }, body: method === 'POST' ? JSON.stringify(body || {}) : undefined }); d = await r.json(); }
+                    var r, d;
+                    try { r = await fetch(CFG.server + path, { method: method, headers: { authorization: 'Bearer ' + me.token, 'content-type': 'application/json' }, body: method === 'POST' ? JSON.stringify(body || {}) : undefined }); d = await r.json(); }
                     catch (e) { throw new Error('Xuan CAD can’t be reached right now. Try again in a minute.'); }
-                    if (!r.ok) { var x = new Error(d.error && d.error.message || 'That did not work. Try again.'); x.code = d.error && d.error.code; throw x; }
+                    if (!r.ok) { var x = new Error(d.error && d.error.message || 'That did not work. Try again.'); x.code = d.error && d.error.code;
+                        if (x.code === 'session') { forget(); panel(); }
+                        if (x.code === 'signin') x.message = 'The Xuan AI server does not know Sozin-X logins yet. Run “Update Xuan AI Server.bat”.';
+                        throw x; }
                     return d;
                 }
 
@@ -966,8 +994,8 @@ round everything to the nearst 10th px.
                 function say(text, bad) { var s = $('.Cad_Pro_Status'); s.textContent = text || ''; s.dataset.kind = bad ? 'bad' : ''; }
                 function show(view) {
                     $$('[data-view]').forEach(function (v) { v.hidden = v.dataset.view !== view; });
-                    $('.Cad_Pro_Heading').textContent = { plans: 'Choose your plan', account: 'Your Xuan CAD account', verify: 'Confirm your email', reset: 'Choose a new password', active: 'You have Xuan CAD Pro' }[view];
-                    $$('[data-email]').forEach(function (e) { e.textContent = me ? me.email : ''; });
+                    $('.Cad_Pro_Heading').textContent = { plans: 'Choose your plan', account: 'Log in with Sozin-X', getapp: 'Get Sozin-X Login', active: 'You have Xuan CAD Pro' }[view];
+                    $$('[data-name]').forEach(function (e) { e.textContent = me ? me.name : ''; });
                     $('.Cad_Pro_Account').hidden = !me;
                     if (view === 'active') {
                         var day = plan.until ? new Date(plan.until).toLocaleDateString([], { year: 'numeric', month: 'long', day: 'numeric' }) : '';
@@ -984,18 +1012,18 @@ round everything to the nearst 10th px.
                 function tell(text, bad) { var s = S('.Cad_Side_Status'); s.textContent = text || ''; s.dataset.kind = bad ? 'bad' : ''; }
                 function drawKey() { S('.Cad_Side_Code').textContent = !key ? 'Getting your key…' : shownKey ? key : 'XUAN-•••••-•••••-•••••-•••••-' + key.slice(-5); S('[data-side=reveal]').textContent = shownKey ? 'Hide' : 'Show'; S('[data-side=reveal]').disabled = S('[data-side=copy]').disabled = S('[data-side=fresh]').disabled = !key; }
                 function panel() {
-                    var pro = !!(me && me.verified && plan && plan.pro), main = S('[data-side=main]'), second = S('[data-side=second]');
-                    if (!pro || keyFor !== me.email) { key = ''; keyFor = ''; shownKey = false; }
+                    var pro = !!(me && plan && plan.pro), main = S('[data-side=main]'), second = S('[data-side=second]');
+                    if (!pro || keyFor !== me.id) { key = ''; keyFor = ''; shownKey = false; }
                     S('.Cad_Side_Key').hidden = !pro;
-                    S('.Cad_Side_Plan').textContent = !open ? 'Pro opens soon. It adds Xuan AI, powered by Claude, to Xuan CAD.' : pro ? (plan.ending ? 'Cancelled. Pro stays on until ' : 'Active. Renews on ') + new Date(plan.until).toLocaleDateString([], { month: 'long', day: 'numeric' }) + '.' : me && me.verified && !plan ? 'Checking your plan…' : me ? 'Signed in as ' + me.email + '. Get Pro to see your key here.' : 'Get Pro, or sign in, to see your Pro key here. The key turns on Xuan AI in the app.';
+                    S('.Cad_Side_Plan').textContent = !open ? 'Pro opens soon. It adds Xuan AI, powered by Claude, to Xuan CAD.' : pro ? (plan.ending ? 'Cancelled. Pro stays on until ' : 'Active. Renews on ') + new Date(plan.until).toLocaleDateString([], { month: 'long', day: 'numeric' }) + '.' : me && !plan ? 'Checking your plan…' : me ? 'Logged in as ' + me.name + '. Get Pro to see your key here.' : 'Get Pro, or log in with Sozin-X, to see your Pro key here. The key turns on Xuan AI in the app.';
                     main.textContent = !open ? 'Opens soon' : pro ? 'Manage plan' : 'Get Pro'; main.disabled = !open; main.classList.toggle('Cad_Side_Button_Main', !pro);
-                    second.hidden = !open || !!me; second.textContent = 'Sign in';
+                    second.hidden = !open || !!me; second.textContent = 'Log in';
                     drawKey();
                     if (pro && !key && !asking) getKey(false);
                 }
                 async function getKey(fresh) {
-                    asking = true; var who = me.email;
-                    try { var k = (await api('POST', '/key', { fresh: fresh })).key; if (me && me.email === who) { key = k; keyFor = who; if (fresh) tell('New key ready. The old one no longer works.'); else if (S('.Cad_Side_Status').dataset.kind === 'bad') tell(''); } }
+                    asking = true; var who = me.id;
+                    try { var k = (await api('POST', '/key', { fresh: fresh })).key; if (me && me.id === who) { key = k; keyFor = who; if (fresh) tell('New key ready. The old one no longer works.'); else if (S('.Cad_Side_Status').dataset.kind === 'bad') tell(''); } }
                     catch (e) { tell(e.message, true); }
                     asking = false; if (key || !me) panel(); else S('.Cad_Side_Code').textContent = 'Your key did not load. Reload the page to try again.';
                 }
@@ -1010,7 +1038,7 @@ round everything to the nearst 10th px.
                         catch (x) { shownKey = true; drawKey(); getSelection().selectAllChildren(S('.Cad_Side_Code')); tell('Press Ctrl+C to copy the key.'); }
                     }
                     else if (what === 'fresh') { if (confirm('Make a new Pro key? The old one stops working on every tablet that uses it.')) getKey(true); }
-                    else { opener = b; openWindow(); if (what === 'second') { show('account'); $('input[name=email]').focus(); } }
+                    else { opener = b; openWindow(); if (what === 'second') show('account'); }
                 });
                 if (innerWidth < 900) slide(false); // on a phone or an upright tablet it would cover the page
 
@@ -1018,61 +1046,38 @@ round everything to the nearst 10th px.
                 function openWindow() { root.hidden = false; say(''); home(); void root.offsetWidth; root.classList.add('Cad_Pro_Open'); $('.Cad_Pro_Close').focus(); refresh(); }
                 function closeWindow() { root.classList.remove('Cad_Pro_Open'); wantsToBuy = false; setTimeout(function () { if (!root.classList.contains('Cad_Pro_Open')) root.hidden = true; }, 200); opener.focus(); }
                 async function refresh() {
-                    if (paying || !open || !me || !me.verified) return;
+                    if (paying || !open || !me) return;
                     try { plan = (await api('GET', '/usage')).plan; panel(); if (!working && !root.hidden && !$('[data-view=plans]').hidden) home(); } catch (e) { if (!me) home(); else tell(e.message, true); }
                 }
                 async function buy() {
-                    if (!me) { wantsToBuy = true; show('account'); $('input[name=email]').focus(); return; }
-                    if (!me.verified) { wantsToBuy = true; show('verify'); return; }
+                    if (!me) { wantsToBuy = true; show('account'); return; }
                     say('Opening secure checkout…');
                     try { location.href = (await api('POST', '/subscribe')).url; }
-                    catch (e) { if (e.code === 'already') { plan = (await api('POST', '/sync')).plan; say(''); home(); return; } if (e.code === 'verify') { me.verified = false; save(); show('verify'); } throw e; }
+                    catch (e) { if (e.code === 'already') { plan = (await api('POST', '/sync')).plan; say(''); home(); return; } throw e; }
                 }
                 async function signedIn() {
-                    if (!me.verified) { show('verify'); return; }
                     plan = (await api('GET', '/usage')).plan;
                     if (plan.pro || !wantsToBuy) home(); else await buy();
                 }
-                // The links in our emails: they open this page, or are pasted into it
-                async function confirmEmail(code) {
-                    await account('update', { oobCode: code });
-                    if (me) await token(true);
-                    if (me && me.verified) { await signedIn(); say('Your email is confirmed.'); } else { show('account'); say('Your email is confirmed. Sign in to go on.'); }
-                }
                 var DO = {
-                    link: async function () {
-                        var box = $('input[name=link]'), m = /[?&]oobCode=([^&#\s]+)/.exec(box.value);
-                        if (!m) throw new Error('That is not the whole link. In the email, right-click the link and choose Copy link address.');
-                        await confirmEmail(decodeURIComponent(m[1])); box.value = '';
-                    },
-                    emailLink: confirmEmail,
-                    newpass: async function () {
-                        var box = $('input[name=newpass]');
-                        if (box.value.length < 6) throw new Error(WORDS.WEAK_PASSWORD);
-                        await account('resetPassword', { oobCode: resetCode, newPassword: box.value });
-                        box.value = ''; resetCode = ''; me = null; plan = null; save(); show('account'); say('Your new password is saved. Sign in with it.');
-                    },
+                    login: async function () { me = readMe(); if (me) await signedIn(); else if (local && !checked && !$('[data-view=account]').hidden) await borrowLogin(); else openApp(); },
+                    check: borrowLogin,
+                    returned: returned,
                     buy: buy,
-                    signin: async function (f) { var d = await account('signInWithPassword', { email: f.email.value.trim(), password: f.password.value, returnSecureToken: true }); keep(d.idToken, d.refreshToken, d.expiresIn); f.password.value = ''; await signedIn(); },
-                    create: async function () { var f = $('form').elements, d = await account('signUp', { email: f.email.value.trim(), password: f.password.value, returnSecureToken: true }); keep(d.idToken, d.refreshToken, d.expiresIn); f.password.value = ''; await account('sendOobCode', { requestType: 'VERIFY_EMAIL', idToken: me.token }); show('verify'); },
-                    forgot: async function () { await account('sendOobCode', { requestType: 'PASSWORD_RESET', email: $('form').elements.email.value.trim() }); say('If that email has an account, a link to set a new password is on its way.'); },
-                    verified: async function () { await token(true); if (!me.verified) throw new Error('Not confirmed yet. Open the link in the email first.'); await signedIn(); },
-                    resend: async function () { await account('sendOobCode', { requestType: 'VERIFY_EMAIL', idToken: await token() }); say('Sent.'); },
                     manage: async function () { say('Opening…'); location.href = (await api('POST', '/portal')).url; },
-                    signout: function () { me = null; plan = null; save(); home(); },
+                    signout: async function () { var t = me.token; forget(); home(); await post(ACCOUNTS + '/logout', {}, t).catch(function () { /* this browser is logged out either way */ }); },
                     'delete': async function () {
-                        if (!confirm('Delete your Xuan CAD account?' + (plan && plan.pro ? ' Xuan CAD Pro stops right away, without a refund.' : '') + ' This can’t be undone. Your drawings stay on your tablet.')) return;
-                        await api('POST', '/delete'); me = null; plan = null; save(); home(); say('Your account is deleted.');
+                        if (!confirm('Delete your Xuan CAD Pro data?' + (plan && plan.pro ? ' Xuan CAD Pro stops right away, without a refund.' : '') + ' This can’t be undone. Your Sozin-X account and your drawings stay.')) return;
+                        await api('POST', '/delete'); plan = null; home(); refresh(); say('Your Pro data is deleted.');
                     }
                 };
                 async function act(name, arg) {
                     if (working) return; working = true; say('');
-                    var bs = $$('button[data-do], button[type=submit]'); bs.forEach(function (b) { b.disabled = true; });
-                    try { await DO[name](arg); } catch (e) { if (!me && name !== 'newpass') show('account'); say(e.message, true); }
+                    var bs = $$('button[data-do]'); bs.forEach(function (b) { b.disabled = true; });
+                    try { await DO[name](arg); } catch (e) { if (!me) show('account'); say(e.message, true); }
                     working = false; bs.forEach(function (b) { b.disabled = b.dataset.do === 'buy' && !open; });
                 }
                 root.addEventListener('click', function (e) { var b = e.target.closest('[data-do]'); if (b) act(b.dataset.do); else if (e.target === root) closeWindow(); });
-                $('form').addEventListener('submit', function (e) { e.preventDefault(); act('signin', e.target.elements); });
                 $('.Cad_Pro_Close').addEventListener('click', closeWindow);
                 document.addEventListener('keydown', function (e) {
                     if (root.hidden) return;
@@ -1085,18 +1090,22 @@ round everything to the nearst 10th px.
                 opener.addEventListener('click', function () { opener = this; openWindow(); });
                 $('.Cad_Pro_Test').hidden = !(open && CFG.test);
 
-                $('input[name=link]').addEventListener('keydown', function (e) { if (e.key === 'Enter') act('link'); });
-                $('input[name=newpass]').addEventListener('keydown', function (e) { if (e.key === 'Enter') act('newpass'); });
+                me = readMe(); panel(); refresh();
+                // logged in or out in another tab of this website: this page follows
+                window.addEventListener('storage', function (e) {
+                    if (e.key !== SESSION && e.key !== null) return;
+                    var now = readMe(); if ((now && now.token) === (me && me.token)) return;
+                    me = now; plan = null; key = ''; panel();
+                    if (me && !root.hidden && (!$('[data-view=account]').hidden || !$('[data-view=getapp]').hidden)) act('login'); else { if (!root.hidden && !working) home(); refresh(); }
+                });
 
-                panel(); refresh();
+                // Chrome's way of saying that the app could not be opened
+                function noApp() { if (location.hash !== '#login=getapp') return; history.replaceState(null, '', location.pathname); if (!me) getApp(); }
+                window.addEventListener('hashchange', noApp); noApp();
 
-                // opened from an email
-                var q = new URLSearchParams(location.search), code = q.get('oobCode');
-                if (code && CFG.firebaseKey) {
-                    history.replaceState(null, '', location.pathname); openWindow();
-                    if (q.get('mode') === 'resetPassword') { resetCode = code; show('reset'); $('input[name=newpass]').focus(); }
-                    else { show(me ? 'verify' : 'account'); say('Confirming your email…'); act('emailLink', code); }
-                }
+                // back from sozin-x.com while testing on this device
+                var handed = local && /^#(?:code=([0-9a-f]{64})|state=out)$/.exec(location.hash);
+                if (handed) { history.replaceState(null, '', location.pathname); openWindow(); show('account'); act('returned', handed[1]); }
 
                 // back from Stripe
                 var back = new URLSearchParams(location.search).get('pro');

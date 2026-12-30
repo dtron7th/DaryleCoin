@@ -38,7 +38,8 @@
     <script aria-label="Xuan_Login_Div_Script">
         (function () {
             var $ = function (s) { return document.querySelector(s); };
-            var match = /^#c=([0-9a-f]{64})$/.exec(location.hash);
+            // "to" is only used while testing: the website running on this same device (Live Server)
+            var match = /^#c=([0-9a-f]{64})(?:&to=(http:\/\/(?:127\.0\.0\.1|localhost):\d{2,5}))?$/.exec(location.hash);
             history.replaceState(null, '', location.pathname);
             var finish = function (words, button) {
                 $('.Xuan_Login_Title').textContent = words[0];
@@ -49,6 +50,7 @@
             if (!match) { finish(['Xuan CAD Login', 'Press Login in Xuan CAD to start.']); return; }
             // names the app itself, so no other app on the tablet can get the code. The code is also useless without the secret Xuan CAD kept.
             var goBack = function (answer, words) {
+                if (match[2]) { location.replace(match[2] + '/xuan-cad.html#' + answer); return; }
                 var link = 'intent://login?' + answer + '#Intent;scheme=xuancad;package=com.sozinx.edgecad;end';
                 $('.Xuan_Login_Button').href = link;
                 finish(words, true);        // the button is for browsers that only open an app after a tap
