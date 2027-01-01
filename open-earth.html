@@ -201,12 +201,15 @@ round everything to the nearst 10th px.
             </div>
 
             <div class="Earth_Page_Download" aria-label="Earth_Page_Download">
+                <div class="Earth_Page_Buttons" aria-label="Earth_Page_Buttons">
                 <a class="Earth_Page_Download_Button" href="https://play.google.com/store/apps/details?id=com.sozinx.openearth" target="_blank" rel="noopener" aria-label="Get Open Earth on Google Play">
                     <img class="Earth_Page_Play_Icon" src="Images/Apps/Open_Earth/google-play-icon.png" alt="" draggable="false">
                     <span>Get it on Google Play</span>
                 </a>
+                <button class="Earth_Page_Download_Button Earth_Page_Pro_Button" aria-haspopup="dialog">Get Open Earth Pro</button>
+                </div>
                 <p class="Earth_Page_Download_Note">For Android tablets</p>
-                <p class="Earth_Page_Legal"><a href="open-earth-privacy.html">Privacy policy</a> &middot; Google Play and the Google Play logo are trademarks of Google LLC.</p>
+                <p class="Earth_Page_Legal"><a href="open-earth-privacy.html">Privacy policy</a> &middot; <a href="open-earth-terms.html">Terms</a> &middot; Google Play and the Google Play logo are trademarks of Google LLC.</p>
             </div>
         </div>
 
@@ -319,7 +322,7 @@ round everything to the nearst 10th px.
                 bottom: 60px;
                 left: 50%;
                 transform: translateX(-50%);
-                width: 300px;
+                width: 420px;
                 max-width: calc(100% - 20px);
                 display: flex;
                 flex-direction: column;
@@ -410,6 +413,726 @@ round everything to the nearst 10th px.
                 document.querySelector('.Earth_Page_Back_Button').addEventListener('click', function () {
                     window.location.href = 'index.html';
                 });
+            })();
+        </script>
+    </div>
+
+    <!-- ================= side panel: the Pro tab shows the Pro key for the app ================= -->
+    <div class="Earth_Side Earth_Side_Open">
+        <button class="Earth_Side_Toggle" aria-label="Show or hide the side panel" title="Show or hide the side panel" aria-expanded="true">
+            <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <aside class="Earth_Side_Build" aria-label="Earth_Side_Build">
+            <div class="Earth_Side_Tabs" role="tablist"><button class="Earth_Side_Tab" role="tab" aria-selected="true" aria-controls="Earth_Side_Pro" id="Earth_Side_Pro_Tab">Pro</button></div>
+            <div class="Earth_Side_Page" role="tabpanel" id="Earth_Side_Pro" aria-labelledby="Earth_Side_Pro_Tab">
+                <h2 class="Earth_Side_Heading">Open Earth Pro</h2>
+                <p class="Earth_Side_Plan"></p>
+                <div class="Earth_Side_Key" hidden>
+                    <h3>Pro key</h3>
+                    <code class="Earth_Side_Code" tabindex="0"></code>
+                    <div class="Earth_Side_Row"><button class="Earth_Side_Button Earth_Side_Button_Main" data-side="copy">Copy key</button><button class="Earth_Side_Button" data-side="reveal">Show</button></div>
+                    <p>Open Open Earth on your tablet, open the panel on the right and enter this key under AI Builder. The AI turns on when the key is confirmed.</p>
+                    <p>Keep it private: anyone with this key uses your AI usage.</p>
+                    <button class="Earth_Side_Link" data-side="fresh">Make a new key</button>
+                </div>
+                <div class="Earth_Side_Row"><button class="Earth_Side_Button Earth_Side_Button_Main" data-side="main"></button><button class="Earth_Side_Button" data-side="second" hidden></button></div>
+                <p class="Earth_Side_Status" role="status"></p>
+            </div>
+        </aside>
+        <style aria-label="Earth_Side_Style">
+            .Earth_Side, .Earth_Side_Build, .Earth_Side_Build div {
+                border: none;
+                background: none;
+            }
+            .Earth_Side {
+                position: fixed;
+                top: 0;
+                right: 0;
+                width: 240px;
+                height: 100dvh;
+                z-index: 5;
+                transform: translateX(100%);
+                transition: transform 0.2s ease-out;
+            }
+            .Earth_Side.Earth_Side_Open {
+                transform: none;
+            }
+            .Earth_Side .Earth_Side_Build {
+                width: 100%;
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+                overflow-y: auto;
+                background: #121212ee;
+                border-left: 1px solid #ffffff1f;
+                visibility: hidden;
+                transition: visibility 0.2s;
+            }
+            .Earth_Side.Earth_Side_Open .Earth_Side_Build {
+                visibility: visible;
+            }
+            .Earth_Side * {
+                font-family: 'SozinReadFont', sans-serif;
+            }
+            .Earth_Side_Toggle {
+                position: absolute;
+                top: 10px;
+                left: -30px;
+                width: 20px;
+                height: 20px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+            }
+            .Earth_Side_Toggle::before {
+                content: '';
+                position: absolute;
+                inset: -10px;
+            }
+            .Earth_Side:not(.Earth_Side_Open) .Earth_Side_Toggle svg {
+                transform: scaleX(-1);
+            }
+            .Earth_Side .Earth_Side_Tabs {
+                display: flex;
+                flex-shrink: 0;
+                height: 40px;
+                padding: 0 10px;
+                border-bottom: 1px solid #ffffff1f;
+            }
+            .Earth_Side_Tab {
+                padding: 0 10px;
+                border: none;
+                border-bottom: 2px solid #ffffff;
+                background: none;
+                font-size: 12px;
+                font-weight: 600;
+            }
+            .Earth_Side_Page {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                padding: 20px;
+            }
+            .Earth_Side_Key {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                padding: 10px 0;
+            }
+            .Earth_Side_Key[hidden], .Earth_Side_Button[hidden] {
+                display: none;
+            }
+            .Earth_Side h2 {
+                color: #ffffff;
+                font-size: 16px;
+                font-weight: 600;
+            }
+            .Earth_Side h3 {
+                color: #ffffff;
+                font-size: 12px;
+                font-weight: 600;
+            }
+            .Earth_Side p {
+                color: #b8b8b8;
+                font-size: 12px;
+                line-height: 1.5;
+                cursor: default;
+            }
+            .Earth_Side .Earth_Side_Code {
+                padding: 10px;
+                border: 1px solid #ffffff3a;
+                border-radius: 5px;
+                background: #000000;
+                color: #ffffff;
+                font-family: Consolas, 'Roboto Mono', monospace;
+                font-size: 14px;
+                line-height: 1.5;
+                letter-spacing: 0.5px;
+                white-space: pre-line;
+                user-select: all;
+                -webkit-user-select: all;
+            }
+            .Earth_Side_Code::selection {
+                background: #3b82f6;
+            }
+            .Earth_Side_Row {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .Earth_Side_Button {
+                height: 40px;
+                padding: 0 20px;
+                border-radius: 20px;
+                font-size: 12px;
+                font-weight: 600;
+            }
+            .Earth_Side_Button_Main {
+                background: #ffffff;
+                color: #000000;
+            }
+            .Earth_Side button:disabled {
+                opacity: 0.5;
+                cursor: default;
+            }
+            .Earth_Side_Link {
+                align-self: flex-start;
+                height: 30px;
+                border: none;
+                background: none;
+                color: #8ab4f8;
+                font-size: 12px;
+            }
+            .Earth_Side button:focus-visible, .Earth_Side_Code:focus-visible {
+                outline: 2px solid #ffffff;
+                outline-offset: 2px;
+            }
+            .Earth_Side .Earth_Side_Status:empty {
+                display: none;
+            }
+            .Earth_Side .Earth_Side_Status[data-kind=bad] {
+                color: #ff9a90;
+            }
+        </style>
+    </div>
+
+    <!-- ================= Open Earth Pro: plans, account and checkout ================= -->
+    <div class="Earth_Pro" hidden>
+        <div class="Earth_Pro_Build" aria-label="Earth_Pro_Build" role="dialog" aria-modal="true" aria-labelledby="Earth_Pro_Heading">
+            <button class="Earth_Pro_Close" aria-label="Close" title="Close">
+                <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+            <h2 class="Earth_Pro_Heading" id="Earth_Pro_Heading">Choose your plan</h2>
+            <p class="Earth_Pro_Test" hidden>Test mode: no real money. Pay with card 4242 4242 4242 4242, any future date and any code.</p>
+
+            <div class="Earth_Pro_Plans" data-view="plans">
+                <section class="Earth_Pro_Plan">
+                    <h3>Free</h3>
+                    <p class="Earth_Pro_Price"><b>$0</b></p>
+                    <ul>
+                        <li>The whole Earth in 3D: real ground, buildings and trees</li>
+                        <li>Search, saved views, layers and the height map</li>
+                        <li>Pick, shape and name pieces of land</li>
+                        <li>Load your own 3D scans</li>
+                    </ul>
+                    <a class="Earth_Pro_Button" href="https://play.google.com/store/apps/details?id=com.sozinx.openearth" target="_blank" rel="noopener">Get the app</a>
+                </section>
+                <section class="Earth_Pro_Plan Earth_Pro_Plan_Main">
+                    <h3>Pro</h3>
+                    <p class="Earth_Pro_Price"><b>$30</b> per month</p>
+                    <ul>
+                        <li>Everything in Free</li>
+                        <li>The AI Builder, powered by Claude, right beside the map</li>
+                        <li>Builds houses, streets and whole neighborhoods on real land from your words</li>
+                        <li>Estimates what a property is worth, so you can buy land in the app and clear it</li>
+                        <li>Plans what fits on your land, researches and does the math</li>
+                    </ul>
+                    <button class="Earth_Pro_Button Earth_Pro_Button_Main" data-do="buy">Get Pro</button>
+                </section>
+                <p class="Earth_Pro_Small">Pro renews every month until you cancel. Cancel any time and keep Pro until the end of the month you paid for. The AI has an hourly and a weekly usage limit, and needs an internet connection. Xuan CAD Pro is a separate plan. Prices are in US dollars. By subscribing you agree to the <a href="open-earth-terms.html">Terms</a>.</p>
+            </div>
+
+            <div class="Earth_Pro_Form" data-view="account" hidden>
+                <p class="Earth_Pro_Lead">Pro belongs to your Sozin-X account. Log in with the Sozin-X Login app on your Android device:</p>
+                <ol class="Earth_Pro_Steps">
+                    <li>Press Log in. Sozin-X Login opens: scan your ID.</li>
+                    <li>Tap the QR code. sozin-x.com opens: press Login there.</li>
+                    <li>Come back to this page.</li>
+                </ol>
+                <div class="Earth_Pro_Row">
+                    <button class="Earth_Pro_Button Earth_Pro_Button_Main" data-do="login">Log in</button>
+                </div>
+            </div>
+
+            <div class="Earth_Pro_Form" data-view="getapp" hidden>
+                <p class="Earth_Pro_Lead">Sozin-X Login did not open, so it may not be on this device. Download it, install it, then press Try again.</p>
+                <div class="Earth_Pro_Row">
+                    <a class="Earth_Pro_Button Earth_Pro_Button_Main" href="https://raw.githubusercontent.com/dtron7th/Sozin-X-Login/main/Sozin-X%20Login.apk">Download Sozin-X Login</a>
+                    <button class="Earth_Pro_Button" data-do="login">Try again</button>
+                </div>
+                <p class="Earth_Pro_Small">Already have it? Open Sozin-X Login from your apps, log in, then come back here. It needs an Android device.</p>
+            </div>
+
+            <div class="Earth_Pro_Form" data-view="active" hidden>
+                <p class="Earth_Pro_Lead" data-plan></p>
+                <div class="Earth_Pro_Row"><button class="Earth_Pro_Button Earth_Pro_Button_Main" data-do="manage">Manage subscription</button></div>
+                <p class="Earth_Pro_Small">Change your card, see receipts or cancel. To use the AI, copy your Pro key from the panel on the right and enter it in Open Earth on your tablet.</p>
+            </div>
+
+            <p class="Earth_Pro_Status" role="status"></p>
+            <div class="Earth_Pro_Foot">
+                <span class="Earth_Pro_Account" hidden><span data-name></span><button class="Earth_Pro_Link" data-do="signout">Log out</button><button class="Earth_Pro_Link" data-do="delete">Delete Pro data</button></span>
+                <a href="open-earth-terms.html">Terms</a><a href="open-earth-privacy.html">Privacy</a>
+            </div>
+        </div>
+
+        <style aria-label="Earth_Pro_Style">
+            @font-face {
+                font-family: 'SozinReadFont';
+                font-weight: 400;
+                font-display: swap;
+                src: url('/Fonts/geist-font-v1.9.2/geist-font/Geist/webfonts/Geist-Regular.woff2') format('woff2');
+            }
+            @font-face {
+                font-family: 'SozinReadFont';
+                font-weight: 600;
+                font-display: swap;
+                src: url('/Fonts/geist-font-v1.9.2/geist-font/Geist/webfonts/Geist-SemiBold.woff2') format('woff2');
+            }
+            .Earth_Page_Buttons {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+                border: none;
+            }
+            button.Earth_Page_Download_Button {
+                padding: 0 20px;
+            }
+            .Earth_Pro [hidden], .Earth_Pro[hidden] {
+                display: none;
+            }
+            .Earth_Pro {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100dvw;
+                height: 100dvh;
+                padding: 10px;
+                display: flex;
+                border: none;
+                background: #00000099;
+                overflow-y: auto;
+                opacity: 0;
+                transition: opacity 0.5s cubic-bezier(0,1,0,1);
+                z-index: 10;
+            }
+            .Earth_Pro.Earth_Pro_Open {
+                opacity: 1;
+            }
+            .Earth_Pro, .Earth_Pro * {
+                font-family: 'SozinReadFont', system-ui, sans-serif;
+            }
+            .Earth_Pro_Build {
+                position: relative;
+                width: 620px;
+                max-width: 100%;
+                margin: auto;
+                padding: 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+                border: var(--Main_Div);
+                border-radius: 10px;
+                background: #141414e6;
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                box-shadow: 0 20px 60px #000000cc;
+                color: var(--Main_Text_Color);
+                font-size: 14px;
+                line-height: 20px;
+                transform: scale(0.9);
+                transition: transform 0.5s cubic-bezier(0,1,0,1);
+            }
+            .Earth_Pro_Open .Earth_Pro_Build {
+                transform: scale(1);
+            }
+            .Earth_Pro p, .Earth_Pro li, .Earth_Pro input, .Earth_Pro label, .Earth_Pro button, .Earth_Pro a {
+                font-size: 14px;
+            }
+            .Earth_Pro p {
+                cursor: default;
+            }
+            .Earth_Pro :focus-visible {
+                outline: 2px solid #ffffff;
+                outline-offset: 2px;
+            }
+            .Earth_Pro_Close {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                width: 40px;
+                height: 40px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: none;
+                border-radius: 50%;
+                background: none;
+            }
+            .Earth_Pro_Heading {
+                padding-right: 40px;
+                font-size: 20px;
+                font-weight: 600;
+            }
+            .Earth_Pro_Plans {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+                border: none;
+            }
+            .Earth_Pro_Plan {
+                padding: 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                border: var(--Main_Div);
+                border-radius: 10px;
+            }
+            .Earth_Pro_Plan_Main {
+                border-color: #4aa3ff;
+            }
+            .Earth_Pro_Plan h3 {
+                font-size: 14px;
+                font-weight: 600;
+            }
+            .Earth_Pro_Price b {
+                font-size: 30px;
+                line-height: 40px;
+                font-weight: 600;
+            }
+            .Earth_Pro_Plan ul {
+                flex: 1;
+                padding-left: 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                color: #d0d0d0;
+            }
+            .Earth_Pro_Button {
+                min-height: 40px;
+                padding: 0 20px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid #ffffff44;
+                border-radius: 20px;
+                background: var(--Main_UI_Background);
+                color: var(--Main_Text_Color);
+                font-weight: 600;
+                text-decoration: none;
+                cursor: var(--Main_Cursor);
+                transition: transform 0.2s;
+            }
+            .Earth_Pro_Button:active {
+                transform: scale(0.95);
+            }
+            .Earth_Pro_Button_Main {
+                border-color: #ffffff;
+                background: #ffffff;
+                color: #000000;
+            }
+            .Earth_Pro_Button:disabled {
+                opacity: 0.5;
+                cursor: default;
+            }
+            .Earth_Pro .Earth_Pro_Small {
+                grid-column: 1 / -1;
+                font-size: 12px;
+                color: #b0b0b0;
+            }
+            .Earth_Pro_Form {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                border: none;
+            }
+            .Earth_Pro_Form label {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+                color: #d0d0d0;
+            }
+            .Earth_Pro_Form input {
+                height: 40px;
+                padding: 0 10px;
+                border: 1px solid #ffffff44;
+                border-radius: 5px;
+                background: #00000080;
+                color: var(--Main_Text_Color);
+                font-size: 16px;
+                cursor: text;
+            }
+            .Earth_Pro_Steps {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                padding-left: 20px;
+            }
+            .Earth_Pro_Row {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                border: none;
+            }
+            .Earth_Pro_Link {
+                min-height: 40px;
+                align-self: flex-start;
+                border: none;
+                background: none;
+                color: #8cc4ff;
+                text-decoration: none;
+            }
+            .Earth_Pro_Test {
+                padding: 10px;
+                border: 1px solid #ff9900;
+                border-radius: 5px;
+                color: #ffc266;
+            }
+            .Earth_Pro_Status:empty {
+                display: none;
+            }
+            .Earth_Pro_Status[data-kind="bad"] {
+                color: #ff9c94;
+            }
+            .Earth_Pro_Foot {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 0 20px;
+                border: none;
+                color: #b0b0b0;
+            }
+            .Earth_Pro .Earth_Pro_Small a {
+                font-size: 12px;
+                color: #b0b0b0;
+            }
+            .Earth_Pro_Foot a {
+                min-height: 40px;
+                display: inline-flex;
+                align-items: center;
+                color: #b0b0b0;
+            }
+            .Earth_Pro_Account {
+                flex: 1 1 auto;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 0 10px;
+                overflow-wrap: anywhere;
+            }
+            @media (max-width: 520px) {
+                .Earth_Pro_Plans {
+                    grid-template-columns: 1fr;
+                }
+                .Earth_Pro_Plan_Main {
+                    order: -1;
+                }
+            }
+        </style>
+
+        <script src="sozin-x-login-config.js"></script>
+        <script src="xuan-cad-login-config.js"></script>
+        <script src="xuan-cad-config.js"></script>
+        <script aria-label="Earth_Pro_Script">
+            (function () {
+                'use strict';
+                var CFG = window.EDGE_CAD_PRO || {}, root = document.querySelector('.Earth_Pro');
+                var $ = function (s) { return root.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
+                var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), open = !!CFG.server && (!CFG.test || local);
+                var opener = document.querySelector('.Earth_Page_Pro_Button'), me = null, plan = null, wantsToBuy = false, working = false;
+
+                // ---------- account: the Sozin-X login of this website (index.html and the Sozin-X Login app make it) ----------
+                var ACCOUNTS = (window.SOZIN_X_LOGIN || {}).server || '', COLLAB = (window.XUAN_COLLAB || {}).server || '', SESSION = 'Sozin_X_Session', STARTED = 'Open_Earth_Pro_Login';
+                function readMe() {
+                    var s = null; try { s = JSON.parse(localStorage.getItem(SESSION) || 'null'); } catch (e) { /* storage blocked */ }
+                    return s && s.token && s.account && s.account.id ? { token: s.token, id: s.account.id, name: s.account.name || 'your account' } : null;
+                }
+                function forget() { me = null; plan = null; try { localStorage.removeItem(SESSION); } catch (e) { /* storage blocked */ } }
+                async function post(url, body, token) {
+                    var r, d, head = { 'content-type': 'application/json' }; if (token) head.authorization = 'Bearer ' + token;
+                    try { r = await fetch(url, { method: 'POST', headers: head, body: JSON.stringify(body || {}) }); d = await r.json(); } catch (e) { throw new Error('No connection. Check the internet and try again.'); }
+                    if (!r.ok) throw new Error(d.error || 'That did not work. Try again.');
+                    return d;
+                }
+                // While testing on this device the page can't see the login of sozin-x.com, so it asks sozin-x.com for a one-time code.
+                // The code only works with the secret kept here.
+                async function borrowLogin() {
+                    var hex = function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); };
+                    var secret = hex(crypto.getRandomValues(new Uint8Array(32)));
+                    sessionStorage.setItem(STARTED, JSON.stringify({ secret: secret, buy: wantsToBuy }));
+                    location.href = 'https://sozin-x.com/xuan-cad-login.html#c=' + hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(secret))) + '&to=' + location.origin + '&page=open-earth';
+                }
+                // Opens the Sozin-X Login app. Without the app (or with one too old to be opened from here), Chrome goes to the
+                // fallback address instead; other browsers do nothing, so a page that is still in front after a moment says the same.
+                var away = false, checked = false, appTimer = 0; // checked: sozin-x.com was just asked, so the next press opens the app
+                function getApp() { clearTimeout(appTimer); away = true; if (root.hidden) openWindow(); say(''); show('getapp'); }
+                function openApp() {
+                    away = checked = false; say('Opening Sozin-X Login…'); clearTimeout(appTimer);
+                    var left = false, leave = function () { left = away = true; say('Finish in Sozin-X Login, then come back here.'); };
+                    window.addEventListener('blur', leave, { once: true });
+                    document.addEventListener('visibilitychange', leave, { once: true });
+                    appTimer = setTimeout(function () { window.removeEventListener('blur', leave); document.removeEventListener('visibilitychange', leave); if (!left) getApp(); }, 3000);
+                    location.href = 'intent://open#Intent;scheme=sozinxlogin;package=com.sozinx.login;S.browser_fallback_url=' + encodeURIComponent(location.origin + location.pathname + '#login=getapp') + ';end';
+                }
+                // back from the app: look once by itself whether the login is there now
+                document.addEventListener('visibilitychange', function () {
+                    if (document.hidden || !away || me || root.hidden) return;
+                    away = false; clearTimeout(appTimer); me = readMe();
+                    if (me) act('login'); else if (local) act('check'); else say('You are not logged in yet. Press Log in to open Sozin-X Login.');
+                });
+                async function returned(code) {
+                    var started = null; try { started = JSON.parse(sessionStorage.getItem(STARTED) || 'null'); sessionStorage.removeItem(STARTED); } catch (e) { /* storage blocked */ }
+                    if (!started) throw new Error('Press Log in to start.');
+                    wantsToBuy = started.buy;
+                    if (!code) { checked = true; say('You are not logged in yet. Press Log in to open Sozin-X Login.'); return; } // Chrome only opens an app after a press
+                    var d = await post(COLLAB + '/exchange', { code: code, verifier: started.secret });
+                    localStorage.setItem(SESSION, JSON.stringify({ token: d.token, account: d.account }));
+                    me = readMe(); await signedIn();
+                }
+                async function api(method, path, body) {
+                    var r, d;
+                    try { r = await fetch(CFG.server + path + (method === 'GET' ? '?app=earth' : ''), { method: method, headers: { authorization: 'Bearer ' + me.token, 'content-type': 'application/json' }, body: method === 'POST' ? JSON.stringify(Object.assign({ app: 'earth' }, body)) : undefined }); d = await r.json(); }
+                    catch (e) { throw new Error('Open Earth can’t be reached right now. Try again in a minute.'); }
+                    if (!r.ok) { var x = new Error(d.error && d.error.message || 'That did not work. Try again.'); x.code = d.error && d.error.code;
+                        if (x.code === 'session') { forget(); panel(); }
+                        if (x.code === 'signin') x.message = 'The AI server does not know Sozin-X logins yet. Run “Update Xuan AI Server.bat”.';
+                        throw x; }
+                    return d;
+                }
+
+                // a server from before Open Earth Pro answers about Xuan CAD Pro: that plan is not for here
+                function earthPlan(d) { return (d.sold || []).indexOf('earth') >= 0 ? d.plan : { pro: false, status: 'none', until: 0, ending: false }; }
+
+                // ---------- the window ----------
+                function say(text, bad) { var s = $('.Earth_Pro_Status'); s.textContent = text || ''; s.dataset.kind = bad ? 'bad' : ''; }
+                function show(view) {
+                    $$('[data-view]').forEach(function (v) { v.hidden = v.dataset.view !== view; });
+                    $('.Earth_Pro_Heading').textContent = { plans: 'Choose your plan', account: 'Log in with Sozin-X', getapp: 'Get Sozin-X Login', active: 'You have Open Earth Pro' }[view];
+                    $$('[data-name]').forEach(function (e) { e.textContent = me ? me.name : ''; });
+                    $('.Earth_Pro_Account').hidden = !me;
+                    if (view === 'active') {
+                        var day = plan.until ? new Date(plan.until).toLocaleDateString([], { year: 'numeric', month: 'long', day: 'numeric' }) : '';
+                        $('[data-plan]').textContent = plan.ending ? 'Your Pro plan is cancelled. You keep it until ' + day + '.' : 'Your plan is active: $30 per month.' + (day ? ' It renews on ' + day + '.' : '');
+                    }
+                    var buy = $('[data-do=buy]');
+                    panel();
+                    buy.disabled = !open; buy.textContent = !open ? 'Opens soon' : plan && /past_due|unpaid/.test(plan.status) ? 'Update your card' : 'Get Pro';
+                }
+
+                // ---------- the side panel ----------
+                var paying = /[?&]pro=/.test(location.search); // back from Stripe: only its answer counts, not an older one that arrives late
+                var side = document.querySelector('.Earth_Side'), S = function (q) { return side.querySelector(q); }, key = '', keyFor = '', shownKey = false, asking = false;
+                function tell(text, bad) { var s = S('.Earth_Side_Status'); s.textContent = text || ''; s.dataset.kind = bad ? 'bad' : ''; }
+                function drawKey() { S('.Earth_Side_Code').textContent = !key ? 'Getting your key…' : shownKey ? key : 'EARTH-•••••-•••••-•••••-•••••-' + key.slice(-5); S('[data-side=reveal]').textContent = shownKey ? 'Hide' : 'Show'; S('[data-side=reveal]').disabled = S('[data-side=copy]').disabled = S('[data-side=fresh]').disabled = !key; }
+                function panel() {
+                    var pro = !!(me && plan && plan.pro), main = S('[data-side=main]'), second = S('[data-side=second]');
+                    if (!pro || keyFor !== me.id) { key = ''; keyFor = ''; shownKey = false; }
+                    S('.Earth_Side_Key').hidden = !pro;
+                    S('.Earth_Side_Plan').textContent = !open ? 'Pro opens soon. It adds the AI Builder, powered by Claude, to Open Earth.' : pro ? (plan.ending ? 'Cancelled. Pro stays on until ' : 'Active. Renews on ') + new Date(plan.until).toLocaleDateString([], { month: 'long', day: 'numeric' }) + '.' : me && !plan ? 'Checking your plan…' : me ? 'Logged in as ' + me.name + '. Get Pro to see your key here.' : 'Get Pro, or log in with Sozin-X, to see your Pro key here. The key turns on the AI in the app.';
+                    main.textContent = !open ? 'Opens soon' : pro ? 'Manage plan' : 'Get Pro'; main.disabled = !open; main.classList.toggle('Earth_Side_Button_Main', !pro);
+                    second.hidden = !open || !!me; second.textContent = 'Log in';
+                    drawKey();
+                    if (pro && !key && !asking) getKey(false);
+                }
+                async function getKey(fresh) {
+                    asking = true; var who = me.id;
+                    try { var k = (await api('POST', '/key', { fresh: fresh })).key; if (me && me.id === who) { key = k; keyFor = who; if (fresh) tell('New key ready. The old one no longer works.'); else if (S('.Earth_Side_Status').dataset.kind === 'bad') tell(''); } }
+                    catch (e) { tell(e.message, true); }
+                    asking = false; if (key || !me) panel(); else S('.Earth_Side_Code').textContent = 'Your key did not load. Reload the page to try again.';
+                }
+                function slide(on) { side.classList.toggle('Earth_Side_Open', on); S('.Earth_Side_Toggle').setAttribute('aria-expanded', String(on)); }
+                S('.Earth_Side_Toggle').addEventListener('click', function () { slide(!side.classList.contains('Earth_Side_Open')); });
+                side.addEventListener('click', async function (e) {
+                    var b = e.target.closest('[data-side]'); if (!b) return;
+                    var what = b.dataset.side;
+                    if (what === 'reveal') { shownKey = !shownKey; drawKey(); }
+                    else if (what === 'copy') {
+                        try { await navigator.clipboard.writeText(key); tell('Copied.'); }
+                        catch (x) { shownKey = true; drawKey(); getSelection().selectAllChildren(S('.Earth_Side_Code')); tell('Press Ctrl+C to copy the key.'); }
+                    }
+                    else if (what === 'fresh') { if (confirm('Make a new Pro key? The old one stops working on every tablet that uses it.')) getKey(true); }
+                    else { opener = b; openWindow(); if (what === 'second') show('account'); }
+                });
+                if (innerWidth < 900) slide(false); // on a phone or an upright tablet it would cover the page
+
+                function home() { if (plan && plan.pro) show('active'); else { show('plans'); if (plan && /past_due|unpaid/.test(plan.status)) say('Your last payment did not go through. Update your card to use the AI again.', true); } }
+                function openWindow() { root.hidden = false; say(''); home(); void root.offsetWidth; root.classList.add('Earth_Pro_Open'); $('.Earth_Pro_Close').focus(); refresh(); }
+                function closeWindow() { root.classList.remove('Earth_Pro_Open'); wantsToBuy = false; setTimeout(function () { if (!root.classList.contains('Earth_Pro_Open')) root.hidden = true; }, 200); opener.focus(); }
+                async function refresh() {
+                    if (paying || !open || !me) return;
+                    try { plan = earthPlan(await api('GET', '/usage')); panel(); if (!working && !root.hidden && !$('[data-view=plans]').hidden) home(); } catch (e) { if (!me) home(); else tell(e.message, true); }
+                }
+                async function buy() {
+                    if (!me) { wantsToBuy = true; show('account'); return; }
+                    if ((((await api('GET', '/usage')).sold) || []).indexOf('earth') < 0) throw new Error('Open Earth Pro is not on the server yet. Run “Update Xuan AI Server.bat” in Edge-CAD.');
+                    say('Opening secure checkout…');
+                    try { location.href = (await api('POST', '/subscribe')).url; }
+                    catch (e) { if (e.code === 'already') { plan = (await api('POST', '/sync')).plan; say(''); home(); return; } throw e; }
+                }
+                async function signedIn() {
+                    plan = earthPlan(await api('GET', '/usage'));
+                    if (plan.pro || !wantsToBuy) home(); else await buy();
+                }
+                var DO = {
+                    login: async function () { me = readMe(); if (me) await signedIn(); else if (local && !checked && !$('[data-view=account]').hidden) await borrowLogin(); else openApp(); },
+                    check: borrowLogin,
+                    returned: returned,
+                    buy: buy,
+                    manage: async function () { say('Opening…'); location.href = (await api('POST', '/portal')).url; },
+                    signout: async function () { var t = me.token; forget(); home(); await post(ACCOUNTS + '/logout', {}, t).catch(function () { /* this browser is logged out either way */ }); },
+                    'delete': async function () {
+                        if (!confirm('Delete your Open Earth Pro data?' + (plan && plan.pro ? ' Open Earth Pro stops right away, without a refund.' : '') + ' This can’t be undone. Your Sozin-X account and what you built stay.')) return;
+                        await api('POST', '/delete'); plan = null; home(); refresh(); say('Your Pro data is deleted.');
+                    }
+                };
+                async function act(name, arg) {
+                    if (working) return; working = true; say('');
+                    var bs = $$('button[data-do]'); bs.forEach(function (b) { b.disabled = true; });
+                    try { await DO[name](arg); } catch (e) { if (!me) show('account'); say(e.message, true); }
+                    working = false; bs.forEach(function (b) { b.disabled = b.dataset.do === 'buy' && !open; });
+                }
+                root.addEventListener('click', function (e) { var b = e.target.closest('[data-do]'); if (b) act(b.dataset.do); else if (e.target === root) closeWindow(); });
+                $('.Earth_Pro_Close').addEventListener('click', closeWindow);
+                document.addEventListener('keydown', function (e) {
+                    if (root.hidden) return;
+                    if (e.key === 'Escape') closeWindow();
+                    if (e.key === 'Tab') { // keep the keyboard inside the window
+                        var f = $$('button, a, input').filter(function (x) { return x.offsetParent && !x.disabled; }), first = f[0], last = f[f.length - 1];
+                        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+                    }
+                });
+                opener.addEventListener('click', function () { opener = this; openWindow(); });
+                $('.Earth_Pro_Test').hidden = !(open && CFG.test);
+
+                me = readMe(); panel(); refresh();
+                // logged in or out in another tab of this website: this page follows
+                window.addEventListener('storage', function (e) {
+                    if (e.key !== SESSION && e.key !== null) return;
+                    var now = readMe(); if ((now && now.token) === (me && me.token)) return;
+                    me = now; plan = null; key = ''; panel();
+                    if (me && !root.hidden && (!$('[data-view=account]').hidden || !$('[data-view=getapp]').hidden)) act('login'); else { if (!root.hidden && !working) home(); refresh(); }
+                });
+
+                // Chrome's way of saying that the app could not be opened
+                function noApp() { if (location.hash !== '#login=getapp') return; history.replaceState(null, '', location.pathname); if (!me) getApp(); }
+                window.addEventListener('hashchange', noApp); noApp();
+
+                // back from sozin-x.com while testing on this device
+                var handed = local && /^#(?:code=([0-9a-f]{64})|state=out)$/.exec(location.hash);
+                if (handed) { history.replaceState(null, '', location.pathname); openWindow(); show('account'); act('returned', handed[1]); }
+
+                // back from Stripe
+                var back = new URLSearchParams(location.search).get('pro');
+                if (back) {
+                    history.replaceState(null, '', location.pathname); openWindow();
+                    if (open && me) (async function () {
+                        working = true;
+                        try {
+                            for (var i = 0; i < 5; i++) { // Stripe can need a few seconds
+                                if (back === 'done') say('Payment received. Turning on Pro…');
+                                plan = (await api('POST', '/sync')).plan;
+                                if (plan.pro || back !== 'done') break;
+                                await new Promise(function (r) { setTimeout(r, 2000); });
+                            }
+                            say(''); home();
+                            if (back === 'done') { if (plan.pro) { closeWindow(); slide(true); tell('Welcome to Pro! Copy your key, then paste it in Open Earth, under AI Builder.'); } else say('Your payment is still being confirmed. Check here again in a few minutes.', true); }
+                        } catch (e) { say(e.message, true); }
+                        working = paying = false; panel();
+                    })(); else paying = false;
+                }
             })();
         </script>
     </div>
