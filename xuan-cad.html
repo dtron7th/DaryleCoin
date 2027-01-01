@@ -627,7 +627,16 @@ round everything to the nearst 10th px.
                     </ul>
                     <button class="Cad_Pro_Button Cad_Pro_Button_Main" data-do="buy">Get Pro</button>
                 </section>
-                <p class="Cad_Pro_Small">Pro renews every month until you cancel. Cancel any time and keep Pro until the end of the month you paid for. Xuan AI has an hourly and a weekly usage limit, and needs an internet connection. Prices are in US dollars. By subscribing you agree to the <a href="xuan-cad-terms.html">Terms</a>.</p>
+                <section class="Cad_Pro_Plan" data-max hidden>
+                    <h3>Pro Max</h3>
+                    <p class="Cad_Pro_Price"><b data-max-price>$60</b> per month</p>
+                    <ul>
+                        <li>Everything in Pro</li>
+                        <li>Twice the hourly and weekly Xuan AI usage</li>
+                    </ul>
+                    <button class="Cad_Pro_Button" data-do="max">Get Pro Max</button>
+                </section>
+                <p class="Cad_Pro_Small">Both paid plans renew every month until you cancel. Cancel any time and keep your plan until the end of the month you paid for. Xuan AI has an hourly and a weekly usage limit, and needs an internet connection. Prices are in US dollars. By subscribing you agree to the <a href="xuan-cad-terms.html">Terms</a>.</p>
             </div>
 
             <div class="Cad_Pro_Form" data-view="account" hidden>
@@ -654,6 +663,12 @@ round everything to the nearst 10th px.
             <div class="Cad_Pro_Form" data-view="active" hidden>
                 <p class="Cad_Pro_Lead" data-plan></p>
                 <div class="Cad_Pro_Row"><button class="Cad_Pro_Button Cad_Pro_Button_Main" data-do="manage">Manage subscription</button></div>
+                <div class="Cad_Pro_More" data-more hidden>
+                    <h3>Get more usage</h3>
+                    <p class="Cad_Pro_Small" data-extra hidden></p>
+                    <div class="Cad_Pro_Offer"><div><b>Usage pack, <span data-pack-price></span></b><p>Paid once. About <span data-pack-sessions></span> full Xuan AI sessions, used only after your hourly or weekly limit runs out.</p></div><button class="Cad_Pro_Button" data-do="pack">Buy a pack</button></div>
+                    <div class="Cad_Pro_Offer" data-up><div><b>Pro Max, <span data-max-price></span> per month</b><p>Twice the hourly and weekly usage. Stripe shows what you pay today before you confirm.</p></div><button class="Cad_Pro_Button" data-do="max">Upgrade</button></div>
+                </div>
                 <p class="Cad_Pro_Small">Change your card, see receipts or cancel. To use Xuan AI, copy your Pro key from the panel on the right and enter it in Xuan CAD on your tablet.</p>
             </div>
 
@@ -768,6 +783,42 @@ round everything to the nearst 10th px.
                 grid-template-columns: 1fr 1fr;
                 gap: 10px;
                 border: none;
+            }
+            .Cad_Pro_Plans section[data-max] {
+                grid-column: 1 / -1;
+            }
+            .Cad_Pro_More {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                border: none;
+            }
+            .Cad_Pro_More h3 {
+                margin: 6px 0 0;
+                font-size: 15px;
+                font-weight: 600;
+            }
+            .Cad_Pro_Offer {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                padding: 14px;
+                border: var(--Main_Div);
+                border-radius: 8px;
+            }
+            .Cad_Pro_Offer > div {
+                flex: 1 1 260px;
+                border: none;
+            }
+            .Cad_Pro_Offer b {
+                font-weight: 600;
+            }
+            .Cad_Pro_Offer p {
+                margin: 3px 0 0;
+                font-size: 13px;
+                opacity: 0.75;
             }
             .Cad_Pro_Plan {
                 padding: 20px;
@@ -929,7 +980,7 @@ round everything to the nearst 10th px.
                 var CFG = window.EDGE_CAD_PRO || {}, root = document.querySelector('.Cad_Pro');
                 var $ = function (s) { return root.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
                 var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), open = !!CFG.server && (!CFG.test || local);
-                var opener = document.querySelector('.Cad_Page_Pro_Button'), me = null, plan = null, wantsToBuy = false, working = false;
+                var opener = document.querySelector('.Cad_Page_Pro_Button'), me = null, plan = null, more = null, extra = null, wanted = '', wantsToBuy = false, working = false;
 
                 // ---------- account: the Sozin-X login of this website (index.html and the Sozin-X Login app make it) ----------
                 var ACCOUNTS = (window.SOZIN_X_LOGIN || {}).server || '', COLLAB = (window.XUAN_COLLAB || {}).server || '', SESSION = 'Sozin_X_Session', STARTED = 'Xuan_Pro_Login';
@@ -990,19 +1041,26 @@ round everything to the nearst 10th px.
                     return d;
                 }
 
+                // the plan, the usage packs and what is for sale, all in one answer; a server from before usage packs only tells the plan
+                function take(d) { plan = d.plan; more = d.more || more; if (d.usage && d.usage.extra) extra = d.usage.extra; return d; }
+                var money = function (cents) { return '$' + (cents % 100 ? (cents / 100).toFixed(2) : cents / 100); }, PACKS = 'Xuan_Pro_Packs';
+
                 // ---------- the window ----------
                 function say(text, bad) { var s = $('.Cad_Pro_Status'); s.textContent = text || ''; s.dataset.kind = bad ? 'bad' : ''; }
                 function show(view) {
                     $$('[data-view]').forEach(function (v) { v.hidden = v.dataset.view !== view; });
-                    $('.Cad_Pro_Heading').textContent = { plans: 'Choose your plan', account: 'Log in with Sozin-X', getapp: 'Get Sozin-X Login', active: 'You have Xuan CAD Pro' }[view];
+                    $('.Cad_Pro_Heading').textContent = { plans: 'Choose your plan', account: 'Log in with Sozin-X', getapp: 'Get Sozin-X Login', active: plan && plan.tier === 'max' ? 'You have Xuan CAD Pro Max' : 'You have Xuan CAD Pro' }[view];
+                    $('[data-max]').hidden = !more && !(open && !me); $('[data-more]').hidden = !more;
+                    if (more) { $$('[data-max-price]').forEach(function (e) { e.textContent = money(more.max.cents); }); $('[data-pack-price]').textContent = money(more.pack.cents); $('[data-pack-sessions]').textContent = more.pack.sessions; $('[data-up]').hidden = !!(plan && (plan.tier === 'max' || plan.ending)); var left = $('[data-extra]'); left.hidden = !(extra && extra.packs); if (extra) left.textContent = extra.sessions > 0 ? 'You have about ' + Math.max(1, Math.round(extra.sessions)) + ' full sessions left from packs.' : 'Your packs are used up.'; }
                     $$('[data-name]').forEach(function (e) { e.textContent = me ? me.name : ''; });
                     $('.Cad_Pro_Account').hidden = !me;
                     if (view === 'active') {
                         var day = plan.until ? new Date(plan.until).toLocaleDateString([], { year: 'numeric', month: 'long', day: 'numeric' }) : '';
-                        $('[data-plan]').textContent = plan.ending ? 'Your Pro plan is cancelled. You keep it until ' + day + '.' : 'Your plan is active: $30 per month.' + (day ? ' It renews on ' + day + '.' : '');
+                        $('[data-plan]').textContent = plan.ending ? 'Your Pro plan is cancelled. You keep it until ' + day + '.' : 'Your plan is active: ' + (plan.tier === 'max' && more ? money(more.max.cents) : '$30') + ' per month.' + (day ? ' It renews on ' + day + '.' : '');
                     }
                     var buy = $('[data-do=buy]');
                     panel();
+                    $$('[data-do=max]').forEach(function (b) { b.disabled = !open; });
                     buy.disabled = !open; buy.textContent = !open ? 'Opens soon' : plan && /past_due|unpaid/.test(plan.status) ? 'Update your card' : 'Get Pro';
                 }
 
@@ -1047,25 +1105,28 @@ round everything to the nearst 10th px.
                 function closeWindow() { root.classList.remove('Cad_Pro_Open'); wantsToBuy = false; setTimeout(function () { if (!root.classList.contains('Cad_Pro_Open')) root.hidden = true; }, 200); opener.focus(); }
                 async function refresh() {
                     if (paying || !open || !me) return;
-                    try { plan = (await api('GET', '/usage')).plan; panel(); if (!working && !root.hidden && !$('[data-view=plans]').hidden) home(); } catch (e) { if (!me) home(); else tell(e.message, true); }
+                    try { take(await api('GET', '/usage')); panel(); if (!working && !root.hidden && (!$('[data-view=plans]').hidden || !$('[data-view=active]').hidden)) home(); } catch (e) { if (!me) home(); else tell(e.message, true); }
                 }
-                async function buy() {
+                async function buy(kind) { // kind: '' for Pro, 'max' or 'pack'
+                    wanted = kind || '';
                     if (!me) { wantsToBuy = true; show('account'); return; }
                     say('Opening secure checkout…');
-                    try { location.href = (await api('POST', '/subscribe')).url; }
-                    catch (e) { if (e.code === 'already') { plan = (await api('POST', '/sync')).plan; say(''); home(); return; } throw e; }
+                    try { if (wanted === 'pack') sessionStorage.setItem(PACKS, String(extra ? extra.packs : 0)); location.href = (await api('POST', '/subscribe', wanted ? { plan: wanted } : {})).url; }
+                    catch (e) { if (e.code === 'already') { take(await api('POST', '/sync')); say(''); home(); return; } throw e; }
                 }
                 async function signedIn() {
-                    plan = (await api('GET', '/usage')).plan;
-                    if (plan.pro || !wantsToBuy) home(); else await buy();
+                    take(await api('GET', '/usage'));
+                    if (plan.pro || !wantsToBuy) home(); else await buy(wanted);
                 }
                 var DO = {
                     login: async function () { me = readMe(); if (me) await signedIn(); else if (local && !checked && !$('[data-view=account]').hidden) await borrowLogin(); else openApp(); },
                     check: borrowLogin,
                     returned: returned,
-                    buy: buy,
+                    buy: function () { return buy(''); },
+                    max: function () { return buy('max'); },
+                    pack: function () { return buy('pack'); },
                     manage: async function () { say('Opening…'); location.href = (await api('POST', '/portal')).url; },
-                    signout: async function () { var t = me.token; forget(); home(); await post(ACCOUNTS + '/logout', {}, t).catch(function () { /* this browser is logged out either way */ }); },
+                    signout: async function () { var t = me.token; forget(); extra = null; home(); await post(ACCOUNTS + '/logout', {}, t).catch(function () { /* this browser is logged out either way */ }); },
                     'delete': async function () {
                         if (!confirm('Delete your Xuan CAD Pro data?' + (plan && plan.pro ? ' Xuan CAD Pro stops right away, without a refund.' : '') + ' This can’t be undone. Your Sozin-X account and your drawings stay.')) return;
                         await api('POST', '/delete'); plan = null; home(); refresh(); say('Your Pro data is deleted.');
@@ -1075,7 +1136,7 @@ round everything to the nearst 10th px.
                     if (working) return; working = true; say('');
                     var bs = $$('button[data-do]'); bs.forEach(function (b) { b.disabled = true; });
                     try { await DO[name](arg); } catch (e) { if (!me) show('account'); say(e.message, true); }
-                    working = false; bs.forEach(function (b) { b.disabled = b.dataset.do === 'buy' && !open; });
+                    working = false; bs.forEach(function (b) { b.disabled = /^(buy|max|pack)$/.test(b.dataset.do) && !open; });
                 }
                 root.addEventListener('click', function (e) { var b = e.target.closest('[data-do]'); if (b) act(b.dataset.do); else if (e.target === root) closeWindow(); });
                 $('.Cad_Pro_Close').addEventListener('click', closeWindow);
@@ -1113,14 +1174,17 @@ round everything to the nearst 10th px.
                     history.replaceState(null, '', location.pathname); openWindow();
                     if (open && me) (async function () {
                         working = true;
+                        var paid = back !== 'back', had = 0, ready = function () { return back === 'pack' ? !!extra && extra.packs > had : back === 'max' ? plan.tier === 'max' : plan.pro; };
+                        try { had = +sessionStorage.getItem(PACKS) || 0; sessionStorage.removeItem(PACKS); } catch (e) { /* storage blocked */ }
                         try {
                             for (var i = 0; i < 5; i++) { // Stripe can need a few seconds
-                                if (back === 'done') say('Payment received. Turning on Pro…');
-                                plan = (await api('POST', '/sync')).plan;
-                                if (plan.pro || back !== 'done') break;
+                                if (paid) say(back === 'pack' ? 'Payment received. Adding your usage…' : back === 'max' ? 'Turning on Pro Max…' : 'Payment received. Turning on your plan…');
+                                take(await api('POST', '/sync'));
+                                if (!paid || ready()) break;
                                 await new Promise(function (r) { setTimeout(r, 2000); });
                             }
                             say(''); home();
+                            if (back === 'pack' || back === 'max') say(ready() ? (back === 'pack' ? 'Your usage pack is added.' : 'Pro Max is on.') + ' In Xuan CAD, open Usage, tap Get more usage, then Check for new usage.' : 'This is still being confirmed. Check here again in a few minutes.', !ready());
                             if (back === 'done') { if (plan.pro) { closeWindow(); slide(true); tell('Welcome to Pro! Copy your key, then paste it in the start window of Xuan CAD.'); } else say('Your payment is still being confirmed. Check here again in a few minutes.', true); }
                         } catch (e) { say(e.message, true); }
                         working = paying = false; panel();
